@@ -384,26 +384,88 @@
   height: 18px;
 }
 
+.glitcher-cyber-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 198, 194, 0.58);
+  border-radius: 11px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ff8680 0%, #ff6862 100%);
+  box-shadow:
+    0 10px 28px rgba(255, 104, 98, 0.3),
+    inset 0 1px 0 rgba(255, 232, 228, 0.52),
+    inset 0 -2px 0 rgba(168, 42, 46, 0.35);
+  font-family: var(--font-glitcher-display), sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    opacity 150ms ease,
+    filter 150ms ease,
+    transform 120ms ease,
+    box-shadow 150ms ease;
+}
+
+.glitcher-cyber-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 32px rgba(255, 104, 98, 0.42),
+    inset 0 1px 0 rgba(255, 240, 238, 0.65);
+}
+
+.glitcher-cyber-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.glitcher-cyber-btn:disabled {
+  opacity: 0.46;
+  box-shadow:
+    0 6px 18px rgba(255, 104, 98, 0.16),
+    inset 0 1px 0 rgba(255, 232, 228, 0.35);
+}
+
+.glitcher-cyber-btn.is-done-state {
+  color: var(--glitcher-mint-400);
+  background: rgba(139, 224, 208, 0.14);
+  border-color: rgba(139, 224, 208, 0.56);
+  box-shadow: 0 0 18px rgba(139, 224, 208, 0.16);
+}
+
+.glitcher-cyber-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
 /* ── Entry Screen (/glitcher) ─────────────────────────────────────────── */
 
 .glitcher-entry {
+  position: relative;
   display: grid;
   width: 100%;
   height: 100dvh;
   min-height: 100dvh;
-  grid-template-columns: minmax(0, 4.6fr) minmax(0, 5.4fr);
+  grid-template-columns: minmax(0, 4.7fr) minmax(0, 5.3fr);
   align-items: center;
-  gap: clamp(12px, 2.6vw, 36px);
+  gap: clamp(12px, 2.8vw, 40px);
   padding:
-    max(12px, env(safe-area-inset-top))
-    max(16px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom))
-    max(16px, env(safe-area-inset-left));
+    max(14px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(circle at 22% 72%, rgba(255, 116, 111, 0.12), transparent 36%),
-    radial-gradient(circle at 84% 18%, rgba(71, 215, 215, 0.08), transparent 32%),
+    radial-gradient(circle at 22% 72%, rgba(255, 116, 111, 0.13), transparent 38%),
+    radial-gradient(circle at 84% 18%, rgba(71, 215, 215, 0.08), transparent 34%),
     repeating-linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.018) 0,
@@ -414,47 +476,32 @@
     var(--glitcher-bg-950);
 }
 
-.glitcher-entry__hero {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.glitcher-entry__hero-top {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(10px, 2.2vh, 22px);
-}
-
 .glitcher-entry__back {
+  position: absolute;
+  z-index: 25;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
   display: inline-flex;
-  height: 36px;
+  height: 34px;
   align-items: center;
   gap: 7px;
-  padding: 0 12px;
-  border: 1px solid rgba(139, 224, 208, 0.24);
-  border-radius: 10px;
-  color: var(--glitcher-ink-300);
-  background: rgba(7, 10, 13, 0.78);
+  padding: 0 14px;
+  border: 1px solid rgba(139, 224, 208, 0.34);
+  border-radius: 999px;
+  color: var(--glitcher-mint-400);
+  background: rgba(9, 14, 18, 0.78);
+  backdrop-filter: blur(8px);
   font-family: var(--font-glitcher-mono), monospace;
   font-size: 0.68rem;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  transition: border-color 140ms ease, color 140ms ease;
 }
 
 .glitcher-entry__back:hover {
   color: var(--glitcher-ink-100);
-  border-color: rgba(139, 224, 208, 0.55);
+  border-color: rgba(139, 224, 208, 0.68);
 }
 
 .glitcher-entry__back svg {
@@ -462,90 +509,119 @@
   height: 14px;
 }
 
+.glitcher-entry__hero {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 2.2vh, 22px);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding-top: 44px;
+  overflow: hidden;
+}
+
 .glitcher-entry__hero .glitcher-brand {
-  gap: clamp(8px, 1.4vw, 16px);
+  gap: clamp(10px, 1.6vw, 18px);
   max-width: 100%;
+  flex: 0 0 auto;
 }
 
 .glitcher-entry__hero .glitcher-brand__mark {
-  width: clamp(42px, 6.2vw, 82px);
-  height: clamp(42px, 6.2vw, 82px);
+  width: clamp(54px, 7.6vw, 96px);
+  height: clamp(54px, 7.6vw, 96px);
 }
 
 .glitcher-entry__hero .glitcher-brand__name {
-  font-size: clamp(1.35rem, 3.1vw, 3.6rem);
-  gap: clamp(5px, 0.8vw, 10px);
+  font-size: clamp(1.7rem, 3.9vw, 4.3rem);
+  gap: clamp(6px, 0.9vw, 12px);
 }
 
 .glitcher-entry__hero .glitcher-brand__tagline {
-  font-size: clamp(0.56rem, 0.95vw, 0.74rem);
-  letter-spacing: 0.14em;
+  font-size: clamp(0.62rem, 1.15vw, 0.86rem);
+  letter-spacing: 0.15em;
 }
 
 .glitcher-entry__rose {
   position: relative;
   z-index: 1;
-  align-self: center;
   width: auto;
-  max-width: 92%;
+  max-width: 90%;
   height: auto;
-  max-height: 66%;
-  margin-top: auto;
-  margin-bottom: -6%;
+  max-height: 62%;
+  margin-bottom: -4%;
   object-fit: contain;
   object-position: bottom center;
-  filter: saturate(1.04) contrast(1.04);
+  filter: saturate(1.06) contrast(1.05);
   pointer-events: none;
 }
 
 .glitcher-entry__panel {
   position: relative;
   z-index: 10;
-  display: flex;
   width: 100%;
   max-width: 500px;
   margin: 0 auto;
+  padding: 6px;
+  border: 1px solid rgba(139, 224, 208, 0.45);
+  border-right-color: rgba(255, 116, 111, 0.6);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(255, 116, 111, 0.06), transparent 44%),
+    rgba(9, 14, 18, 0.78);
+  box-shadow: var(--glitcher-panel-shadow);
+  backdrop-filter: blur(14px);
+}
+
+.glitcher-entry__panel-inner {
+  display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(18px, 3.4vw, 44px);
-  border: 1px solid rgba(139, 224, 208, 0.42);
-  border-right-color: rgba(255, 116, 111, 0.62);
-  border-radius: var(--glitcher-radius-xl);
-  background:
-    linear-gradient(145deg, rgba(255, 116, 111, 0.05), transparent 44%),
-    rgba(10, 15, 19, 0.78);
-  box-shadow: var(--glitcher-panel-shadow);
-  backdrop-filter: blur(12px);
+  gap: clamp(12px, 2.4vh, 20px);
+  padding: clamp(16px, 2.8vw, 34px) clamp(16px, 2.6vw, 30px);
+  border: 1px solid rgba(139, 224, 208, 0.22);
+  border-radius: 18px;
 }
 
 .glitcher-section-heading {
-  position: relative;
   display: flex;
   width: 100%;
   align-items: center;
-  justify-content: center;
-  margin-bottom: clamp(14px, 2.8vh, 28px);
+  gap: 12px;
 }
 
-.glitcher-section-heading img {
-  position: absolute;
-  width: 100%;
-  height: 18px;
-  object-fit: fill;
-  opacity: 0.7;
+.glitcher-heading-line {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 224, 208, 0.55) 45%,
+    rgba(255, 116, 111, 0.65)
+  );
+}
+
+.glitcher-heading-line.is-right {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 116, 111, 0.65),
+    rgba(139, 224, 208, 0.55) 55%,
+    transparent
+  );
 }
 
 .glitcher-section-heading h1 {
-  position: relative;
-  z-index: 1;
   margin: 0;
-  padding: 0 14px;
   color: var(--glitcher-ink-100);
-  background: var(--glitcher-bg-900);
   font-family: var(--font-glitcher-display), sans-serif;
-  font-size: clamp(1.05rem, 2.2vw, 1.85rem);
-  font-weight: 700;
-  letter-spacing: 0.045em;
+  font-size: clamp(1rem, 2.1vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -568,22 +644,22 @@
 .glitcher-code-field__cells {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(5px, 1vw, 9px);
+  gap: clamp(6px, 1vw, 10px);
 }
 
 .glitcher-code-cell {
   display: flex;
-  height: clamp(44px, 12vh, 72px);
+  height: clamp(44px, 12vh, 68px);
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(139, 224, 208, 0.48);
+  border: 1px solid rgba(139, 224, 208, 0.34);
   border-radius: 10px;
-  color: rgba(127, 137, 141, 0.34);
-  background: var(--glitcher-bg-850);
+  color: rgba(139, 224, 208, 0.35);
+  background: rgba(16, 24, 30, 0.78);
   font-family: var(--font-glitcher-mono), monospace;
-  font-size: clamp(1.25rem, 3vw, 2.3rem);
+  font-size: clamp(1.25rem, 3vw, 2.2rem);
   font-weight: 600;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition: border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
 
 .glitcher-code-cell.is-filled {
@@ -591,52 +667,57 @@
   color: var(--glitcher-coral-400);
 }
 
-.glitcher-code-cell.is-current,
-.glitcher-code-field.is-focused .glitcher-code-cell.is-current {
-  border-color: var(--glitcher-cyan-500);
-  box-shadow: 0 0 0 2px rgba(71, 215, 215, 0.16);
+.glitcher-code-cell.is-current {
+  border-color: #7ee8db;
+  color: #b4fff4;
+  background: rgba(20, 34, 40, 0.88);
+  box-shadow:
+    0 0 16px rgba(71, 215, 215, 0.34),
+    inset 0 0 10px rgba(71, 215, 215, 0.16);
 }
 
 .glitcher-code-field.has-error .glitcher-code-cell {
-  border-color: rgba(255, 89, 100, 0.78);
+  border-color: rgba(255, 89, 100, 0.8);
 }
 
 .glitcher-entry__error {
-  min-height: 18px;
-  margin: clamp(4px, 1.2vh, 10px) 0 4px;
+  margin: -4px 0 0;
   color: var(--glitcher-danger-500);
   font-size: 0.78rem;
   text-align: center;
 }
 
-.glitcher-entry__panel > .glitcher-primary-button {
-  min-height: clamp(42px, 10vh, 54px);
-  font-size: clamp(0.86rem, 1.6vw, 1rem);
+.glitcher-entry__join {
+  min-height: clamp(42px, 10.5vh, 52px);
+  font-size: clamp(0.88rem, 1.6vw, 1.05rem);
 }
 
 .glitcher-entry__create {
-  min-height: 34px;
-  margin-top: clamp(4px, 1.2vh, 10px);
-  padding: 0 16px;
-  border: 0;
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 26px;
+  border: 1.5px solid rgba(139, 224, 208, 0.62);
+  border-radius: 999px;
   color: var(--glitcher-mint-400);
-  background: transparent;
+  background: rgba(139, 224, 208, 0.06);
   font-family: var(--font-glitcher-display), sans-serif;
   font-size: clamp(0.76rem, 1.3vw, 0.88rem);
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-decoration: underline;
-  text-decoration-color: rgba(139, 224, 208, 0.34);
-  text-underline-offset: 5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.glitcher-entry__create:hover {
+.glitcher-entry__create:hover:not(:disabled) {
+  border-color: var(--glitcher-mint-400);
+  background: rgba(139, 224, 208, 0.15);
   color: var(--glitcher-ink-100);
 }
 
 .glitcher-entry__capacity {
-  margin: 4px 0 0;
+  margin: -6px 0 0;
   color: var(--glitcher-ink-500);
   font-family: var(--font-glitcher-mono), monospace;
   font-size: 0.66rem;
@@ -654,21 +735,13 @@
     flex-direction: column;
     justify-content: center;
     gap: 18px;
-    padding: 18px 16px;
+    padding: 58px 16px 20px;
   }
 
   .glitcher-entry__hero {
     height: auto;
+    padding-top: 0;
     gap: 12px;
-  }
-
-  .glitcher-entry__hero-top {
-    width: 100%;
-    align-items: center;
-  }
-
-  .glitcher-entry__back {
-    align-self: flex-start;
   }
 
   .glitcher-entry__rose {
@@ -676,31 +749,35 @@
     margin-bottom: 0;
   }
 
-  .glitcher-entry__panel {
-    width: 100%;
-    padding: 22px 16px;
-    border-radius: 22px;
+  .glitcher-entry__panel-inner {
+    padding: 20px 16px;
   }
 }
 
 @media (orientation: landscape) and (max-height: 440px) {
   .glitcher-entry {
-    padding: 8px 14px;
-    gap: 14px;
+    padding: 8px 16px;
+    gap: 16px;
   }
 
-  .glitcher-entry__hero-top {
-    gap: 8px;
+  .glitcher-entry__hero {
+    padding-top: 38px;
+    gap: 6px;
   }
 
   .glitcher-entry__rose {
     max-height: 58%;
-    margin-bottom: -10%;
+    margin-bottom: -6%;
   }
 
-  .glitcher-entry__panel {
-    padding: 14px 18px;
-    border-radius: 20px;
+  .glitcher-entry__panel-inner {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .glitcher-entry__create {
+    min-height: 34px;
+    padding: 0 20px;
   }
 }
 
@@ -1335,7 +1412,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 40px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+  background: rgba(9, 13, 17, 0.74);
+  backdrop-filter: blur(12px);
 }
 
 .glitcher-role-header-right {
@@ -1346,13 +1427,13 @@
 
 .glitcher-role-toggle-btn {
   display: inline-flex;
-  height: 38px;
+  height: 36px;
   align-items: center;
   gap: 6px;
   padding: 0 12px;
   border: 1px solid rgba(139, 224, 208, 0.34);
   border-radius: 10px;
-  background: rgba(11, 16, 20, 0.82);
+  background: rgba(11, 16, 20, 0.84);
   color: var(--glitcher-mint-400);
   font-size: 0.78rem;
   font-weight: 700;
@@ -1369,7 +1450,7 @@
   display: grid;
   min-height: 0;
   flex: 1 1 auto;
-  grid-template-columns: minmax(0, 4.2fr) minmax(0, 5.8fr);
+  grid-template-columns: minmax(0, 4.1fr) minmax(0, 5.9fr);
   gap: 12px;
 }
 
@@ -1382,28 +1463,81 @@
 }
 
 .glitcher-role-scene-data {
+  position: relative;
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  padding: clamp(12px, 1.8vw, 22px);
-  border-radius: 18px;
-  border: 1px dashed rgba(255, 116, 111, 0.38);
-  background: rgba(11, 16, 20, 0.72);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+  gap: 12px;
+  padding: clamp(16px, 2.2vw, 26px);
+  border-radius: 14px;
+  border: 1px solid rgba(139, 224, 208, 0.28);
+  background: rgba(9, 14, 18, 0.78);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   user-select: none;
   overflow-y: auto;
   transition: border-color 300ms ease, box-shadow 300ms ease;
 }
 
+.glitcher-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--glitcher-mint-400);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.85;
+}
+
+.glitcher-bracket.is-tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2.5px;
+  border-left-width: 2.5px;
+  border-top-left-radius: 6px;
+}
+
+.glitcher-bracket.is-tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2.5px;
+  border-right-width: 2.5px;
+  border-top-right-radius: 6px;
+}
+
+.glitcher-bracket.is-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2.5px;
+  border-left-width: 2.5px;
+  border-bottom-left-radius: 6px;
+}
+
+.glitcher-bracket.is-br {
+  right: 0;
+  bottom: 0;
+  border-right-width: 2.5px;
+  border-bottom-width: 2.5px;
+  border-bottom-right-radius: 6px;
+}
+
+.glitcher-role-scene-data__stack {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
 .glitcher-role-done-btn {
   flex: 0 0 auto;
   min-height: 44px;
-  font-size: 0.86rem;
+  color: #101315;
+  font-size: 0.88rem;
 }
 
 .glitcher-role-scene-data.is-revealed {
@@ -1658,13 +1792,22 @@
   opacity: 0.85;
 }
 
+.glitcher-role-card__action-box {
+  width: min(92%, 440px);
+  padding: clamp(10px, 1.6vw, 16px) clamp(12px, 2vw, 20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(7, 11, 15, 0.76);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
 .glitcher-role-card__content p {
   margin: 0;
-  max-width: 440px;
   color: var(--glitcher-ink-100);
-  font-size: clamp(0.86rem, 1.5vw, 1.22rem);
+  font-size: clamp(0.84rem, 1.45vw, 1.15rem);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .glitcher-role-loading {
@@ -3015,10 +3158,18 @@
   opacity: 0.85;
 }
 
+.gm-pcard__action-box {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(7, 11, 15, 0.78);
+  backdrop-filter: blur(10px);
+}
+
 .gm-pcard__role-body p {
   margin: 0;
   color: var(--glitcher-ink-100);
-  font-size: clamp(0.84rem, 1.5vw, 1.04rem);
+  font-size: clamp(0.82rem, 1.4vw, 0.98rem);
   font-weight: 600;
   line-height: 1.45;
 }

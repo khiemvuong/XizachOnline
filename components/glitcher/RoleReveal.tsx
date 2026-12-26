@@ -48,7 +48,7 @@ export default function RoleReveal({
         width={1448}
         height={1086}
         sizes="40vw"
-        className="glitcher-stage-rose-corner is-subtle"
+        className="glitcher-stage-rose-corner"
       />
 
       <header className="glitcher-role-scene__header">
@@ -70,7 +70,11 @@ export default function RoleReveal({
             onClick={() => setIsRevealed((prev) => !prev)}
             className="glitcher-role-toggle-btn"
           >
-            {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            {isRevealed ? (
+              <EyeOff aria-hidden="true" />
+            ) : (
+              <Eye aria-hidden="true" />
+            )}
             <span>{isRevealed ? "Ẩn thẻ" : "Xem thẻ"}</span>
           </button>
 
@@ -88,20 +92,27 @@ export default function RoleReveal({
 
       {card ? (
         <main className="glitcher-role-layout">
-          {/* Left Column: Scene + Done CTA */}
+          {/* Left Column: Classified Dossier Scene Card + Cyber Done Button */}
           <section className="glitcher-role-left">
             <div
               className={`glitcher-role-scene-data ${isRevealed ? "is-revealed" : "is-hidden"}`}
               aria-labelledby="glitcher-scene-title"
               onClick={() => setIsRevealed((prev) => !prev)}
             >
-              <div className="glitcher-role-scene-data__eyebrow">
-                <span>{isRevealed ? "HIỆN TRƯỜNG" : "ĐANG ẨN"}</span>
-              </div>
+              <span className="glitcher-bracket is-tl" aria-hidden="true" />
+              <span className="glitcher-bracket is-tr" aria-hidden="true" />
+              <span className="glitcher-bracket is-bl" aria-hidden="true" />
+              <span className="glitcher-bracket is-br" aria-hidden="true" />
 
-              <div className="glitcher-role-scene-data__body">
-                <h1 id="glitcher-scene-title">{card.scene.title}</h1>
-                <p>{card.scene.description}</p>
+              <div className="glitcher-role-scene-data__stack">
+                <span className="glitcher-role-scene-data__eyebrow">
+                  {isRevealed ? "HIỆN TRƯỜNG" : "ĐANG ẨN"}
+                </span>
+
+                <div className="glitcher-role-scene-data__body">
+                  <h1 id="glitcher-scene-title">{card.scene.title}</h1>
+                  <p>{card.scene.description}</p>
+                </div>
               </div>
 
               <Image
@@ -118,7 +129,7 @@ export default function RoleReveal({
             <button
               type="button"
               onClick={() => emitAction("confirmRole")}
-              className={`glitcher-primary-button glitcher-role-done-btn ${isDone ? "is-done-state" : ""}`}
+              className={`glitcher-cyber-btn glitcher-role-done-btn ${isDone ? "is-done-state" : ""}`}
             >
               {isDone ? (
                 <>
@@ -134,7 +145,7 @@ export default function RoleReveal({
             </button>
           </section>
 
-          {/* Right Column: Large Floral Cyber Role Card */}
+          {/* Right Column: Floral Cyber Role Card with Frosted Action Box */}
           <section
             className={`glitcher-role-card ${isRevealed ? "is-revealed" : "is-hidden"}`}
             aria-labelledby="glitcher-role-title"
@@ -166,6 +177,11 @@ export default function RoleReveal({
                   <strong>[ SYSTEM GLITCHED ]</strong>
                   <span>CHẠM ĐỂ XEM VAI &amp; HIỆN TRƯỜNG</span>
                 </div>
+
+                <div className="glitcher-role-card__cta">
+                  <Eye aria-hidden="true" />
+                  <span>XEM THẺ VAI</span>
+                </div>
               </div>
             ) : null}
 
@@ -188,7 +204,9 @@ export default function RoleReveal({
                 className="glitcher-role-card__divider"
               />
 
-              <p>{card.role.action}</p>
+              <div className="glitcher-role-card__action-box">
+                <p>{card.role.action}</p>
+              </div>
             </div>
           </section>
         </main>

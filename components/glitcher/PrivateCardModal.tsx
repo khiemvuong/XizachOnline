@@ -127,7 +127,9 @@ export default function PrivateCardModal({
                   unoptimized
                   className="gm-pcard__role-divider"
                 />
-                <p>{card.role.action}</p>
+                <div className="gm-pcard__action-box">
+                  <p>{card.role.action}</p>
+                </div>
               </div>
             </article>
           </div>
