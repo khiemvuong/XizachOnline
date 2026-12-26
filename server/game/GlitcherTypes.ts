@@ -1,15 +1,25 @@
+import type { RoomTimingConfig } from "./shared/timing";
+
 export type GlitcherGameState =
   | "LOBBY"
   | "ROLE_REVEAL"
-  | "PERFORMANCE_AND_QUESTIONS"
-  | "DISCUSSION"
+  | "QUESTIONS"
   | "VOTING"
   | "REVEAL";
 
-export type GlitcherOutcome = "GLITCH_WIN" | "NORMAL_WIN" | "TIE";
+export type GlitcherOutcome = "GLITCH_WIN" | "NORMAL_WIN";
+
+export type GlitcherOutcomeReasonCode =
+  | "CAUGHT_GLITCHER"
+  | "TOP1_TIE"
+  | "WRONG_TARGET"
+  | "CAUGHT_ALL_GLITCHERS"
+  | "SUSPECT_GROUP_TOO_LARGE"
+  | "MISSED_GLITCHER";
+
+export type GlitcherQuestionCategory = "action" | "ambiguous" | "clear";
 
 export type GlitcherPlayerStatus = "connected" | "disconnected";
-export type GlitcherQuestionStage = "SELECTING" | "ANSWERING";
 export type GlitcherAnswerMap = Record<string, boolean>;
 
 export const GLITCHER_NAMESPACE = "/glitcher" as const;
@@ -22,13 +32,15 @@ export const GLITCHER_CLIENT_EVENTS = {
   toggleReady: "toggleReady",
   startTour: "startTour",
   confirmRole: "confirmRole",
-  selectQuestion: "selectQuestion",
-  answerQuestion: "answerQuestion",
+  prevQuestion: "prevQuestion",
+  nextQuestion: "nextQuestion",
+  startVoting: "startVoting",
   submitVote: "submitVote",
   returnToLobby: "returnToLobby",
   explicitLeave: "explicitLeave",
   transferHost: "transferHost",
   changeName: "changeName",
+  updateProfile: "updateProfile",
   measurePing: "measurePing",
   updatePing: "updatePing",
 } as const;
@@ -49,6 +61,7 @@ export interface GlitcherGameMetadata {
 export interface GlitcherQuestion {
   id: string;
   text: string;
+  category?: GlitcherQuestionCategory;
 }
 
 export interface GlitcherRole {
@@ -59,7 +72,7 @@ export interface GlitcherRole {
 }
 
 export interface GlitcherGlitchRole extends GlitcherRole {
-  shadow_role_id: string;
+  shadow_role_id?: string;
 }
 
 export interface GlitcherSceneSummary {
@@ -85,9 +98,9 @@ export interface GlitcherGameData {
 }
 
 export interface GlitcherSettings {
-  minPlayers: 6;
-  maxPlayers: 13;
-  scenesPerTour: 4;
+  minPlayers: 4;
+  maxPlayers: 8;
+  questionsPerRound: 4;
 }
 
 export interface GlitcherAssignment {
@@ -118,56 +131,59 @@ export interface GlitcherPlayer {
   assignment?: GlitcherAssignment;
 }
 
-export interface GlitcherAnswerLogEntry {
-  id: string;
-  targetUserId: string;
-  targetName: string;
-  questionerUserId: string;
-  questionerName: string;
-  questionText: string;
-  answer: boolean; // true = CÓ, false = KHÔNG
-}
-
-export interface GlitcherQuestionRound {
-  targetUserId: string;
-  performerIndex: number;
-  totalPerformers: number;
-  questionerUserIds: string[];
-  currentQuestionerUserId: string | null;
-  turnIndex: number; // 0, 1, 2 (up to 3 questions per target)
-  stage: GlitcherQuestionStage;
-  selectedQuestionId: string | null;
-  usedQuestionIds: string[];
-}
-
 export interface GlitcherVoteRecord {
   voterUserId: string;
-  targetUserId: string | null;
-  submittedAt: number | null;
-  timedOut: boolean;
+  targetUserIds: string[];
+  submittedAt: number;
 }
 
 export interface GlitcherRevealedVote {
   voterUserId: string;
   voterName: string;
-  targetUserId: string | null;
-  targetName: string | null;
-  timedOut: boolean;
+  targetUserIds: string[];
+  targetNames: string[];
+}
+
+export interface GlitcherVoteTally {
+  userId: string;
+  name: string;
+  votes: number;
+  rank: number;
+  isGlitch: boolean;
+  isSuspect: boolean;
+}
+
+export interface GlitcherRevealedPlayerRole {
+  userId: string;
+  name: string;
+  roleName: string;
+  roleAction: string;
+  isGlitch: boolean;
 }
 
 export interface GlitcherSceneReveal {
   sceneNumber: number;
   trueScene: GlitcherSceneSummary;
   glitchScene: GlitcherSceneSummary;
+  glitchCount: number;
   glitchUserId: string;
   glitchPlayerName: string;
-  /** All glitch player userIds (1 or 2 depending on player count) */
   glitchUserIds: string[];
-  /** All glitch player names */
   glitchPlayerNames: string[];
+  suspectUserIds: string[];
+  voteTallies: GlitcherVoteTally[];
   votes: GlitcherRevealedVote[];
+  playerRoles: GlitcherRevealedPlayerRole[];
   outcome: GlitcherOutcome;
+  outcomeReasonCode: GlitcherOutcomeReasonCode;
+  outcomeReason: string;
   revealedAt: number;
+}
+
+export interface GlitcherPublicQuestion {
+  id: string;
+  text: string;
+  category?: GlitcherQuestionCategory;
 }
 
 export interface GlitcherRoom {
@@ -175,21 +191,20 @@ export interface GlitcherRoom {
   players: GlitcherPlayer[];
   state: GlitcherGameState;
   settings: GlitcherSettings;
-  timing: RoomTimingConfig<"roleReveal" | "question" | "answer" | "vote">;
+  timing: RoomTimingConfig<"roleReveal" | "question" | "vote">;
 
-  selectedSceneIndex: number | null; // null = random
+  selectedSceneIndex: number | null;
   totalAvailableScenes: number;
   sceneNumber: number;
-  seatOrderUserIds: string[];
   usedSceneIds: string[];
 
   phaseId: string;
   currentScene?: GlitcherScene;
-  glitchUserId?: string;
-  /** All glitch userIds. Length = 1 for ≤10 players, 2 for >10 players. */
-  glitchUserIds?: string[];
-  questionRound: GlitcherQuestionRound | null;
-  answerLog: GlitcherAnswerLogEntry[];
+  glitchCount: number;
+  votesRequiredPerPlayer: number;
+  glitchUserIds: string[];
+  roundQuestions: GlitcherPublicQuestion[];
+  currentQuestionIndex: number;
   votes: Record<string, GlitcherVoteRecord>;
   latestReveal: GlitcherSceneReveal | null;
 
@@ -201,11 +216,6 @@ export interface GlitcherRoom {
       ack: GlitcherActionAck;
     }
   >;
-}
-
-export interface GlitcherPublicQuestion {
-  id: string;
-  text: string;
 }
 
 export interface GlitcherPublicPlayer {
@@ -238,20 +248,21 @@ export interface GlitcherClientState {
   roomId: string;
   state: GlitcherGameState;
   settings: GlitcherSettings;
-  timing: RoomTimingConfig<"roleReveal" | "question" | "answer" | "vote">;
+  timing: RoomTimingConfig<"roleReveal" | "question" | "vote">;
   players: GlitcherPublicPlayer[];
   viewerUserId: string | null;
 
   selectedSceneIndex: number | null;
   totalAvailableScenes: number;
   sceneNumber: number;
-
   phaseId: string;
 
+  glitchCount: number;
+  votesRequiredPerPlayer: number;
   questions: GlitcherPublicQuestion[];
+  currentQuestionIndex: number;
   privateCard: GlitcherPrivateCard | null;
-  questionRound: GlitcherQuestionRound | null;
-  answerLog: GlitcherAnswerLogEntry[];
+  myVoteTargetIds: string[];
   voteProgress: GlitcherVoteProgress | null;
   latestReveal: GlitcherSceneReveal | null;
 }
@@ -264,16 +275,8 @@ export interface GlitcherSelectScenePayload extends GlitcherActionPayload {
   sceneIndex: number | null;
 }
 
-export interface GlitcherSelectQuestionPayload extends GlitcherActionPayload {
-  questionId: string;
-}
-
-export interface GlitcherAnswerQuestionPayload extends GlitcherActionPayload {
-  answer: boolean;
-}
-
 export interface GlitcherSubmitVotePayload extends GlitcherActionPayload {
-  targetUserId: string;
+  targetUserIds: string[];
 }
 
 export interface GlitcherTransferHostPayload extends GlitcherActionPayload {
@@ -284,8 +287,13 @@ export interface GlitcherJoinRoomPayload {
   roomId: string;
   playerName: string;
   userId: string;
-  avatarUrl?: string;
+  avatarUrl?: string | null;
   reconnectToken?: string;
+}
+
+export interface GlitcherUpdateProfilePayload {
+  name: string;
+  avatarUrl?: string | null;
 }
 
 export interface GlitcherActionAck {
@@ -314,12 +322,16 @@ export interface GlitcherClientToServerEvents {
     payload: GlitcherActionPayload,
     callback?: (ack: GlitcherActionAck) => void,
   ) => void;
-  selectQuestion: (
-    payload: GlitcherSelectQuestionPayload,
+  prevQuestion: (
+    payload: GlitcherActionPayload,
     callback?: (ack: GlitcherActionAck) => void,
   ) => void;
-  answerQuestion: (
-    payload: GlitcherAnswerQuestionPayload,
+  nextQuestion: (
+    payload: GlitcherActionPayload,
+    callback?: (ack: GlitcherActionAck) => void,
+  ) => void;
+  startVoting: (
+    payload: GlitcherActionPayload,
     callback?: (ack: GlitcherActionAck) => void,
   ) => void;
   submitVote: (
@@ -339,6 +351,7 @@ export interface GlitcherClientToServerEvents {
     callback?: (ack: GlitcherActionAck) => void,
   ) => void;
   changeName: (newName: string) => void;
+  updateProfile: (payload: GlitcherUpdateProfilePayload) => void;
   measurePing: (
     timestamp: number,
     callback: (timestamp: number) => void,
@@ -356,4 +369,3 @@ export interface GlitcherSocketData {
   roomId?: string;
   userId?: string;
 }
-import type { RoomTimingConfig } from "./shared/timing";

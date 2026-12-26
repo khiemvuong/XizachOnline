@@ -1,7 +1,6 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
+import AvatarDisplay from "@/components/shared/AvatarDisplay";
 import type { GlitcherPublicPlayer } from "@/server/game/GlitcherTypes";
-import { getGlitcherAvatarSrc } from "@/utils/glitcherAssets";
 
 export type PlayerTileTone =
   | "default"
@@ -25,27 +24,32 @@ export default function PlayerTile({
   className?: string;
 }) {
   return (
-    <div className={`glitcher-player-tile glitcher-player-tile--${layout} is-${tone} ${className}`}>
+    <div
+      className={`glitcher-player-tile glitcher-player-tile--${layout} is-${tone} ${className}`}
+    >
       <div className="glitcher-player-tile__avatar">
-        <Image
-          src={getGlitcherAvatarSrc(player.seatIndex)}
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes={layout === "lobby" ? "96px" : "72px"}
-          className="object-cover"
+        <AvatarDisplay
+          avatarUrl={player.avatarUrl}
+          name={player.name}
+          className="h-full w-full rounded-none text-sm"
         />
-        <span className={`glitcher-player-tile__connection is-${player.status}`} aria-hidden="true" />
+        <span
+          className={`glitcher-player-tile__connection is-${player.status}`}
+          aria-hidden="true"
+        />
       </div>
 
       <div className="glitcher-player-tile__copy">
         <div className="glitcher-player-tile__name-row">
           <strong title={player.name}>{player.name}</strong>
-          {player.isHost ? <span className="glitcher-player-tile__host">Chủ phòng</span> : null}
+          {player.isHost ? (
+            <span className="glitcher-player-tile__host">Host</span>
+          ) : null}
         </div>
-        {children ? <div className="glitcher-player-tile__meta">{children}</div> : null}
+        {children ? (
+          <div className="glitcher-player-tile__meta">{children}</div>
+        ) : null}
       </div>
     </div>
   );
 }
-
