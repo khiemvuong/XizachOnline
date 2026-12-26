@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, LoaderCircle, X } from "lucide-react";
 import { io, type Socket } from "socket.io-client";
@@ -10,14 +17,19 @@ import type {
   GlitcherPublicPlayer,
 } from "@/server/game/GlitcherTypes";
 import { usePlayerProfile } from "@/hooks/usePlayerProfile";
+import PlayerProfileModal from "@/components/shared/PlayerProfileModal";
+import { getOrCreateBrowserIdentity } from "@/lib/client/playerIdentity";
+import {
+  readRoomCapability,
+  writeRoomCapability,
+} from "@/lib/client/roomCapabilityStorage";
+import PrivateCardModal from "../PrivateCardModal";
 import RoleReveal from "../RoleReveal";
 import type { EmitGlitcherAction, GlitcherActionEvent } from "../gameTypes";
-import DiscussionScreen from "../screens/DiscussionScreen";
 import QuestionRoundScreen from "../screens/QuestionRoundScreen";
 import RevealScreen from "../screens/RevealScreen";
+import VotingScreen from "../screens/VotingScreen";
 import GlitcherLobby from "./GlitcherLobby";
-import { getOrCreateBrowserIdentity } from "@/lib/client/playerIdentity";
-import { readRoomCapability, writeRoomCapability } from "@/lib/client/roomCapabilityStorage";
 
 function createActionId() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
@@ -35,6 +47,14 @@ function normalizeSocketError(error: unknown) {
   return "Dữ liệu vừa gửi không được máy chủ chấp nhận.";
 }
 
+const PHASE_LABELS: Record<GlitcherClientState["state"], string> = {
+  LOBBY: "Phòng chờ",
+  ROLE_REVEAL: "Diễn câm",
+  QUESTIONS: "Hỏi đáp",
+  VOTING: "Bỏ phiếu",
+  REVEAL: "Kết quả",
+};
+
 export default function GlitcherBoard({ roomId }: { roomId: string }) {
   const router = useRouter();
   const hydrated = useSyncExternalStore(
@@ -49,9 +69,16 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [gameState, setGameState] = useState<GlitcherClientState | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [showPrivateCard, setShowPrivateCard] = useState(false);
+  const [showProfileModal, setShowProfileModal] = useState(false);
 
   const validRoomId = /^\d{6}$/.test(roomId);
   const playerName = (joinedName ?? profile.name).trim();
+  const avatarUrlRef = useRef<string | null>(profile.avatarUrl);
+
+  useEffect(() => {
+    avatarUrlRef.current = profile.avatarUrl;
+  }, [profile.avatarUrl]);
 
   useEffect(() => {
     if (!hydrated || !validRoomId || !playerName || !userId) return;
@@ -69,6 +96,7 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
         roomId,
         playerName,
         userId,
+        avatarUrl: avatarUrlRef.current,
         reconnectToken,
       });
     });
@@ -78,9 +106,12 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
       setErrorMessage("");
     });
 
-    socketio.on("sessionEstablished", ({ reconnectToken }: { reconnectToken: string }) => {
-      writeRoomCapability("glitcher", roomId, userId, reconnectToken);
-    });
+    socketio.on(
+      "sessionEstablished",
+      ({ reconnectToken }: { reconnectToken: string }) => {
+        writeRoomCapability("glitcher", roomId, userId, reconnectToken);
+      },
+    );
 
     socketio.on("glitcherError", (error: unknown) => {
       setErrorMessage(normalizeSocketError(error));
@@ -98,7 +129,9 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
 
     return () => {
       socketio.disconnect();
-      setSocket((currentSocket) => (currentSocket === socketio ? null : currentSocket));
+      setSocket((currentSocket) =>
+        currentSocket === socketio ? null : currentSocket,
+      );
     };
   }, [hydrated, playerName, roomId, userId, validRoomId]);
 
@@ -123,6 +156,22 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
     [socket],
   );
 
+  const handleSaveProfile = useCallback(
+    (nextName: string, nextAvatarUrl: string | null) => {
+      const cleaned = nextName.trim().slice(0, 18);
+      if (!cleaned) return;
+      updateProfile({ name: cleaned, avatarUrl: nextAvatarUrl });
+      setJoinedName(cleaned);
+      if (socket?.connected) {
+        socket.emit("updateProfile", {
+          name: cleaned,
+          avatarUrl: nextAvatarUrl,
+        });
+      }
+    },
+    [socket, updateProfile],
+  );
+
   const leaveRoom = useCallback(() => {
     let finished = false;
     const finishLeaving = () => {
@@ -137,68 +186,71 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
     }
 
     const fallbackTimer = window.setTimeout(finishLeaving, 700);
-    socket.emit(
-      "explicitLeave",
-      { actionId: createActionId() },
-      () => {
-        window.clearTimeout(fallbackTimer);
-        finishLeaving();
-      },
-    );
+    socket.emit("explicitLeave", { actionId: createActionId() }, () => {
+      window.clearTimeout(fallbackTimer);
+      finishLeaving();
+    });
   }, [router, socket]);
 
   if (!validRoomId) {
     return (
-      <div className="glitcher-status-screen">
-        <AlertTriangle aria-hidden="true" />
-        <h1>Mã phòng không hợp lệ</h1>
-        <p>Đường dẫn phòng phải chứa đúng sáu chữ số.</p>
-        <button type="button" onClick={() => router.push("/glitcher")} className="glitcher-secondary-button">
-          <ArrowLeft aria-hidden="true" />
-          <span>Về màn hình nhập mã</span>
-        </button>
+      <div className="gm-center-screen">
+        <div className="gm-card gm-center-card">
+          <AlertTriangle className="gm-icon-coral" aria-hidden="true" />
+          <h1>Mã phòng không hợp lệ</h1>
+          <p>Đường dẫn phòng phải gồm đúng 6 chữ số.</p>
+          <button
+            type="button"
+            onClick={() => router.push("/glitcher")}
+            className="gm-btn gm-btn--secondary"
+          >
+            <ArrowLeft aria-hidden="true" />
+            <span>Về trang nhập mã</span>
+          </button>
+        </div>
       </div>
     );
   }
 
   if (!hydrated || (playerName && !userId)) {
     return (
-      <div className="glitcher-status-screen" role="status">
-        <LoaderCircle className="glitcher-spinner" aria-hidden="true" />
-        <p>Đang khôi phục danh tính…</p>
+      <div className="gm-center-screen" role="status">
+        <LoaderCircle className="glitcher-spinner gm-icon-mint" aria-hidden="true" />
+        <p className="gm-muted">Đang khôi phục phiên chơi…</p>
       </div>
     );
   }
 
   if (!playerName) {
     return (
-      <div className="glitcher-name-screen">
-        <div className="glitcher-glitch-overlay" aria-hidden="true" />
+      <div className="gm-center-screen">
         <form
+          className="gm-card gm-name-form"
           onSubmit={(event) => {
             event.preventDefault();
-            const finalName = nameDraft.trim().slice(0, 14);
+            const finalName = nameDraft.trim().slice(0, 18);
             if (!finalName) return;
             updateProfile({ name: finalName });
             setJoinedName(finalName);
           }}
         >
-          <span>Phòng {roomId}</span>
-          <h1>Chọn tên hiển thị</h1>
-          <p>Tên này sẽ nằm cạnh avatar ghế của bạn trong suốt tour.</p>
-          <label htmlFor="glitcher-player-name">Tên của bạn</label>
+          <span className="gm-eyebrow">Phòng {roomId}</span>
+          <h1>Tên của bạn</h1>
+          <p className="gm-muted">Tên hiển thị để mọi người nhận ra khi bỏ phiếu.</p>
           <input
             id="glitcher-player-name"
+            className="gm-input"
             value={nameDraft}
-            onChange={(event) => setNameDraft(event.target.value.slice(0, 14))}
+            onChange={(event) => setNameDraft(event.target.value.slice(0, 18))}
             autoComplete="nickname"
             autoFocus
-            placeholder="Ví dụ: An"
+            placeholder="Ví dụ: Minh"
+            aria-label="Tên hiển thị của bạn"
           />
           <button
             type="submit"
             disabled={!nameDraft.trim()}
-            className="glitcher-primary-button"
+            className="gm-btn gm-btn--primary"
           >
             Vào phòng
           </button>
@@ -209,11 +261,17 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
 
   if (!gameState) {
     return (
-      <div className="glitcher-status-screen" role="status">
-        <LoaderCircle className="glitcher-spinner" aria-hidden="true" />
-        <h1>Đang nối dữ liệu phòng {roomId}</h1>
-        <p>{errorMessage || "Giữ màn hình này mở trong giây lát."}</p>
-        <button type="button" onClick={leaveRoom} className="glitcher-secondary-button">
+      <div className="gm-center-screen" role="status">
+        <LoaderCircle className="glitcher-spinner gm-icon-mint" aria-hidden="true" />
+        <h1>Đang vào phòng {roomId}</h1>
+        <p className="gm-muted">
+          {errorMessage || "Đang đồng bộ trạng thái phòng…"}
+        </p>
+        <button
+          type="button"
+          onClick={leaveRoom}
+          className="gm-btn gm-btn--secondary"
+        >
           <ArrowLeft aria-hidden="true" />
           <span>Quay lại</span>
         </button>
@@ -223,63 +281,128 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
 
   if (me?.isSpectator) {
     return (
-      <div className="glitcher-status-screen">
-        <span>Khán giả · Phòng {roomId}</span>
-        <h1>Trận đấu đang diễn ra</h1>
-        <p>
-          Bạn đang xem ở chế độ khán giả. Vai bí mật và hành động của người chơi
-          không được gửi tới phiên này.
-        </p>
-        <p>Giai đoạn hiện tại: {gameState.state}</p>
-        <button type="button" onClick={leaveRoom} className="glitcher-secondary-button">
-          <ArrowLeft aria-hidden="true" />
-          <span>Rời phòng</span>
-        </button>
+      <div className="gm-center-screen">
+        <div className="gm-card gm-center-card">
+          <span className="gm-eyebrow">Khán giả · Phòng {roomId}</span>
+          <h1>Ván chơi đang diễn ra</h1>
+          <p className="gm-muted">
+            Bạn sẽ tự động được mời vào ghế khi chủ phòng đưa cả bàn về Lobby.
+          </p>
+          <div className="gm-pill">
+            Pha hiện tại: <strong>{PHASE_LABELS[gameState.state]}</strong>
+          </div>
+          <button
+            type="button"
+            onClick={leaveRoom}
+            className="gm-btn gm-btn--secondary"
+          >
+            <ArrowLeft aria-hidden="true" />
+            <span>Rời phòng</span>
+          </button>
+        </div>
       </div>
     );
   }
 
-  let content: React.ReactNode;
+  const canPeekPrivateCard =
+    Boolean(gameState.privateCard) &&
+    (gameState.state === "QUESTIONS" ||
+      gameState.state === "VOTING" ||
+      gameState.state === "REVEAL");
 
+  let screen: React.ReactNode;
   switch (gameState.state) {
     case "LOBBY":
-      content = (
-        <GlitcherLobby gameState={gameState} me={me} emitAction={emitAction} onExit={leaveRoom} />
+      screen = (
+        <GlitcherLobby
+          gameState={gameState}
+          me={me}
+          profileAvatarUrl={profile.avatarUrl}
+          profileName={playerName}
+          onOpenProfile={() => setShowProfileModal(true)}
+          emitAction={emitAction}
+          onExit={leaveRoom}
+        />
       );
       break;
     case "ROLE_REVEAL":
-      content = (
-        <RoleReveal gameState={gameState} me={me} emitAction={emitAction} onExit={leaveRoom} />
+      screen = (
+        <RoleReveal
+          key={gameState.phaseId}
+          gameState={gameState}
+          me={me}
+          emitAction={emitAction}
+          onExit={leaveRoom}
+        />
       );
       break;
-    case "PERFORMANCE_AND_QUESTIONS":
-      content = (
-        <QuestionRoundScreen gameState={gameState} me={me} emitAction={emitAction} onExit={leaveRoom} />
+    case "QUESTIONS":
+      screen = (
+        <QuestionRoundScreen
+          gameState={gameState}
+          me={me}
+          emitAction={emitAction}
+          onExit={leaveRoom}
+          onOpenPrivateCard={() => setShowPrivateCard(true)}
+        />
       );
       break;
-    case "DISCUSSION":
     case "VOTING":
-      content = (
-        <DiscussionScreen gameState={gameState} me={me} emitAction={emitAction} onExit={leaveRoom} />
+      screen = (
+        <VotingScreen
+          key={gameState.phaseId}
+          gameState={gameState}
+          me={me}
+          emitAction={emitAction}
+          onExit={leaveRoom}
+          onOpenPrivateCard={() => setShowPrivateCard(true)}
+        />
       );
       break;
     case "REVEAL":
-      content = (
-        <RevealScreen gameState={gameState} me={me} emitAction={emitAction} onExit={leaveRoom} />
+      screen = (
+        <RevealScreen
+          gameState={gameState}
+          me={me}
+          emitAction={emitAction}
+          onExit={leaveRoom}
+          onOpenPrivateCard={() => setShowPrivateCard(true)}
+        />
       );
       break;
     default:
-      content = null;
+      screen = null;
   }
 
   return (
     <>
-      {content}
+      {screen}
+
+      {showPrivateCard && canPeekPrivateCard && gameState.privateCard ? (
+        <PrivateCardModal
+          card={gameState.privateCard}
+          onClose={() => setShowPrivateCard(false)}
+        />
+      ) : null}
+
+      <PlayerProfileModal
+        open={showProfileModal}
+        onClose={() => setShowProfileModal(false)}
+        name={playerName}
+        avatarUrl={profile.avatarUrl}
+        userId={userId}
+        onSave={handleSaveProfile}
+      />
+
       {errorMessage ? (
-        <div className="glitcher-error-toast" role="alert">
+        <div className="gm-toast" role="alert">
           <AlertTriangle aria-hidden="true" />
           <span>{errorMessage}</span>
-          <button type="button" onClick={() => setErrorMessage("")} aria-label="Đóng thông báo lỗi">
+          <button
+            type="button"
+            onClick={() => setErrorMessage("")}
+            aria-label="Đóng thông báo lỗi"
+          >
             <X aria-hidden="true" />
           </button>
         </div>

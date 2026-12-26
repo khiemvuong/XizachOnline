@@ -3,8 +3,9 @@ export type GlitcherActionEvent =
   | "toggleReady"
   | "startTour"
   | "confirmRole"
-  | "selectQuestion"
-  | "answerQuestion"
+  | "prevQuestion"
+  | "nextQuestion"
+  | "startVoting"
   | "submitVote"
   | "returnToLobby"
   | "explicitLeave";

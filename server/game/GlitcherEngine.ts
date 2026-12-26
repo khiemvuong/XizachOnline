@@ -3,27 +3,28 @@ import type { Namespace, Server, Socket } from "socket.io";
 import {
   GLITCHER_SCENES,
   GLITCHER_SETTINGS,
+  evaluateGlitcherOutcome,
+  getGlitchCountForPlayers,
+  selectGlitcherQuestions,
   shuffleGlitcherItems,
 } from "./GlitcherData";
 import { GLITCHER_NAMESPACE } from "./GlitcherTypes";
 import type {
   GlitcherActionAck,
   GlitcherActionPayload,
-  GlitcherAnswerLogEntry,
-  GlitcherAnswerQuestionPayload,
   GlitcherAssignment,
   GlitcherClientState,
   GlitcherJoinRoomPayload,
-  GlitcherOutcome,
   GlitcherPlayer,
   GlitcherPrivateCard,
   GlitcherPublicPlayer,
   GlitcherRoom,
+  GlitcherScene,
   GlitcherSceneReveal,
-  GlitcherSelectQuestionPayload,
   GlitcherSelectScenePayload,
   GlitcherSubmitVotePayload,
   GlitcherTransferHostPayload,
+  GlitcherUpdateProfilePayload,
 } from "./GlitcherTypes";
 import {
   MAX_SPECTATORS_PER_ROOM,
@@ -77,10 +78,6 @@ function normalizeActionId(value: unknown): string | null {
   return actionId;
 }
 
-function getPublicQuestionId(index: number): string {
-  return `q-${String(index + 1).padStart(2, "0")}`;
-}
-
 export class GlitcherEngine {
   private readonly io: Namespace;
   private readonly rooms = new Map<string, GlitcherRoom>();
@@ -88,7 +85,10 @@ export class GlitcherEngine {
     string,
     ReturnType<typeof setTimeout>
   >();
-  private readonly reconnectGraceTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  private readonly reconnectGraceTimers = new Map<
+    string,
+    ReturnType<typeof setTimeout>
+  >();
 
   constructor(server: Server) {
     this.io = server.of(GLITCHER_NAMESPACE);
@@ -154,7 +154,7 @@ export class GlitcherEngine {
         "startTour",
         (payload: GlitcherActionPayload, callback?: ActionAckCallback) => {
           this.runRoomAction(socket, payload, callback, (room, player) =>
-            this.startTour(room, player),
+            this.startRound(room, player),
           );
         },
       );
@@ -169,25 +169,28 @@ export class GlitcherEngine {
       );
 
       socket.on(
-        "selectQuestion",
-        (
-          payload: GlitcherSelectQuestionPayload,
-          callback?: ActionAckCallback,
-        ) => {
+        "prevQuestion",
+        (payload: GlitcherActionPayload, callback?: ActionAckCallback) => {
           this.runRoomAction(socket, payload, callback, (room, player) =>
-            this.selectQuestion(room, player, payload.questionId),
+            this.stepQuestion(room, player, -1),
           );
         },
       );
 
       socket.on(
-        "answerQuestion",
-        (
-          payload: GlitcherAnswerQuestionPayload,
-          callback?: ActionAckCallback,
-        ) => {
+        "nextQuestion",
+        (payload: GlitcherActionPayload, callback?: ActionAckCallback) => {
           this.runRoomAction(socket, payload, callback, (room, player) =>
-            this.answerQuestion(room, player, payload.answer),
+            this.stepQuestion(room, player, 1),
+          );
+        },
+      );
+
+      socket.on(
+        "startVoting",
+        (payload: GlitcherActionPayload, callback?: ActionAckCallback) => {
+          this.runRoomAction(socket, payload, callback, (room, player) =>
+            this.startVoting(room, player),
           );
         },
       );
@@ -196,7 +199,7 @@ export class GlitcherEngine {
         "submitVote",
         (payload: GlitcherSubmitVotePayload, callback?: ActionAckCallback) => {
           this.runRoomAction(socket, payload, callback, (room, player) =>
-            this.submitVote(room, player, payload.targetUserId),
+            this.submitVote(room, player, payload.targetUserIds),
           );
         },
       );
@@ -245,8 +248,34 @@ export class GlitcherEngine {
           player.id !== socket.id ||
           !normalizedName ||
           room.state !== "LOBBY"
-        ) return;
+        ) {
+          return;
+        }
         player.name = normalizedName;
+        this.broadcastState(room.id);
+      });
+
+      socket.on("updateProfile", (payload: GlitcherUpdateProfilePayload) => {
+        if (!isObject(payload)) return;
+        const room = this.getSocketRoom(socket);
+        const userId = socket.data.userId as string | undefined;
+        const player = userId
+          ? room?.players.find((candidate) => candidate.userId === userId)
+          : undefined;
+        if (!room || !player || player.id !== socket.id) return;
+
+        const normalizedName = normalizeName(payload.name);
+        if (normalizedName && room.state === "LOBBY") {
+          player.name = normalizedName;
+        }
+        if (payload.avatarUrl === null || payload.avatarUrl === "") {
+          player.avatarUrl = undefined;
+        } else if (
+          typeof payload.avatarUrl === "string" &&
+          payload.avatarUrl.trim()
+        ) {
+          player.avatarUrl = payload.avatarUrl.trim().slice(0, 2_048);
+        }
         this.broadcastState(room.id);
       });
 
@@ -285,17 +314,18 @@ export class GlitcherEngine {
       timing: {
         roleReveal: disabledGameplayTimer(),
         question: disabledGameplayTimer(),
-        answer: disabledGameplayTimer(),
         vote: disabledGameplayTimer(),
       },
       selectedSceneIndex: null,
       totalAvailableScenes: GLITCHER_SCENES.length,
       sceneNumber: 0,
-      seatOrderUserIds: [],
       usedSceneIds: [],
       phaseId: randomUUID(),
-      questionRound: null,
-      answerLog: [],
+      glitchCount: 1,
+      votesRequiredPerPlayer: 1,
+      glitchUserIds: [],
+      roundQuestions: [],
+      currentQuestionIndex: 0,
       votes: {},
       latestReveal: null,
       processedActionIds: new Map(),
@@ -353,7 +383,6 @@ export class GlitcherEngine {
     }
 
     const existing = room.players.find((player) => player.userId === userId);
-
     if (existing) {
       const isCurrentSocket = existing.id === socket.id;
       if (
@@ -373,8 +402,13 @@ export class GlitcherEngine {
         previousSocket?.emit("sessionReplaced");
         previousSocket?.disconnect(true);
       }
+
       existing.name = playerName;
-      if (avatarUrl) existing.avatarUrl = avatarUrl;
+      if (payload.avatarUrl === null) {
+        existing.avatarUrl = undefined;
+      } else if (avatarUrl) {
+        existing.avatarUrl = avatarUrl;
+      }
       existing.status = "connected";
       markConnectionRestored(existing);
       this.clearReconnectGrace(room.id, existing.userId);
@@ -384,7 +418,9 @@ export class GlitcherEngine {
       socket.data.roomId = room.id;
       socket.data.userId = existing.userId;
       await socket.join(room.id);
-      socket.emit("sessionEstablished", { reconnectToken: capability.reconnectToken });
+      socket.emit("sessionEstablished", {
+        reconnectToken: capability.reconnectToken,
+      });
       this.clearEmptyRoomCleanup(room.id);
       this.broadcastState(room.id);
       return;
@@ -393,7 +429,8 @@ export class GlitcherEngine {
     const isSpectator = room.state !== "LOBBY";
     if (
       isSpectator &&
-      room.players.filter((player) => player.isSpectator).length >= MAX_SPECTATORS_PER_ROOM
+      room.players.filter((player) => player.isSpectator).length >=
+        MAX_SPECTATORS_PER_ROOM
     ) {
       socket.emit("glitcherError", {
         code: "SPECTATOR_LIMIT_REACHED",
@@ -403,12 +440,49 @@ export class GlitcherEngine {
     }
 
     const seatedPlayers = this.getSeatedPlayers(room);
-    if (!isSpectator && seatedPlayers.length >= room.settings.maxPlayers) {
-      socket.emit("glitcherError", "Phòng đã đủ số lượng người chơi.");
-      return;
+    if (!isSpectator) {
+      const connectedSeated = seatedPlayers.filter(
+        (candidate) => candidate.status === "connected",
+      );
+      if (connectedSeated.length >= room.settings.maxPlayers) {
+        socket.emit(
+          "glitcherError",
+          `Phòng đã đủ tối đa ${room.settings.maxPlayers} người chơi.`,
+        );
+        return;
+      }
+
+      // Evict oldest disconnected ghost seats in LOBBY if they occupy the cap
+      if (seatedPlayers.length >= room.settings.maxPlayers) {
+        const disconnectedSeated = seatedPlayers
+          .filter((candidate) => candidate.status === "disconnected")
+          .sort(
+            (left, right) =>
+              (left.disconnectedAt ?? 0) - (right.disconnectedAt ?? 0),
+          );
+        const slotsToFree =
+          seatedPlayers.length - room.settings.maxPlayers + 1;
+        const toEvict = new Set(
+          disconnectedSeated.slice(0, slotsToFree).map((p) => p.userId),
+        );
+        toEvict.forEach((evictedUserId) =>
+          this.clearReconnectGrace(room.id, evictedUserId),
+        );
+        room.players = room.players.filter((p) => !toEvict.has(p.userId));
+        this.reindexPlayers(room);
+      }
     }
 
-    const isHost = seatedPlayers.length === 0;
+    const activeSeated = this.getSeatedPlayers(room);
+    const hasConnectedHost = activeSeated.some(
+      (candidate) => candidate.isHost && candidate.status === "connected",
+    );
+    const isHost = !isSpectator && !hasConnectedHost;
+    if (isHost) {
+      activeSeated.forEach((candidate) => {
+        candidate.isHost = false;
+      });
+    }
     const capability = issueReconnectCapability();
     const newPlayer: GlitcherPlayer = {
       id: socket.id,
@@ -416,21 +490,24 @@ export class GlitcherEngine {
       reconnectTokenHash: capability.reconnectTokenHash,
       name: playerName,
       avatarUrl,
-      seatIndex: isSpectator ? -1 : seatedPlayers.length,
-      isHost: isHost && !isSpectator,
+      seatIndex: isSpectator ? -1 : activeSeated.length,
+      isHost,
       isSpectator,
       status: "connected",
       connectionState: "connected",
-      isReady: isHost && !isSpectator,
+      isReady: isHost,
       hasConfirmedRole: false,
       hasVoted: false,
     };
 
     room.players.push(newPlayer);
+    this.reindexPlayers(room);
     socket.data.roomId = room.id;
     socket.data.userId = newPlayer.userId;
     await socket.join(room.id);
-    socket.emit("sessionEstablished", { reconnectToken: capability.reconnectToken });
+    socket.emit("sessionEstablished", {
+      reconnectToken: capability.reconnectToken,
+    });
     this.clearEmptyRoomCleanup(room.id);
     this.broadcastState(room.id);
   }
@@ -443,7 +520,11 @@ export class GlitcherEngine {
     options: { allowSpectator?: boolean } = {},
   ) {
     if (!isObject(payload)) {
-      this.respondToAction(socket, callback, fail("BAD_PAYLOAD", "Payload không hợp lệ."));
+      this.respondToAction(
+        socket,
+        callback,
+        fail("BAD_PAYLOAD", "Payload không hợp lệ."),
+      );
       return;
     }
 
@@ -491,7 +572,9 @@ export class GlitcherEngine {
       ack: result,
     });
     while (room.processedActionIds.size > MAX_PROCESSED_ACTIONS_PER_ROOM) {
-      const oldestKey = room.processedActionIds.keys().next().value as string | undefined;
+      const oldestKey = room.processedActionIds.keys().next().value as
+        | string
+        | undefined;
       if (!oldestKey) break;
       room.processedActionIds.delete(oldestKey);
     }
@@ -549,116 +632,148 @@ export class GlitcherEngine {
     player: GlitcherPlayer,
   ): GlitcherActionAck {
     if (room.state !== "LOBBY") {
-      return fail("INVALID_PHASE", "Chỉ có thể đổi trạng thái sẵn sàng ở lobby.");
+      return fail("INVALID_PHASE", "Chỉ có thể đổi trạng thái sẵn sàng ở Lobby.");
     }
     player.isReady = !player.isReady;
     this.broadcastState(room.id);
     return ok();
   }
 
-  private startTour(
+  private pickSceneForRound(
+    room: GlitcherRoom,
+    isFromReveal: boolean,
+  ): GlitcherScene | undefined {
+    if (isFromReveal && room.currentScene) {
+      const currentIndex = GLITCHER_SCENES.findIndex(
+        (scene) => scene.id === room.currentScene?.id,
+      );
+      if (currentIndex !== -1) {
+        const nextScene =
+          GLITCHER_SCENES[(currentIndex + 1) % GLITCHER_SCENES.length];
+        if (nextScene && !room.usedSceneIds.includes(nextScene.id)) {
+          room.usedSceneIds.push(nextScene.id);
+        }
+        return nextScene;
+      }
+    }
+
+    if (room.selectedSceneIndex !== null) {
+      const chosen = GLITCHER_SCENES[room.selectedSceneIndex];
+      room.selectedSceneIndex = null;
+      if (chosen) {
+        if (!room.usedSceneIds.includes(chosen.id)) {
+          room.usedSceneIds.push(chosen.id);
+        }
+        return chosen;
+      }
+    }
+
+    let unusedScenes = GLITCHER_SCENES.filter(
+      (scene) => !room.usedSceneIds.includes(scene.id),
+    );
+    if (unusedScenes.length === 0) {
+      room.usedSceneIds = [];
+      unusedScenes = [...GLITCHER_SCENES];
+    }
+
+    const picked = unusedScenes[Math.floor(Math.random() * unusedScenes.length)];
+    if (picked) {
+      room.usedSceneIds.push(picked.id);
+    }
+    return picked;
+  }
+
+  private startRound(
     room: GlitcherRoom,
     player: GlitcherPlayer,
   ): GlitcherActionAck {
     if (room.state !== "LOBBY" && room.state !== "REVEAL") {
-      return fail("INVALID_PHASE", "Chỉ có thể bắt đầu trận từ lobby hoặc sau khi kết thúc.");
+      return fail(
+        "INVALID_PHASE",
+        "Chỉ có thể bắt đầu ván mới từ Lobby hoặc màn Kết quả.",
+      );
     }
     if (!player.isHost) {
-      return fail("HOST_ONLY", "Chỉ chủ phòng mới có thể bắt đầu trận đấu.");
+      return fail("HOST_ONLY", "Chỉ chủ phòng mới có thể bắt đầu ván chơi.");
     }
 
-    const connectedPlayers = this.getSeatedPlayers(room).filter(
-      (p) => p.status === "connected",
+    const connectedSeated = this.getSeatedPlayers(room).filter(
+      (candidate) => candidate.status === "connected",
     );
     if (
-      connectedPlayers.length < room.settings.minPlayers ||
-      connectedPlayers.length > room.settings.maxPlayers
+      connectedSeated.length < room.settings.minPlayers ||
+      connectedSeated.length > room.settings.maxPlayers
     ) {
       return fail(
         "INVALID_PLAYER_COUNT",
-        `Cần từ ${room.settings.minPlayers} đến ${room.settings.maxPlayers} người để bắt đầu.`,
+        `Cần từ ${room.settings.minPlayers} đến ${room.settings.maxPlayers} người chơi để bắt đầu.`,
       );
     }
     if (
       room.state === "LOBBY" &&
-      connectedPlayers.some((candidate) => !candidate.isReady)
+      connectedSeated.some((candidate) => !candidate.isReady)
     ) {
       return fail(
         "PLAYERS_NOT_READY",
-        "Tất cả người chơi phải sẵn sàng trước khi bắt đầu.",
+        "Tất cả người chơi phải bấm Sẵn sàng trước khi bắt đầu.",
       );
     }
 
-    const spectators = room.players.filter((candidate) => candidate.isSpectator);
-    room.players = [...connectedPlayers, ...spectators];
-    this.ensureHost(room);
-    this.reindexPlayers(room);
-    room.sceneNumber += 1;
-    room.seatOrderUserIds = connectedPlayers.map((p) => p.userId);
-    room.answerLog = [];
-    room.votes = {};
-    room.latestReveal = null;
-
-    connectedPlayers.forEach((p) => {
-      p.isReady = false;
-      p.hasConfirmedRole = false;
-      p.hasVoted = false;
-      delete p.assignment;
-    });
-
-    // Select scene
-    let sceneToPlay =
-      room.selectedSceneIndex !== null
-        ? GLITCHER_SCENES[room.selectedSceneIndex]
-        : undefined;
-
-    if (!sceneToPlay) {
-      sceneToPlay = GLITCHER_SCENES[Math.floor(Math.random() * GLITCHER_SCENES.length)];
-    }
-
+    const sceneToPlay = this.pickSceneForRound(room, room.state === "REVEAL");
     if (!sceneToPlay) {
       return fail("NO_SCENE", "Không thể tải dữ liệu màn chơi.");
     }
 
-    room.currentScene = sceneToPlay;
+    const spectators = room.players.filter((candidate) => candidate.isSpectator);
+    room.players = [...connectedSeated, ...spectators];
+    this.ensureHost(room);
+    this.reindexPlayers(room);
 
-    const playerCount = connectedPlayers.length;
-    const isDualGlitch = playerCount > 10;
-    const glitchSlots = isDualGlitch ? 2 : 1;
-    const trueRoles = sceneToPlay.roles.slice(0, playerCount - glitchSlots);
+    const playerCount = connectedSeated.length;
+    const glitchCount = getGlitchCountForPlayers(playerCount);
+    const shuffledPlayers = shuffleGlitcherItems(connectedSeated);
+    const glitchPlayers = shuffledPlayers.slice(0, glitchCount);
+    const shuffledNormalRoles = shuffleGlitcherItems(sceneToPlay.roles);
+    const shuffledGlitchRoles = shuffleGlitcherItems(
+      sceneToPlay.glitch_scene.roles,
+    );
 
-    // Pick glitch role(s): for dual glitch each picks one of the 2 available glitch roles
-    const glitchRoles = sceneToPlay.glitch_scene.roles;
-
-    // Randomly select glitch player(s) — must be distinct
-    const shuffledPlayers = shuffleGlitcherItems(connectedPlayers);
-    const glitchPlayers = shuffledPlayers.slice(0, glitchSlots);
-
-    const shuffledTrueRoles = shuffleGlitcherItems(trueRoles);
-    let roleIndex = 0;
-
-    connectedPlayers.forEach((scenePlayer) => {
-      const glitchIndex = glitchPlayers.findIndex((gp) => gp.userId === scenePlayer.userId);
+    let normalRoleIndex = 0;
+    connectedSeated.forEach((candidate) => {
+      const glitchIndex = glitchPlayers.findIndex(
+        (gp) => gp.userId === candidate.userId,
+      );
       const isGlitch = glitchIndex !== -1;
-      // For dual glitch: glitchIndex 0 gets roles[0], glitchIndex 1 gets roles[1]
-      // For single glitch: glitchIndex 0 gets a random role from glitchRoles
-      const glitchRole = isDualGlitch
-        ? (glitchRoles[glitchIndex] ?? glitchRoles[0])
-        : glitchRoles[Math.floor(Math.random() * glitchRoles.length)];
+      const role = isGlitch
+        ? (shuffledGlitchRoles[glitchIndex] ?? shuffledGlitchRoles[0])
+        : shuffledNormalRoles[normalRoleIndex++];
+
       const assignment: GlitcherAssignment = {
         sceneId: sceneToPlay.id,
-        role: isGlitch ? glitchRole : shuffledTrueRoles[roleIndex++],
+        role,
         isGlitch,
       };
-      scenePlayer.assignment = assignment;
-      scenePlayer.hasConfirmedRole = false;
-      scenePlayer.hasVoted = false;
+      candidate.assignment = assignment;
+      candidate.isReady = false;
+      candidate.hasConfirmedRole = false;
+      candidate.hasVoted = false;
     });
 
-    room.glitchUserId = glitchPlayers[0].userId;
-    room.glitchUserIds = glitchPlayers.map((p) => p.userId);
+    room.sceneNumber += 1;
+    room.currentScene = sceneToPlay;
+    room.glitchCount = glitchCount;
+    room.votesRequiredPerPlayer = glitchCount;
+    room.glitchUserIds = glitchPlayers.map((gp) => gp.userId);
+    room.roundQuestions = selectGlitcherQuestions(
+      sceneToPlay.questions,
+      room.settings.questionsPerRound,
+    );
+    room.currentQuestionIndex = 0;
+    room.votes = {};
+    room.latestReveal = null;
     room.phaseId = randomUUID();
     room.state = "ROLE_REVEAL";
+
     this.broadcastState(room.id);
     return ok();
   }
@@ -668,216 +783,132 @@ export class GlitcherEngine {
     player: GlitcherPlayer,
   ): GlitcherActionAck {
     if (room.state !== "ROLE_REVEAL") {
-      return fail("INVALID_PHASE", "Hiện không ở bước xem vai.");
+      return fail("INVALID_PHASE", "Hiện không ở pha Nhận vai & Diễn câm.");
     }
     if (!player.assignment) {
       return fail("NO_ASSIGNMENT", "Bạn chưa được phát vai.");
     }
 
-    player.hasConfirmedRole = true;
-    const allConfirmed = this.getSeatedPlayers(room).every(
-      (candidate) => candidate.hasConfirmedRole,
-    );
+    player.hasConfirmedRole = !player.hasConfirmedRole;
+
+    const seatedPlayers = this.getSeatedPlayers(room);
+    const allConfirmed =
+      seatedPlayers.length > 0 &&
+      seatedPlayers.every((candidate) => candidate.hasConfirmedRole);
 
     if (allConfirmed) {
-      this.startPerformanceAndQuestions(room);
-    } else {
-      this.broadcastState(room.id);
+      room.state = "QUESTIONS";
+      room.currentQuestionIndex = 0;
+      room.phaseId = randomUUID();
     }
+
+    this.broadcastState(room.id);
     return ok();
   }
 
-  private startPerformanceAndQuestions(room: GlitcherRoom) {
-    if (room.seatOrderUserIds.length === 0) {
-      this.resetToLobby(room);
-      this.broadcastState(room.id);
-      return;
-    }
-    this.setupPerformerTurn(room, 0);
-  }
-
-  private setupPerformerTurn(room: GlitcherRoom, performerIndex: number) {
-    const seats = room.seatOrderUserIds;
-    if (performerIndex >= seats.length) {
-      // All performers have finished! Move to Discussion & Voting phase.
-      this.enterDiscussion(room);
-      return;
-    }
-
-    const targetUserId = seats[performerIndex];
-
-    // Pick 3 questioners in seat order right after targetUserId
-    const questionerUserIds: string[] = [];
-    for (let i = 1; i < seats.length && questionerUserIds.length < 3; i++) {
-      const candidateUserId = seats[(performerIndex + i) % seats.length];
-      if (candidateUserId !== targetUserId) {
-        questionerUserIds.push(candidateUserId);
-      }
-    }
-
-    room.questionRound = {
-      targetUserId,
-      performerIndex,
-      totalPerformers: seats.length,
-      questionerUserIds,
-      currentQuestionerUserId: questionerUserIds[0] ?? null,
-      turnIndex: 0,
-      stage: "SELECTING",
-      selectedQuestionId: null,
-      usedQuestionIds: [],
-    };
-
-    room.state = "PERFORMANCE_AND_QUESTIONS";
-    room.phaseId = randomUUID();
-    this.broadcastState(room.id);
-  }
-
-  private selectQuestion(
+  private stepQuestion(
     room: GlitcherRoom,
     player: GlitcherPlayer,
-    questionId: unknown,
+    delta: -1 | 1,
   ): GlitcherActionAck {
-    if (
-      room.state !== "PERFORMANCE_AND_QUESTIONS" ||
-      !room.questionRound ||
-      room.questionRound.stage !== "SELECTING"
-    ) {
-      return fail("INVALID_PHASE", "Hiện không ở bước chọn câu hỏi.");
+    if (room.state !== "QUESTIONS") {
+      return fail("INVALID_PHASE", "Hiện không ở pha Hỏi đáp.");
     }
-    if (room.questionRound.currentQuestionerUserId !== player.userId) {
-      return fail("NOT_QUESTIONER", "Chưa đến lượt bạn chọn câu hỏi.");
-    }
-    if (typeof questionId !== "string") {
-      return fail("INVALID_QUESTION", "Câu hỏi không hợp lệ.");
+    if (!player.isHost) {
+      return fail("HOST_ONLY", "Chỉ chủ phòng mới điều khiển chuyển câu hỏi.");
     }
 
-    const scene = room.currentScene;
-    const round = room.questionRound;
-    if (!scene || !round) {
-      return fail("NO_ACTIVE_SCENE", "Không có màn chơi đang diễn ra.");
+    const nextIndex = room.currentQuestionIndex + delta;
+    if (nextIndex < 0 || nextIndex >= room.roundQuestions.length) {
+      return fail("OUT_OF_BOUNDS", "Không thể chuyển thêm câu hỏi theo hướng này.");
     }
 
-    if (
-      !scene.questions.some(
-        (_q, index) => getPublicQuestionId(index) === questionId,
-      )
-    ) {
-      return fail("INVALID_QUESTION", "Câu hỏi không thuộc màn chơi hiện tại.");
-    }
-
-    round.selectedQuestionId = questionId;
-    round.usedQuestionIds.push(questionId);
-    round.stage = "ANSWERING";
+    room.currentQuestionIndex = nextIndex;
     this.broadcastState(room.id);
     return ok();
   }
 
-  private answerQuestion(
+  private startVoting(
     room: GlitcherRoom,
     player: GlitcherPlayer,
-    answer: unknown,
   ): GlitcherActionAck {
-    if (
-      room.state !== "PERFORMANCE_AND_QUESTIONS" ||
-      !room.questionRound ||
-      room.questionRound.stage !== "ANSWERING"
-    ) {
-      return fail("INVALID_PHASE", "Hiện không ở bước trả lời câu hỏi.");
+    if (room.state !== "QUESTIONS") {
+      return fail("INVALID_PHASE", "Hiện không ở pha Hỏi đáp.");
+    }
+    if (!player.isHost) {
+      return fail("HOST_ONLY", "Chỉ chủ phòng mới có thể mở pha Bỏ phiếu.");
+    }
+    if (room.currentQuestionIndex < room.roundQuestions.length - 1) {
+      return fail(
+        "QUESTIONS_NOT_FINISHED",
+        "Hãy đi qua hết 4 câu hỏi trước khi bắt đầu Vote.",
+      );
     }
 
-    const round = room.questionRound;
-    if (round.targetUserId !== player.userId) {
-      return fail("NOT_TARGET", "Chỉ người đang diễn mới được trả lời câu hỏi.");
-    }
-
-    if (typeof answer !== "boolean") {
-      return fail("INVALID_ANSWER", "Câu trả lời phải là Có (true) hoặc Không (false).");
-    }
-
-    const questioner = room.players.find(
-      (p) => p.userId === round.currentQuestionerUserId,
-    );
-    const questionIndex = round.selectedQuestionId
-      ? parseInt(round.selectedQuestionId.replace("q-", ""), 10) - 1
-      : -1;
-    const question =
-      room.currentScene && questionIndex >= 0
-        ? room.currentScene.questions[questionIndex]
-        : undefined;
-
-    const logEntry: GlitcherAnswerLogEntry = {
-      id: randomUUID(),
-      targetUserId: player.userId,
-      targetName: player.name,
-      questionerUserId: questioner?.userId ?? "",
-      questionerName: questioner?.name ?? "Người hỏi",
-      questionText: question?.text ?? "Câu hỏi",
-      answer,
-    };
-
-    room.answerLog.push(logEntry);
-
-    // Advance question turn
-    round.turnIndex += 1;
-    if (
-      round.turnIndex < 3 &&
-      round.turnIndex < round.questionerUserIds.length
-    ) {
-      round.currentQuestionerUserId =
-        round.questionerUserIds[round.turnIndex] ?? null;
-      round.stage = "SELECTING";
-      round.selectedQuestionId = null;
-    } else {
-      // Finished 3 questions for current target, setup next performer
-      this.setupPerformerTurn(room, round.performerIndex + 1);
-      return ok();
-    }
-
-    this.broadcastState(room.id);
-    return ok();
-  }
-
-  private enterDiscussion(room: GlitcherRoom) {
-    room.state = "DISCUSSION";
-    room.questionRound = null;
-    room.phaseId = randomUUID();
+    room.state = "VOTING";
     room.votes = {};
-    this.getSeatedPlayers(room).forEach((p) => {
-      p.hasVoted = false;
+    room.phaseId = randomUUID();
+    this.getSeatedPlayers(room).forEach((candidate) => {
+      candidate.hasVoted = false;
     });
+
     this.broadcastState(room.id);
+    return ok();
   }
 
   private submitVote(
     room: GlitcherRoom,
     player: GlitcherPlayer,
-    targetUserId: unknown,
+    rawTargetUserIds: unknown,
   ): GlitcherActionAck {
-    if (room.state !== "DISCUSSION") {
-      return fail("INVALID_PHASE", "Hiện không ở bước thảo luận & vote.");
+    if (room.state !== "VOTING") {
+      return fail("INVALID_PHASE", "Hiện không ở pha Bỏ phiếu.");
     }
     if (player.hasVoted || room.votes[player.userId]) {
-      return fail("VOTE_LOCKED", "Phiếu của bạn đã được ghi nhận.");
+      return fail("VOTE_LOCKED", "Phiếu bầu của bạn đã được xác nhận.");
     }
-    if (typeof targetUserId !== "string" || targetUserId === player.userId) {
-      return fail("INVALID_VOTE", "Bạn không thể vote cho chính mình.");
+    if (!Array.isArray(rawTargetUserIds)) {
+      return fail("INVALID_VOTE", "Danh sách người được chọn không hợp lệ.");
     }
-    const target = room.players.find(
-      (candidate) => candidate.userId === targetUserId,
+
+    const targetUserIds = rawTargetUserIds.filter(
+      (id): id is string => typeof id === "string" && id.trim().length > 0,
     );
-    if (!target) {
-      return fail("INVALID_VOTE", "Người được chọn không còn trong trận.");
+    const requiredVotes = room.votesRequiredPerPlayer;
+
+    if (targetUserIds.length !== requiredVotes) {
+      return fail(
+        "INVALID_VOTE_COUNT",
+        requiredVotes === 1
+          ? "Vui lòng chọn đúng 1 người."
+          : `Vui lòng chọn đúng ${requiredVotes} người khác nhau.`,
+      );
+    }
+
+    const uniqueTargets = new Set(targetUserIds);
+    if (uniqueTargets.size !== requiredVotes) {
+      return fail("DUPLICATE_VOTE", "Không thể chọn trùng cùng một người.");
+    }
+    if (uniqueTargets.has(player.userId)) {
+      return fail("SELF_VOTE_FORBIDDEN", "Bạn không thể tự vote cho chính mình.");
+    }
+
+    const seatedIds = new Set(this.getSeatedPlayers(room).map((p) => p.userId));
+    if (targetUserIds.some((id) => !seatedIds.has(id))) {
+      return fail("INVALID_TARGET", "Người được chọn không nằm trong ván chơi.");
     }
 
     room.votes[player.userId] = {
       voterUserId: player.userId,
-      targetUserId: target.userId,
+      targetUserIds,
       submittedAt: Date.now(),
-      timedOut: false,
     };
     player.hasVoted = true;
 
-    if (this.getSeatedPlayers(room).every((candidate) => candidate.hasVoted)) {
+    const allVoted = this.getSeatedPlayers(room).every(
+      (candidate) => candidate.hasVoted,
+    );
+    if (allVoted) {
       this.resolveVoting(room);
     } else {
       this.broadcastState(room.id);
@@ -886,12 +917,18 @@ export class GlitcherEngine {
   }
 
   private resolveVoting(room: GlitcherRoom) {
-    if (!room.currentScene || !room.glitchUserId) return;
+    const scene = room.currentScene;
+    if (!scene || room.glitchUserIds.length === 0) {
+      this.resetToLobby(room);
+      this.broadcastState(room.id);
+      return;
+    }
 
-    const glitchUserIds = room.glitchUserIds ?? [room.glitchUserId];
-    const glitchPlayers = glitchUserIds
-      .map((id) => room.players.find((p) => p.userId === id))
-      .filter((p): p is GlitcherPlayer => !!p);
+    const seatedPlayers = this.getSeatedPlayers(room);
+    const playerById = new Map(seatedPlayers.map((p) => [p.userId, p]));
+    const glitchPlayers = room.glitchUserIds
+      .map((id) => playerById.get(id))
+      .filter((p): p is GlitcherPlayer => Boolean(p));
 
     if (glitchPlayers.length === 0) {
       this.resetToLobby(room);
@@ -899,57 +936,64 @@ export class GlitcherEngine {
       return;
     }
 
-    const totalPlayers = this.getSeatedPlayers(room).length;
-
-    // Tally combined votes for all glitchers (treat all glitchers as one team)
-    let glitchVoteTotal = 0;
-    glitchUserIds.forEach((glitchId) => {
-      Object.values(room.votes).forEach((vote) => {
-        if (vote.targetUserId === glitchId) glitchVoteTotal++;
-      });
+    const votesByVoter: Record<string, string[]> = {};
+    seatedPlayers.forEach((candidate) => {
+      votesByVoter[candidate.userId] =
+        room.votes[candidate.userId]?.targetUserIds ?? [];
     });
 
-    // Win condition: combined glitch votes must be > half of total players
-    const majority = totalPlayers / 2;
-    let outcome: GlitcherOutcome;
-    if (glitchVoteTotal > majority) {
-      outcome = "NORMAL_WIN"; // Dân thắng
-    } else if (glitchVoteTotal === majority) {
-      outcome = "TIE"; // Hòa (chính xác nửa)
-    } else {
-      outcome = "GLITCH_WIN"; // Glitch thắng
-    }
+    const evaluation = evaluateGlitcherOutcome({
+      seatedUserIds: seatedPlayers.map((p) => p.userId),
+      glitchUserIds: room.glitchUserIds,
+      votesByVoter,
+    });
 
     const primaryGlitch = glitchPlayers[0];
-
     const reveal: GlitcherSceneReveal = {
       sceneNumber: room.sceneNumber,
       trueScene: {
-        title: room.currentScene.title,
-        description: room.currentScene.description,
+        title: scene.title,
+        description: scene.description,
       },
       glitchScene: {
-        title: room.currentScene.glitch_scene.title,
-        description: room.currentScene.glitch_scene.description,
+        title: scene.glitch_scene.title,
+        description: scene.glitch_scene.description,
       },
+      glitchCount: room.glitchCount,
       glitchUserId: primaryGlitch.userId,
       glitchPlayerName: primaryGlitch.name,
-      glitchUserIds,
+      glitchUserIds: glitchPlayers.map((p) => p.userId),
       glitchPlayerNames: glitchPlayers.map((p) => p.name),
-      votes: this.getSeatedPlayers(room).map((player) => {
-        const vote = room.votes[player.userId];
-        const target = vote?.targetUserId
-          ? room.players.find((c) => c.userId === vote.targetUserId)
-          : undefined;
+      suspectUserIds: evaluation.suspectUserIds,
+      voteTallies: evaluation.tallies.map((entry) => ({
+        userId: entry.userId,
+        name: playerById.get(entry.userId)?.name ?? "Người chơi",
+        votes: entry.votes,
+        rank: entry.rank,
+        isGlitch: entry.isGlitch,
+        isSuspect: entry.isSuspect,
+      })),
+      votes: seatedPlayers.map((voter) => {
+        const targetIds = room.votes[voter.userId]?.targetUserIds ?? [];
         return {
-          voterUserId: player.userId,
-          voterName: player.name,
-          targetUserId: vote?.targetUserId ?? null,
-          targetName: target?.name ?? null,
-          timedOut: vote?.timedOut ?? false,
+          voterUserId: voter.userId,
+          voterName: voter.name,
+          targetUserIds: targetIds,
+          targetNames: targetIds.map(
+            (id) => playerById.get(id)?.name ?? "Không rõ",
+          ),
         };
       }),
-      outcome,
+      playerRoles: seatedPlayers.map((candidate) => ({
+        userId: candidate.userId,
+        name: candidate.name,
+        roleName: candidate.assignment?.role.name ?? "—",
+        roleAction: candidate.assignment?.role.action ?? "",
+        isGlitch: Boolean(candidate.assignment?.isGlitch),
+      })),
+      outcome: evaluation.outcome,
+      outcomeReasonCode: evaluation.reasonCode,
+      outcomeReason: evaluation.reason,
       revealedAt: Date.now(),
     };
 
@@ -964,10 +1008,10 @@ export class GlitcherEngine {
     player: GlitcherPlayer,
   ): GlitcherActionAck {
     if (room.state === "LOBBY") {
-      return fail("INVALID_PHASE", "Phòng đã ở lobby.");
+      return fail("INVALID_PHASE", "Phòng đã ở Lobby.");
     }
     if (!player.isHost) {
-      return fail("HOST_ONLY", "Chỉ chủ phòng mới có thể đưa phòng về lobby.");
+      return fail("HOST_ONLY", "Chỉ chủ phòng mới có thể đưa phòng về Lobby.");
     }
     this.resetToLobby(room);
     this.broadcastState(room.id);
@@ -993,7 +1037,10 @@ export class GlitcherEngine {
         candidate.userId !== player.userId,
     );
     if (!target) {
-      return fail("INVALID_TARGET", "Không tìm thấy người nhận quyền đang online.");
+      return fail(
+        "INVALID_TARGET",
+        "Không tìm thấy người nhận quyền đang online.",
+      );
     }
     player.isHost = false;
     target.isHost = true;
@@ -1024,9 +1071,6 @@ export class GlitcherEngine {
     room.players = room.players.filter(
       (candidate) => candidate.userId !== player.userId,
     );
-    room.seatOrderUserIds = room.seatOrderUserIds.filter(
-      (userId) => userId !== player.userId,
-    );
     this.ensureHost(room);
     this.reindexPlayers(room);
 
@@ -1044,31 +1088,42 @@ export class GlitcherEngine {
   }
 
   private resetToLobby(room: GlitcherRoom) {
-    room.players = room.players.filter((p) => p.status === "connected" || !p.isSpectator);
-    this.ensureHost(room);
-    this.reindexPlayers(room);
-    room.state = "LOBBY";
-    room.seatOrderUserIds = [];
-    room.currentScene = undefined;
-    room.glitchUserId = undefined;
-    room.glitchUserIds = undefined;
-    room.questionRound = null;
-    room.answerLog = [];
-    room.votes = {};
-    room.latestReveal = null;
-    room.phaseId = randomUUID();
+    room.players = room.players.filter((player) => player.status === "connected");
+    let seatedCount = 0;
     room.players.forEach((player) => {
+      if (seatedCount < room.settings.maxPlayers) {
+        player.isSpectator = false;
+        seatedCount += 1;
+      } else {
+        player.isSpectator = true;
+      }
       player.isReady = false;
       player.hasConfirmedRole = false;
       player.hasVoted = false;
       delete player.assignment;
     });
+
+    this.ensureHost(room);
+    const host = room.players.find((p) => p.isHost && !p.isSpectator);
+    if (host) host.isReady = true;
+    this.reindexPlayers(room);
+
+    room.state = "LOBBY";
+    room.currentScene = undefined;
+    room.glitchCount = 1;
+    room.votesRequiredPerPlayer = 1;
+    room.glitchUserIds = [];
+    room.roundQuestions = [];
+    room.currentQuestionIndex = 0;
+    room.votes = {};
+    room.latestReveal = null;
+    room.phaseId = randomUUID();
   }
 
   private handleDisconnect(socket: Socket) {
     const room = this.getSocketRoom(socket);
     if (!room) return;
-    const player = room.players.find((c) => c.id === socket.id);
+    const player = room.players.find((candidate) => candidate.id === socket.id);
     if (!player) return;
 
     player.status = "disconnected";
@@ -1080,19 +1135,32 @@ export class GlitcherEngine {
   private scheduleReconnectGrace(room: GlitcherRoom, player: GlitcherPlayer) {
     this.clearReconnectGrace(room.id, player.userId);
     const key = `${room.id}:${player.userId}`;
-    const delay = Math.max(0, (player.reconnectDeadlineAt ?? Date.now()) - Date.now());
+    const delay = Math.max(
+      0,
+      (player.reconnectDeadlineAt ?? Date.now()) - Date.now(),
+    );
     const timer = setTimeout(() => {
       this.reconnectGraceTimers.delete(key);
       const currentRoom = this.rooms.get(room.id);
-      const current = currentRoom?.players.find((candidate) => candidate.userId === player.userId);
-      if (!currentRoom || !current || current.connectionState !== "temporarily_disconnected") return;
+      const current = currentRoom?.players.find(
+        (candidate) => candidate.userId === player.userId,
+      );
+      if (
+        !currentRoom ||
+        !current ||
+        current.connectionState !== "temporarily_disconnected"
+      ) {
+        return;
+      }
       markConnectionAbandoned(current);
       if (current.isHost) {
         current.isHost = false;
         this.ensureHost(currentRoom);
       }
       if (currentRoom.state === "LOBBY") {
-        currentRoom.players = currentRoom.players.filter((candidate) => candidate.userId !== current.userId);
+        currentRoom.players = currentRoom.players.filter(
+          (candidate) => candidate.userId !== current.userId,
+        );
         this.reindexPlayers(currentRoom);
         if (currentRoom.players.length === 0) {
           this.scheduleEmptyRoomCleanup(currentRoom.id);
@@ -1117,8 +1185,14 @@ export class GlitcherEngine {
 
   private ensureHost(room: GlitcherRoom) {
     if (room.players.length === 0) return;
-    const host = room.players.find((player) => player.isHost && !player.isSpectator);
+    const host = room.players.find(
+      (player) =>
+        player.isHost && !player.isSpectator && player.status === "connected",
+    );
     if (host) return;
+    room.players.forEach((player) => {
+      player.isHost = false;
+    });
     const nextHost = room.players.find(
       (player) => player.status === "connected" && !player.isSpectator,
     );
@@ -1198,13 +1272,6 @@ export class GlitcherEngine {
     viewer: GlitcherPlayer | undefined,
   ): GlitcherClientState {
     const sceneIsVisible = room.state !== "LOBBY";
-    const questions =
-      sceneIsVisible && room.currentScene
-        ? room.currentScene.questions.map((question, index) => ({
-            id: getPublicQuestionId(index),
-            text: question.text,
-          }))
-        : [];
 
     let privateCard: GlitcherPrivateCard | null = null;
     if (sceneIsVisible && room.currentScene && viewer?.assignment) {
@@ -1224,20 +1291,25 @@ export class GlitcherEngine {
       };
     }
 
-    const publicPlayers: GlitcherPublicPlayer[] = room.players.map(
-      (player) => ({
-        userId: player.userId,
-        name: player.name,
-        avatarUrl: player.avatarUrl,
-        seatIndex: player.seatIndex,
-        isHost: player.isHost,
-        isSpectator: player.isSpectator,
-        status: player.status,
-        isReady: player.isReady,
-        hasConfirmedRole: player.hasConfirmedRole,
-        hasVoted: player.hasVoted,
-      }),
-    );
+    const publicPlayers: GlitcherPublicPlayer[] = room.players.map((player) => ({
+      userId: player.userId,
+      name: player.name,
+      avatarUrl: player.avatarUrl,
+      seatIndex: player.seatIndex,
+      isHost: player.isHost,
+      isSpectator: player.isSpectator,
+      status: player.status,
+      isReady: player.isReady,
+      hasConfirmedRole: player.hasConfirmedRole,
+      hasVoted: player.hasVoted,
+    }));
+
+    const myVoteTargetIds =
+      viewer && room.votes[viewer.userId]
+        ? [...room.votes[viewer.userId].targetUserIds]
+        : [];
+
+    const seatedPlayers = this.getSeatedPlayers(room);
 
     return {
       roomId: room.id,
@@ -1250,15 +1322,19 @@ export class GlitcherEngine {
       totalAvailableScenes: room.totalAvailableScenes,
       sceneNumber: room.sceneNumber,
       phaseId: room.phaseId,
-      questions,
+      glitchCount: room.glitchCount,
+      votesRequiredPerPlayer: room.votesRequiredPerPlayer,
+      questions: sceneIsVisible
+        ? room.roundQuestions.map(({ id, text }) => ({ id, text }))
+        : [],
+      currentQuestionIndex: room.currentQuestionIndex,
       privateCard,
-      questionRound: room.questionRound,
-      answerLog: room.answerLog,
+      myVoteTargetIds,
       voteProgress:
-        room.state === "DISCUSSION"
+        room.state === "VOTING"
           ? {
-              submitted: this.getSeatedPlayers(room).filter((player) => player.hasVoted).length,
-              required: this.getSeatedPlayers(room).length,
+              submitted: seatedPlayers.filter((p) => p.hasVoted).length,
+              required: seatedPlayers.length,
             }
           : null,
       latestReveal: room.state === "REVEAL" ? room.latestReveal : null,

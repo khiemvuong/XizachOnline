@@ -85,26 +85,38 @@ export default function GlitcherHomePage() {
         return;
       }
 
-      setErrorMessage("Mã phòng không tồn tại hoặc tour đã kết thúc.");
+      setErrorMessage("Mã phòng không tồn tại hoặc ván đã kết thúc.");
     });
   };
 
   return (
     <main className="glitcher-theme glitcher-entry">
-      <button
-        type="button"
-        onClick={() => router.push("/")}
-        className="glitcher-entry__back"
-        aria-label="Quay về trang chọn game"
-      >
-        <ArrowLeft aria-hidden="true" />
-        <span>Trang chủ</span>
-      </button>
-
       <div className="glitcher-glitch-overlay" aria-hidden="true" />
+      <Image
+        src={GLITCHER_ASSETS.raster.roseCorner}
+        alt=""
+        aria-hidden="true"
+        width={1448}
+        height={1086}
+        sizes="40vw"
+        className="glitcher-stage-rose-corner is-subtle"
+      />
 
       <section className="glitcher-entry__hero" aria-label="The Glitcher">
-        <BrandMark tagline="Mọi dữ liệu đều đáng ngờ" />
+        <div className="glitcher-entry__hero-top">
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            className="glitcher-entry__back"
+            aria-label="Quay về trang chọn game"
+          >
+            <ArrowLeft aria-hidden="true" />
+            <span>Trang chủ</span>
+          </button>
+
+          <BrandMark tagline="Mọi dữ liệu đều đáng ngờ" />
+        </div>
+
         <Image
           src={GLITCHER_ASSETS.raster.roseHero}
           alt=""
@@ -112,12 +124,15 @@ export default function GlitcherHomePage() {
           width={1122}
           height={1402}
           priority
-          sizes="(max-width: 1023px) 38vw, 48vw"
+          sizes="(max-width: 1023px) 40vw, 44vw"
           className="glitcher-entry__rose"
         />
       </section>
 
-      <section className="glitcher-entry__panel" aria-labelledby="glitcher-room-heading">
+      <section
+        className="glitcher-entry__panel"
+        aria-labelledby="glitcher-room-heading"
+      >
         <div className="glitcher-section-heading">
           <Image
             src={GLITCHER_ASSETS.vector.divider}
@@ -150,7 +165,9 @@ export default function GlitcherHomePage() {
           disabled={isBusy || roomCode.length !== 6}
           className="glitcher-primary-button"
         >
-          {isBusy ? <LoaderCircle className="glitcher-spinner" aria-hidden="true" /> : null}
+          {isBusy ? (
+            <LoaderCircle className="glitcher-spinner" aria-hidden="true" />
+          ) : null}
           <span>Vào phòng</span>
         </button>
 
@@ -163,7 +180,7 @@ export default function GlitcherHomePage() {
           Tạo phòng mới
         </button>
 
-        <p className="glitcher-entry__capacity">6–13 người</p>
+        <p className="glitcher-entry__capacity">4–8 người</p>
       </section>
     </main>
   );

@@ -2,199 +2,210 @@
   "game": {
     "id": "the-glitcher",
     "title": "The Glitcher",
-    "version": "1.0.0",
-    "language": "vi-VN"
+    "version": "2.0.0",
+    "language": "vi-VN",
+    "player_range": {
+      "min": 4,
+      "max": 8
+    },
+    "scaling": {
+      "4": {
+        "normal": 3,
+        "glitcher": 1
+      },
+      "5": {
+        "normal": 4,
+        "glitcher": 1
+      },
+      "6": {
+        "normal": 5,
+        "glitcher": 1
+      },
+      "7": {
+        "normal": 5,
+        "glitcher": 2
+      },
+      "8": {
+        "normal": 6,
+        "glitcher": 2
+      }
+    },
+    "questions_per_round": 4,
+    "question_distribution": {
+      "action": 1,
+      "ambiguous": 2,
+      "clear": 1
+    }
   },
   "scenes": [
     {
       "id": "TG-S01",
       "slug": "dam-cuoi-ga-ran",
       "title": "Đám cưới nhận nhầm 200 phần gà rán",
-      "description": "Một đám cưới vừa nhận nhầm 200 phần gà rán ngay trước lúc làm lễ.",
+      "description": "Chỉ còn 5 phút là làm lễ cưới, nhưng shipper lại giao nhầm 200 hộp gà rán nóng hổi ngay giữa sảnh tiệc sang trọng.",
+      "difficulty": "easy",
       "questions": [
         {
           "id": "TG-S01-Q01",
-          "text": "Bạn có đang chủ động cố đưa tình hình trở lại đúng kế hoạch không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cố giấu giếm một món đồ hoặc làm gì đó lén lút sau lưng người khác không?"
         },
         {
           "id": "TG-S01-Q02",
-          "text": "Bạn có đang giữ hoặc bảo vệ một thứ gì đó không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có phải cúi người xuống thấp hoặc quỳ xuống sàn không?"
         },
         {
           "id": "TG-S01-Q03",
-          "text": "Bạn có cần người khác hợp tác để hoàn thành việc của mình không?"
+          "category": "ambiguous",
+          "text": "Trang phục nhân vật của bạn đang mặc có cho phép bạn ngồi xổm hoặc chạy nhảy một cách thoải mái không?"
         },
         {
           "id": "TG-S01-Q04",
-          "text": "Bạn có đang cố che giấu điều mình làm không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang coi sự xuất hiện của 200 chiếc hộp này là một rắc rối ngoài ý muốn không?"
         },
         {
           "id": "TG-S01-Q05",
-          "text": "Bạn có đang chịu áp lực phải hành động nhanh không?"
+          "category": "clear",
+          "text": "Thứ nằm bên trong những chiếc hộp đó có thể mở nắp ra rồi bốc ăn ngay bằng tay không?"
+        },
+        {
+          "id": "TG-S01-Q06",
+          "category": "clear",
+          "text": "Nếu ngay lúc này có ai đó mặc quần đùi áo ba lỗ chạy vào giữa phòng, chuyện đó có bị coi là cực kỳ lạc quẻ không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S01-R01",
-          "name": "Điều phối viên đám cưới",
-          "action": "Ôm sổ tưởng tượng, bảo vệ khu vực làm lễ và liên tục ra hiệu mọi người dọn hộp khỏi lối đi.",
+          "name": "Cô dâu",
+          "priority": 1,
+          "action": "Đứng xách rộng tà váy cưới, dùng chân đá nhanh mấy chiếc hộp vô hình giấu xuống dưới rồi quay ra cười tươi vẫy tay chào khách.",
           "answers": {
             "TG-S01-Q01": true,
-            "TG-S01-Q02": true,
-            "TG-S01-Q03": true,
-            "TG-S01-Q04": false,
-            "TG-S01-Q05": false
+            "TG-S01-Q02": false,
+            "TG-S01-Q03": false,
+            "TG-S01-Q04": true,
+            "TG-S01-Q05": true,
+            "TG-S01-Q06": true
           }
         },
         {
           "id": "TG-S01-R02",
-          "name": "Cô dâu",
-          "action": "Gom các hộp gà, giấu chúng dưới tà váy và tỏ ra như không có chuyện gì.",
+          "name": "Chú rể",
+          "priority": 1,
+          "action": "Đứng gõ liên tục vào tờ hóa đơn vô hình, lắc đầu quầy quậy rồi chỉ mạnh vào đồng hồ đeo tay ra hiệu sắp trễ giờ làm lễ.",
           "answers": {
-            "TG-S01-Q01": true,
-            "TG-S01-Q02": true,
+            "TG-S01-Q01": false,
+            "TG-S01-Q02": false,
             "TG-S01-Q03": false,
             "TG-S01-Q04": true,
-            "TG-S01-Q05": false
+            "TG-S01-Q05": true,
+            "TG-S01-Q06": true
           }
         },
         {
           "id": "TG-S01-R03",
-          "name": "Chú rể",
-          "action": "Chỉ vào hóa đơn, gọi người giao hàng và thúc giục xử lý đơn nhầm trước giờ làm lễ.",
+          "name": "Shipper giao gà",
+          "priority": 1,
+          "action": "Đứng ôm chồng hộp cao ngất trước ngực cho khỏi đổ, thò một tay chìa màn hình điện thoại đòi mã OTP, mặt ngơ ngác nhìn quanh.",
           "answers": {
-            "TG-S01-Q01": true,
+            "TG-S01-Q01": false,
             "TG-S01-Q02": false,
             "TG-S01-Q03": true,
-            "TG-S01-Q04": false,
-            "TG-S01-Q05": true
+            "TG-S01-Q04": true,
+            "TG-S01-Q05": true,
+            "TG-S01-Q06": true
           }
         },
         {
           "id": "TG-S01-R04",
-          "name": "Người giao hàng",
-          "action": "Ôm chặt kiện hàng, đưa điện thoại xin mã OTP và ra hiệu cần người nhận xác nhận ngay.",
+          "name": "Đứa trẻ ăn vụng",
+          "priority": 1,
+          "action": "Cúi người rón rén rút một miếng đùi gà vô hình, quay lưng gặm vội hai má phồng lên rồi chùi tay dính dầu vào quần.",
           "answers": {
-            "TG-S01-Q01": false,
+            "TG-S01-Q01": true,
             "TG-S01-Q02": true,
             "TG-S01-Q03": true,
             "TG-S01-Q04": false,
-            "TG-S01-Q05": true
+            "TG-S01-Q05": true,
+            "TG-S01-Q06": true
           }
         },
         {
           "id": "TG-S01-R05",
-          "name": "Đứa trẻ ăn vụng",
-          "action": "Lén lấy một miếng gà, giấu sau lưng và ăn thật nhanh trước khi bị phát hiện.",
+          "name": "MC đám cưới",
+          "priority": 2,
+          "action": "Đứng cầm micro vô hình giơ cao cười thật tươi, vỗ tay khuấy động rồi đưa hai tay hướng mọi người nhìn thẳng lên sân khấu.",
           "answers": {
             "TG-S01-Q01": false,
             "TG-S01-Q02": false,
             "TG-S01-Q03": false,
             "TG-S01-Q04": true,
-            "TG-S01-Q05": true
+            "TG-S01-Q05": true,
+            "TG-S01-Q06": true
           }
         },
         {
           "id": "TG-S01-R06",
-          "name": "Người thân chia quà",
-          "action": "Giữ riêng vài hộp gà rồi lén biến chúng thành quà mang về cho khách.",
+          "name": "Bà cô mặc áo dài gom quà",
+          "priority": 2,
+          "action": "Liếc trái liếc phải, cúi xuống nhặt vội vài chiếc hộp nhét vào túi xách to bên hông rồi ôm chặt trước bụng cười khoái chí.",
           "answers": {
-            "TG-S01-Q01": false,
+            "TG-S01-Q01": true,
             "TG-S01-Q02": true,
             "TG-S01-Q03": false,
-            "TG-S01-Q04": true,
-            "TG-S01-Q05": false
+            "TG-S01-Q04": false,
+            "TG-S01-Q05": true,
+            "TG-S01-Q06": true
           }
         },
         {
           "id": "TG-S01-R07",
-          "name": "MC chữa cháy",
-          "action": "Tiếp tục dẫn chương trình, giả vờ mọi thứ nằm trong kịch bản và thúc mọi người về đúng vị trí.",
-          "answers": {
-            "TG-S01-Q01": true,
-            "TG-S01-Q02": false,
-            "TG-S01-Q03": false,
-            "TG-S01-Q04": true,
-            "TG-S01-Q05": true
-          }
-        },
-        {
-          "id": "TG-S01-R08",
           "name": "Nhiếp ảnh gia",
-          "action": "Che các hộp thừa bằng phông tưởng tượng, bảo vệ góc chụp và âm thầm kéo người khác vào tạo dáng.",
+          "priority": 3,
+          "action": "Dùng chân gạt mấy chiếc hộp sang hai bên, quỳ một gối xuống giơ máy ảnh bấm tách tách rồi ra hiệu mọi người đứng sát lại.",
           "answers": {
             "TG-S01-Q01": false,
             "TG-S01-Q02": true,
             "TG-S01-Q03": true,
             "TG-S01-Q04": true,
-            "TG-S01-Q05": false
-          }
-        },
-        {
-          "id": "TG-S01-R09",
-          "name": "Phụ huynh hai họ",
-          "action": "Phân công khách bê hộp sang hai bên và cố biến việc chia gà thành một phần nghi lễ.",
-          "answers": {
-            "TG-S01-Q01": true,
-            "TG-S01-Q02": false,
-            "TG-S01-Q03": true,
-            "TG-S01-Q04": false,
-            "TG-S01-Q05": false
-          }
-        },
-        {
-          "id": "TG-S01-R10",
-          "name": "Nhân viên phục vụ",
-          "action": "Lén gọi người hỗ trợ, chuyền hộp ra sau và tranh thủ dọn sạch trước khi nghi thức bắt đầu.",
-          "answers": {
-            "TG-S01-Q01": false,
-            "TG-S01-Q02": false,
-            "TG-S01-Q03": true,
-            "TG-S01-Q04": true,
-            "TG-S01-Q05": true
-          }
-        },
-        {
-          "id": "TG-S01-R11",
-          "name": "Đại diện nhà hàng",
-          "action": "Giữ lại các món ăn đúng kế hoạch, chặn khách lấy nhầm và gấp rút sắp xếp lại bàn tiệc.",
-          "answers": {
-            "TG-S01-Q01": true,
-            "TG-S01-Q02": true,
-            "TG-S01-Q03": false,
-            "TG-S01-Q04": false,
-            "TG-S01-Q05": true
+            "TG-S01-Q05": true,
+            "TG-S01-Q06": true
           }
         }
       ],
       "glitch_scene": {
         "title": "Khai trương phòng gym với lô protein mới",
-        "description": "Một phòng gym đang khai trương và nhận rất nhiều hộp protein dùng để giới thiệu cho khách.",
+        "description": "Chỉ còn 5 phút là cắt băng khai trương phòng gym, 200 hộp bột protein mẫu vừa được chất đầy giữa sảnh để chuẩn bị phát cho khách.",
         "roles": [
           {
             "id": "TG-S01-G01",
-            "name": "Huấn luyện viên quản lý protein",
-            "action": "Ôm và sắp xếp các hộp protein, giấu một hộp bị móp rồi tiếp tục tỏ ra mọi thứ hoàn hảo.",
-            "shadow_role_id": "TG-S01-R02",
+            "name": "PT phòng gym giấu hộp móp",
+            "glitch_slot": 1,
+            "action": "Đứng lén đẩy một chiếc hộp bị móp ra sau lưng giấu đi, rồi múc một muỗng bột bỏ vào bình lắc mạnh hai nhịp và giơ ngón cái tự tin.",
             "answers": {
               "TG-S01-Q01": true,
-              "TG-S01-Q02": true,
-              "TG-S01-Q03": false,
-              "TG-S01-Q04": true,
-              "TG-S01-Q05": false
+              "TG-S01-Q02": false,
+              "TG-S01-Q03": true,
+              "TG-S01-Q04": false,
+              "TG-S01-Q05": false,
+              "TG-S01-Q06": false
             }
           },
           {
             "id": "TG-S01-G02",
-            "name": "Trợ lý khai trương gym",
-            "action": "Giữ lô hàng mẫu, gọi người khác đến nhận và thúc giục hoàn tất khu trưng bày trước giờ mở cửa.",
-            "shadow_role_id": "TG-S01-R04",
+            "name": "Trợ lý khuân hàng phòng gym",
+            "glitch_slot": 2,
+            "action": "Cúi gập người bưng thùng hàng nặng trĩu đặt chồng lên kệ cao, đưa tay lau mồ hôi trán rồi vẫy tay hớn hở mời khách bước vào.",
             "answers": {
               "TG-S01-Q01": false,
               "TG-S01-Q02": true,
               "TG-S01-Q03": true,
               "TG-S01-Q04": false,
-              "TG-S01-Q05": true
+              "TG-S01-Q05": false,
+              "TG-S01-Q06": false
             }
           }
         ]
@@ -204,191 +215,170 @@
       "id": "TG-S02",
       "slug": "anh-tot-nghiep-gap-gio",
       "title": "Chụp ảnh tốt nghiệp giữa cơn gió lớn",
-      "description": "Cả lớp đang chụp ảnh tốt nghiệp thì gió mạnh làm mũ, bằng và quần áo bay khắp nơi.",
+      "description": "Cả lớp đang xếp hàng chụp ảnh kỷ yếu ngoài sân thì cơn gió cực mạnh ập tới khiến mũ, bằng và áo choàng bay tứ tung.",
+      "difficulty": "hard",
       "questions": [
         {
           "id": "TG-S02-Q01",
-          "text": "Nếu mọi người nghe theo bạn, tình hình có dễ kiểm soát hơn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có đưa tay lên chạm vào đầu, tóc hoặc mặt (của mình hay người khác) không?"
         },
         {
           "id": "TG-S02-Q02",
-          "text": "Phần lớn hành động của bạn có nhằm giữ một người hoặc vật an toàn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có bước di chuyển hoặc chạy khỏi vị trí đứng ban đầu không?"
         },
         {
           "id": "TG-S02-Q03",
-          "text": "Vai của bạn có phụ thuộc vào phản ứng của ít nhất một người khác không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang được thuê/trả công để phục vụ buổi này thay vì đến dự như kỷ niệm cá nhân không?"
         },
         {
           "id": "TG-S02-Q04",
-          "text": "Bạn có không muốn người khác phát hiện mục đích thật của mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có thuộc nhóm đang đứng trước ống kính (người được chụp ảnh hoặc quay hình chính) không?"
         },
         {
           "id": "TG-S02-Q05",
-          "text": "Nếu chậm thêm một lúc, nhân vật của bạn có gặp rắc rối hơn không?"
+          "category": "clear",
+          "text": "Nếu cơn gió ở đây đột ngột tắt hẳn ngay bây giờ, mọi người trong cảnh của bạn có mừng rơn vì dễ làm việc hơn không?"
+        },
+        {
+          "id": "TG-S02-Q06",
+          "category": "clear",
+          "text": "Cơn gió đang thổi trong cảnh của bạn là do thời tiết tự nhiên gây ra, chứ không phải do con người cố tình tạo ra đúng không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S02-R01",
           "name": "Lớp trưởng",
-          "action": "Giữ danh sách và một chồng bằng tưởng tượng, liên tục xếp hàng và kéo mọi người về đúng vị trí.",
+          "priority": 1,
+          "action": "Ôm chồng bằng trước ngực, chạy qua chạy lại vẫy tay gọi mọi người xếp thành hàng.",
           "answers": {
-            "TG-S02-Q01": true,
+            "TG-S02-Q01": false,
             "TG-S02-Q02": true,
-            "TG-S02-Q03": true,
-            "TG-S02-Q04": false,
-            "TG-S02-Q05": false
+            "TG-S02-Q03": false,
+            "TG-S02-Q04": true,
+            "TG-S02-Q05": true,
+            "TG-S02-Q06": true
           }
         },
         {
           "id": "TG-S02-R02",
-          "name": "Sinh viên có mũ hỏng",
-          "action": "Giữ chặt chiếc mũ, lén che phần tua bị đứt và cố tự chỉnh nó trước máy ảnh.",
+          "name": "Nhiếp ảnh gia",
+          "priority": 1,
+          "action": "Đứng một chỗ giữ chặt máy ảnh, giơ tay đếm 1–2–3 rồi bấm chụp liên tục.",
           "answers": {
-            "TG-S02-Q01": true,
-            "TG-S02-Q02": true,
-            "TG-S02-Q03": false,
-            "TG-S02-Q04": true,
-            "TG-S02-Q05": false
+            "TG-S02-Q01": false,
+            "TG-S02-Q02": false,
+            "TG-S02-Q03": true,
+            "TG-S02-Q04": false,
+            "TG-S02-Q05": true,
+            "TG-S02-Q06": true
           }
         },
         {
           "id": "TG-S02-R03",
-          "name": "Nhiếp ảnh gia",
-          "action": "Chống máy ảnh trước gió, ra hiệu cả lớp nhìn vào ống kính và thúc giục chụp ngay khi gió dịu.",
+          "name": "Sinh viên bị bay mũ",
+          "priority": 1,
+          "action": "Tung mũ lên trời rồi giật mình chạy theo với tay chụp hụt.",
           "answers": {
-            "TG-S02-Q01": true,
-            "TG-S02-Q02": false,
-            "TG-S02-Q03": true,
-            "TG-S02-Q04": false,
-            "TG-S02-Q05": true
+            "TG-S02-Q01": false,
+            "TG-S02-Q02": true,
+            "TG-S02-Q03": false,
+            "TG-S02-Q04": true,
+            "TG-S02-Q05": true,
+            "TG-S02-Q06": true
           }
         },
         {
           "id": "TG-S02-R04",
-          "name": "Phụ huynh giữ hoa",
-          "action": "Ôm bó hoa và tấm bằng, gọi con đứng sát lại và cố hoàn tất bức ảnh trước khi đồ vật bay mất.",
+          "name": "Sinh viên giữ áo mũ",
+          "priority": 1,
+          "action": "Đứng yên một tay giữ chặt mũ trên đầu, tay kia giữ tà áo cho khỏi bay, miệng cười gượng nhìn máy ảnh.",
           "answers": {
-            "TG-S02-Q01": false,
-            "TG-S02-Q02": true,
-            "TG-S02-Q03": true,
-            "TG-S02-Q04": false,
-            "TG-S02-Q05": true
+            "TG-S02-Q01": true,
+            "TG-S02-Q02": false,
+            "TG-S02-Q03": false,
+            "TG-S02-Q04": true,
+            "TG-S02-Q05": true,
+            "TG-S02-Q06": true
           }
         },
         {
           "id": "TG-S02-R05",
-          "name": "Sinh viên dùng băng dính",
-          "action": "Lén dán tà áo và chiếc mũ vào người rồi vội trở lại hàng trước khi bị nhìn thấy.",
+          "name": "Phụ huynh ôm hoa",
+          "priority": 2,
+          "action": "Bước tới đứng sát bên cạnh, một tay ôm bó hoa, tay kia vuốt tóc cho người bên cạnh rồi cười chụp ảnh.",
           "answers": {
-            "TG-S02-Q01": false,
-            "TG-S02-Q02": false,
+            "TG-S02-Q01": true,
+            "TG-S02-Q02": true,
             "TG-S02-Q03": false,
             "TG-S02-Q04": true,
-            "TG-S02-Q05": true
+            "TG-S02-Q05": true,
+            "TG-S02-Q06": true
           }
         },
         {
           "id": "TG-S02-R06",
-          "name": "Chuyên viên trang điểm",
-          "action": "Che khuôn mặt cho một sinh viên, lén sửa phần trang điểm bị lem và giữ nó khỏi gió.",
+          "name": "Thợ trang điểm",
+          "priority": 2,
+          "action": "Đứng một chỗ dùng một tay che gió, tay kia cầm lược chải và xịt keo lên tóc người đối diện.",
           "answers": {
-            "TG-S02-Q01": false,
-            "TG-S02-Q02": true,
-            "TG-S02-Q03": false,
-            "TG-S02-Q04": true,
-            "TG-S02-Q05": false
+            "TG-S02-Q01": true,
+            "TG-S02-Q02": false,
+            "TG-S02-Q03": true,
+            "TG-S02-Q04": false,
+            "TG-S02-Q05": true,
+            "TG-S02-Q06": true
           }
         },
         {
           "id": "TG-S02-R07",
-          "name": "Trợ lý phông nền",
-          "action": "Giả vờ phông vẫn ổn, cố điều khiển nó trong gió và vội che phần vừa bị bung.",
-          "answers": {
-            "TG-S02-Q01": true,
-            "TG-S02-Q02": false,
-            "TG-S02-Q03": false,
-            "TG-S02-Q04": true,
-            "TG-S02-Q05": true
-          }
-        },
-        {
-          "id": "TG-S02-R08",
-          "name": "Người bạn giữ áo",
-          "action": "Giữ tà áo cho bạn, ra hiệu cùng đổi tư thế và che một lỗi trang phục khỏi ống kính.",
-          "answers": {
-            "TG-S02-Q01": false,
-            "TG-S02-Q02": true,
-            "TG-S02-Q03": true,
-            "TG-S02-Q04": true,
-            "TG-S02-Q05": false
-          }
-        },
-        {
-          "id": "TG-S02-R09",
           "name": "Giảng viên",
-          "action": "Yêu cầu cả lớp đứng nghiêm, nhìn thẳng và phối hợp tạo một bức ảnh trang trọng.",
-          "answers": {
-            "TG-S02-Q01": true,
-            "TG-S02-Q02": false,
-            "TG-S02-Q03": true,
-            "TG-S02-Q04": false,
-            "TG-S02-Q05": false
-          }
-        },
-        {
-          "id": "TG-S02-R10",
-          "name": "Sinh viên bắt mũ",
-          "action": "Lén ra hiệu bạn bè chặn các hướng, chạy hứng mũ và cố quay lại hàng trước lúc chụp.",
+          "priority": 3,
+          "action": "Đứng thẳng nghiêm túc, chỉnh lại cổ áo hoặc cà vạt rồi khoanh tay cười chụp ảnh.",
           "answers": {
             "TG-S02-Q01": false,
             "TG-S02-Q02": false,
-            "TG-S02-Q03": true,
-            "TG-S02-Q04": true,
-            "TG-S02-Q05": true
-          }
-        },
-        {
-          "id": "TG-S02-R11",
-          "name": "Trợ lý thiết bị",
-          "action": "Giữ máy ảnh và chân máy an toàn, điều chỉnh góc rồi gấp rút báo hiệu đã sẵn sàng.",
-          "answers": {
-            "TG-S02-Q01": true,
-            "TG-S02-Q02": true,
             "TG-S02-Q03": false,
-            "TG-S02-Q04": false,
-            "TG-S02-Q05": true
+            "TG-S02-Q04": true,
+            "TG-S02-Q05": true,
+            "TG-S02-Q06": true
           }
         }
       ],
       "glitch_scene": {
         "title": "Đoàn phim quay cảnh bão nhân tạo",
-        "description": "Một đoàn phim đang chủ động tạo gió mạnh để quay cảnh các nhân vật vật lộn trong bão.",
+        "description": "Một đoàn phim đang bật quạt công nghiệp hết công suất để quay cảnh các nhân vật vật lộn giữa cơn bão lớn.",
         "roles": [
           {
             "id": "TG-S02-G01",
-            "name": "Nhân viên hiệu ứng gió",
-            "action": "Điều khiển chiếc quạt tưởng tượng, giữ thiết bị và che giấu việc nó đang rung bất thường.",
-            "shadow_role_id": "TG-S02-R02",
+            "name": "Nhân viên quạt gió",
+            "glitch_slot": 1,
+            "action": "Đứng giữ chặt cái quạt lớn trước mặt, vặn nút tăng gió rồi giơ ngón cái ra hiệu ổn rồi.",
             "answers": {
-              "TG-S02-Q01": true,
-              "TG-S02-Q02": true,
-              "TG-S02-Q03": false,
-              "TG-S02-Q04": true,
-              "TG-S02-Q05": false
+              "TG-S02-Q01": false,
+              "TG-S02-Q02": false,
+              "TG-S02-Q03": true,
+              "TG-S02-Q04": false,
+              "TG-S02-Q05": false,
+              "TG-S02-Q06": false
             }
           },
           {
             "id": "TG-S02-G02",
-            "name": "Diễn viên giữ đạo cụ",
-            "action": "Ôm đạo cụ và trang phục, phối hợp với đạo diễn rồi vội vào đúng dấu trước lúc quay.",
-            "shadow_role_id": "TG-S02-R04",
+            "name": "Diễn viên quần chúng",
+            "glitch_slot": 2,
+            "action": "Giơ hai tay che mặt, bước lùi lại như bị gió thổi mạnh, rồi đột ngột đứng thẳng lại vuốt tóc nghỉ mệt.",
             "answers": {
-              "TG-S02-Q01": false,
+              "TG-S02-Q01": true,
               "TG-S02-Q02": true,
               "TG-S02-Q03": true,
-              "TG-S02-Q04": false,
-              "TG-S02-Q05": true
+              "TG-S02-Q04": true,
+              "TG-S02-Q05": false,
+              "TG-S02-Q06": false
             }
           }
         ]
@@ -398,191 +388,170 @@
       "id": "TG-S03",
       "slug": "dien-tap-thoat-hiem-van-phong",
       "title": "Diễn tập thoát hiểm bị hiểu nhầm thành team-building",
-      "description": "Văn phòng đang diễn tập thoát hiểm, nhưng vài nhân viên tưởng đây là một trò team-building.",
+      "description": "Văn phòng đang diễn tập thoát hiểm khẩn cấp, nhưng vài nhân viên lại tưởng nhầm đây là một trò chơi team-building.",
+      "difficulty": "hard",
       "questions": [
         {
           "id": "TG-S03-Q01",
-          "text": "Bạn có đang trực tiếp xử lý rắc rối chính không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có ôm hoặc cầm theo một món đồ nào đó (như laptop, sổ sách, ly nước, chậu cây...) không?"
         },
         {
           "id": "TG-S03-Q02",
-          "text": "Bạn có đang cố ngăn người khác lấy, chạm hoặc làm hỏng thứ mình quản lý không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có phải cúi thấp người, khom lưng hoặc gập người xuống sâu không?"
         },
         {
           "id": "TG-S03-Q03",
-          "text": "Bạn có đang ra hiệu, hướng dẫn hoặc yêu cầu người khác hành động không?"
+          "category": "ambiguous",
+          "text": "Trong suy nghĩ của nhân vật bạn lúc này, hoạt động cả văn phòng đang làm là một buổi vui chơi, thi đua hoặc rèn luyện sức khỏe đúng không?"
         },
         {
           "id": "TG-S03-Q04",
-          "text": "Bạn có đang lén làm điều trái với kế hoạch chung không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang lén làm một việc trái quy định hoặc trốn tránh yêu cầu chung của buổi tập trung không?"
         },
         {
           "id": "TG-S03-Q05",
-          "text": "Bạn có cần hoàn thành việc trước khi một chuyện khác xảy ra không?"
+          "category": "clear",
+          "text": "Theo mô tả hiện trường của bạn, mục đích thật sự của buổi hôm nay có phải là để mọi người nhanh chóng sơ tán ra khỏi khu làm việc không?"
+        },
+        {
+          "id": "TG-S03-Q06",
+          "category": "clear",
+          "text": "Trong hiện trường của bạn, việc mọi người cúi người hoặc vận động nhanh có phải là để tập thể dục rèn thể lực không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S03-R01",
-          "name": "Người phụ trách an toàn",
-          "action": "Giữ lối đi thông thoáng, chỉ hướng thoát và ra hiệu mọi người cúi thấp đi theo mình.",
+          "name": "Đội trưởng PCCC",
+          "priority": 1,
+          "action": "Một tay bịt mũi, cúi thấp người, tay kia vẫy mạnh ra hiệu mọi người đi theo mình.",
           "answers": {
-            "TG-S03-Q01": true,
+            "TG-S03-Q01": false,
             "TG-S03-Q02": true,
-            "TG-S03-Q03": true,
+            "TG-S03-Q03": false,
             "TG-S03-Q04": false,
-            "TG-S03-Q05": false
+            "TG-S03-Q05": true,
+            "TG-S03-Q06": false
           }
         },
         {
           "id": "TG-S03-R02",
-          "name": "Nhân viên giấu laptop",
-          "action": "Ôm laptop trong áo, cố kiểm soát nó và giả vờ mình không mang theo đồ bị cấm.",
+          "name": "Thực tập sinh tưởng là chơi game",
+          "priority": 1,
+          "action": "Đứng giơ nắm đấm cổ vũ, chạy vượt lên trước rồi quay lại vẫy tay như đang thi chạy tiếp sức.",
+          "answers": {
+            "TG-S03-Q01": false,
+            "TG-S03-Q02": false,
+            "TG-S03-Q03": true,
+            "TG-S03-Q04": false,
+            "TG-S03-Q05": true,
+            "TG-S03-Q06": false
+          }
+        },
+        {
+          "id": "TG-S03-R03",
+          "name": "Nhân viên ôm laptop",
+          "priority": 1,
+          "action": "Ôm chặt cái laptop trước bụng, cúi khom lưng chạy bước nhỏ, mắt liếc quanh sợ bị phát hiện.",
           "answers": {
             "TG-S03-Q01": true,
             "TG-S03-Q02": true,
             "TG-S03-Q03": false,
             "TG-S03-Q04": true,
-            "TG-S03-Q05": false
-          }
-        },
-        {
-          "id": "TG-S03-R03",
-          "name": "Lễ tân",
-          "action": "Chỉ lối ra, gọi từng nhóm di chuyển và thúc giục người còn đứng lại.",
-          "answers": {
-            "TG-S03-Q01": true,
-            "TG-S03-Q02": false,
-            "TG-S03-Q03": true,
-            "TG-S03-Q04": false,
-            "TG-S03-Q05": true
+            "TG-S03-Q05": true,
+            "TG-S03-Q06": false
           }
         },
         {
           "id": "TG-S03-R04",
-          "name": "Người hỗ trợ đồng nghiệp",
-          "action": "Đỡ một người và giữ túi của họ, phối hợp từng bước để ra ngoài thật nhanh.",
+          "name": "Sếp điểm danh",
+          "priority": 1,
+          "action": "Đứng cầm tờ danh sách chỉ điểm danh từng người, rồi nhìn đồng hồ lắc đầu sốt ruột.",
           "answers": {
-            "TG-S03-Q01": false,
-            "TG-S03-Q02": true,
-            "TG-S03-Q03": true,
+            "TG-S03-Q01": true,
+            "TG-S03-Q02": false,
+            "TG-S03-Q03": false,
             "TG-S03-Q04": false,
-            "TG-S03-Q05": true
+            "TG-S03-Q05": true,
+            "TG-S03-Q06": false
           }
         },
         {
           "id": "TG-S03-R05",
           "name": "Người quay lại lấy cà phê",
-          "action": "Lén đổi hướng, chộp cốc cà phê rồi vội nhập lại đoàn trước khi bị phát hiện.",
+          "priority": 2,
+          "action": "Đang cúi thấp đi bỗng quay ngược lại, chộp nhanh ly cà phê rồi chạy lạch bạch về hàng.",
           "answers": {
-            "TG-S03-Q01": false,
-            "TG-S03-Q02": false,
+            "TG-S03-Q01": true,
+            "TG-S03-Q02": true,
             "TG-S03-Q03": false,
             "TG-S03-Q04": true,
-            "TG-S03-Q05": true
+            "TG-S03-Q05": true,
+            "TG-S03-Q06": false
           }
         },
         {
           "id": "TG-S03-R06",
-          "name": "Người cứu chậu cây",
-          "action": "Ôm chặt chậu cây tưởng tượng, giấu nó sau người và cố mang ra ngoài.",
+          "name": "Nhân viên chia đội",
+          "priority": 2,
+          "action": "Đứng vỗ tay theo nhịp, nhảy lên cười tươi rồi chỉ tay chia mọi người thành hai nhóm.",
           "answers": {
             "TG-S03-Q01": false,
-            "TG-S03-Q02": true,
-            "TG-S03-Q03": false,
-            "TG-S03-Q04": true,
-            "TG-S03-Q05": false
+            "TG-S03-Q02": false,
+            "TG-S03-Q03": true,
+            "TG-S03-Q04": false,
+            "TG-S03-Q05": true,
+            "TG-S03-Q06": false
           }
         },
         {
           "id": "TG-S03-R07",
-          "name": "Quản lý giữ hình ảnh",
-          "action": "Điều khiển hàng người, vội che các sai sót và giả vờ cuộc diễn tập đang hoàn hảo.",
+          "name": "Người cứu chậu cây",
+          "priority": 3,
+          "action": "Đứng thẳng ôm chậu cây nhỏ trước ngực, đi nhón chân lén lút ra ngoài.",
           "answers": {
             "TG-S03-Q01": true,
             "TG-S03-Q02": false,
             "TG-S03-Q03": false,
             "TG-S03-Q04": true,
-            "TG-S03-Q05": true
-          }
-        },
-        {
-          "id": "TG-S03-R08",
-          "name": "Đồng nghiệp che chắn",
-          "action": "Giữ đồ giúp một người, phối hợp che khuất nó và lén đưa qua lối ra.",
-          "answers": {
-            "TG-S03-Q01": false,
-            "TG-S03-Q02": true,
-            "TG-S03-Q03": true,
-            "TG-S03-Q04": true,
-            "TG-S03-Q05": false
-          }
-        },
-        {
-          "id": "TG-S03-R09",
-          "name": "Sếp kiểm quân số",
-          "action": "Ra hiệu mọi người đứng theo phòng ban, điểm danh và điều phối người đi tìm thành viên thiếu.",
-          "answers": {
-            "TG-S03-Q01": true,
-            "TG-S03-Q02": false,
-            "TG-S03-Q03": true,
-            "TG-S03-Q04": false,
-            "TG-S03-Q05": false
-          }
-        },
-        {
-          "id": "TG-S03-R10",
-          "name": "Thực tập sinh thi đua",
-          "action": "Lén biến việc sơ tán thành cuộc đua, ra hiệu đồng đội vượt lên trước khi hết giờ.",
-          "answers": {
-            "TG-S03-Q01": false,
-            "TG-S03-Q02": false,
-            "TG-S03-Q03": true,
-            "TG-S03-Q04": true,
-            "TG-S03-Q05": true
-          }
-        },
-        {
-          "id": "TG-S03-R11",
-          "name": "Nhân viên kỹ thuật",
-          "action": "Kiểm soát cửa và nút báo động, bảo vệ lối thoát rồi gấp rút xử lý chỗ bị kẹt.",
-          "answers": {
-            "TG-S03-Q01": true,
-            "TG-S03-Q02": true,
-            "TG-S03-Q03": false,
-            "TG-S03-Q04": false,
-            "TG-S03-Q05": true
+            "TG-S03-Q05": true,
+            "TG-S03-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Thử thách tập thể dục buổi sáng tại văn phòng",
-        "description": "Công ty đang tổ chức buổi tập thể dục, gồm cúi thấp, chạy tại chỗ và di chuyển theo hiệu lệnh.",
+        "description": "Công ty đang tổ chức buổi tập thể dục buổi sáng ngay tại văn phòng, gồm các động tác cúi gập, vươn vai và di chuyển theo hiệu lệnh.",
         "roles": [
           {
             "id": "TG-S03-G01",
-            "name": "Người giữ nhạc tập",
-            "action": "Điều khiển nhịp tập, giữ điện thoại phát nhạc và lén bỏ qua những động tác mình không làm được.",
-            "shadow_role_id": "TG-S03-R02",
-            "answers": {
-              "TG-S03-Q01": true,
-              "TG-S03-Q02": true,
-              "TG-S03-Q03": false,
-              "TG-S03-Q04": true,
-              "TG-S03-Q05": false
-            }
-          },
-          {
-            "id": "TG-S03-G02",
-            "name": "Trợ lý huấn luyện",
-            "action": "Giữ dụng cụ tập, phối hợp chia hàng và thúc mọi người đổi động tác đúng giờ.",
-            "shadow_role_id": "TG-S03-R04",
+            "name": "HLV tập thể dục",
+            "glitch_slot": 1,
+            "action": "Đứng vỗ tay đếm nhịp, giơ hai tay lên cao rồi cúi gập người xuống tập mẫu cho cả phòng.",
             "answers": {
               "TG-S03-Q01": false,
               "TG-S03-Q02": true,
               "TG-S03-Q03": true,
               "TG-S03-Q04": false,
-              "TG-S03-Q05": true
+              "TG-S03-Q05": false,
+              "TG-S03-Q06": true
+            }
+          },
+          {
+            "id": "TG-S03-G02",
+            "name": "Nhân viên lười tập",
+            "glitch_slot": 2,
+            "action": "Đứng cầm bình nước xoay cổ tay cho có lệ, liếc xem có ai nhìn không rồi đứng im thở phào.",
+            "answers": {
+              "TG-S03-Q01": true,
+              "TG-S03-Q02": false,
+              "TG-S03-Q03": true,
+              "TG-S03-Q04": true,
+              "TG-S03-Q05": false,
+              "TG-S03-Q06": true
             }
           }
         ]
@@ -592,191 +561,170 @@
       "id": "TG-S04",
       "slug": "tuong-bao-tang-di-chuyen",
       "title": "Những bức tượng trong bảo tàng biết di chuyển",
-      "description": "Bảo vệ bảo tàng phát hiện các bức tượng lén đổi tư thế mỗi khi mình quay lưng.",
+      "description": "Trong phòng trưng bày bảo tàng, bảo vệ và khách phát hiện các bức tượng cứ lén đổi tư thế mỗi khi mọi người quay lưng đi.",
+      "difficulty": "easy",
       "questions": [
         {
           "id": "TG-S04-Q01",
-          "text": "Bạn có đang chủ động điều khiển diễn biến xung quanh mình không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có phải đứng đóng băng giữ nguyên một tư thế (như tượng hoặc người mẫu) trong vài giây không?"
         },
         {
           "id": "TG-S04-Q02",
-          "text": "Có thứ gì đó bạn nhất định không muốn đánh mất hoặc làm hỏng không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm nắm một vật dụng tưởng tượng trên tay (như đèn pin, kiếm, điện thoại, chổi, bút vẽ...) không?"
         },
         {
           "id": "TG-S04-Q03",
-          "text": "Bạn có cần ít nhất một người khác phối hợp với mình không?"
+          "category": "ambiguous",
+          "text": "Nếu thấy một người/bức tượng đang tạo dáng đột ngột đổi tư thế lúc này, nhân vật của bạn có coi đó là chuyện bình thường (không hề hoảng sợ) không?"
         },
         {
           "id": "TG-S04-Q04",
-          "text": "Bạn có đang giả vờ rằng mọi thứ vẫn bình thường không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang có mặt ở căn phòng này với tư cách là khách tham quan hoặc người đi học (chứ không phải nhân viên, hiện vật hay người mẫu) không?"
         },
         {
           "id": "TG-S04-Q05",
-          "text": "Bạn có đang thúc giục bản thân hoặc người khác vì thời gian không?"
+          "category": "clear",
+          "text": "Trong hiện trường của bạn, có sự xuất hiện của hiện tượng siêu nhiên hoặc phi lý (vật vô tri tự cử động) không?"
+        },
+        {
+          "id": "TG-S04-Q06",
+          "category": "clear",
+          "text": "Ở căn phòng bạn đang đứng, mọi người có đang dùng giấy bút hoặc bảng vẽ để phác họa lại một con người thật trước mặt không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S04-R01",
-          "name": "Quản lý bảo tàng",
-          "action": "Bảo vệ khoảng cách quanh tượng, điều phối nhân viên và cố đưa mọi hiện vật về đúng tư thế.",
+          "name": "Bảo vệ tuần tra",
+          "priority": 1,
+          "action": "Quay lưng lại rồi bất ngờ xoay người rọi đèn pin tới trước, nheo mắt nhìn kỹ rồi gãi đầu khó hiểu.",
           "answers": {
-            "TG-S04-Q01": true,
+            "TG-S04-Q01": false,
             "TG-S04-Q02": true,
-            "TG-S04-Q03": true,
+            "TG-S04-Q03": false,
             "TG-S04-Q04": false,
-            "TG-S04-Q05": false
+            "TG-S04-Q05": true,
+            "TG-S04-Q06": false
           }
         },
         {
           "id": "TG-S04-R02",
           "name": "Tượng chiến binh",
-          "action": "Giữ vũ khí tưởng tượng, lén đổi góc tay rồi tự chỉnh lại trước khi bị nhìn thấy.",
+          "priority": 1,
+          "action": "Đứng im giơ kiếm như bức tượng, liếc không thấy ai nhìn liền vội gãi lưng rồi đứng im lại ngay.",
           "answers": {
             "TG-S04-Q01": true,
             "TG-S04-Q02": true,
-            "TG-S04-Q03": false,
-            "TG-S04-Q04": true,
-            "TG-S04-Q05": false
+            "TG-S04-Q03": true,
+            "TG-S04-Q04": false,
+            "TG-S04-Q05": true,
+            "TG-S04-Q06": false
           }
         },
         {
           "id": "TG-S04-R03",
-          "name": "Bảo vệ tuần tra",
-          "action": "Quay lưng rồi nhìn lại đột ngột, ra hiệu người khác quan sát và gấp rút bắt quả tang chuyển động.",
+          "name": "Tượng vũ công",
+          "priority": 1,
+          "action": "Đứng im tạo dáng múa, lén đổi kiểu tay sang dáng khác rồi nín thở đứng bất động.",
           "answers": {
             "TG-S04-Q01": true,
             "TG-S04-Q02": false,
             "TG-S04-Q03": true,
             "TG-S04-Q04": false,
-            "TG-S04-Q05": true
+            "TG-S04-Q05": true,
+            "TG-S04-Q06": false
           }
         },
         {
           "id": "TG-S04-R04",
-          "name": "Du khách giữ bằng chứng",
-          "action": "Giữ máy ảnh, gọi bạn so sánh hai tấm hình và vội chỉ ra tư thế vừa thay đổi.",
+          "name": "Du khách quay bằng chứng",
+          "priority": 1,
+          "action": "Giơ điện thoại chụp ảnh, giật mình nhìn màn hình rồi vội kéo tay người bên cạnh chỉ về phía tượng.",
           "answers": {
             "TG-S04-Q01": false,
             "TG-S04-Q02": true,
-            "TG-S04-Q03": true,
-            "TG-S04-Q04": false,
-            "TG-S04-Q05": true
+            "TG-S04-Q03": false,
+            "TG-S04-Q04": true,
+            "TG-S04-Q05": true,
+            "TG-S04-Q06": false
           }
         },
         {
           "id": "TG-S04-R05",
           "name": "Đứa trẻ bắt chước tượng",
-          "action": "Lén đổi dáng theo tượng rồi nhanh chóng đứng im khi người lớn quay lại.",
+          "priority": 2,
+          "action": "Đứng chống hông tạo dáng giống tượng, thấy có người nhìn tới liền nhịn cười đứng im không nhúc nhích.",
           "answers": {
-            "TG-S04-Q01": false,
+            "TG-S04-Q01": true,
             "TG-S04-Q02": false,
-            "TG-S04-Q03": false,
+            "TG-S04-Q03": true,
             "TG-S04-Q04": true,
-            "TG-S04-Q05": true
+            "TG-S04-Q05": true,
+            "TG-S04-Q06": false
           }
         },
         {
           "id": "TG-S04-R06",
-          "name": "Tượng vũ công",
-          "action": "Giữ tư thế duyên dáng, lén xoay người và che giấu chuyển động bằng một dáng đứng mới.",
+          "name": "Hướng dẫn viên",
+          "priority": 2,
+          "action": "Đưa tay giới thiệu về phía tượng, lúc quay lại nhìn thì sững người ngơ ngác vì thấy tượng đổi dáng.",
           "answers": {
             "TG-S04-Q01": false,
-            "TG-S04-Q02": true,
+            "TG-S04-Q02": false,
             "TG-S04-Q03": false,
-            "TG-S04-Q04": true,
-            "TG-S04-Q05": false
+            "TG-S04-Q04": false,
+            "TG-S04-Q05": true,
+            "TG-S04-Q06": false
           }
         },
         {
           "id": "TG-S04-R07",
-          "name": "Nhân viên camera",
-          "action": "Điều khiển màn hình giám sát, vội tua lại nhưng che giấu đoạn mình đã bỏ lỡ.",
-          "answers": {
-            "TG-S04-Q01": true,
-            "TG-S04-Q02": false,
-            "TG-S04-Q03": false,
-            "TG-S04-Q04": true,
-            "TG-S04-Q05": true
-          }
-        },
-        {
-          "id": "TG-S04-R08",
-          "name": "Nhân viên vệ sinh",
-          "action": "Giữ và che một phần tượng, phối hợp dịch nó nhẹ đi rồi giả vờ chỉ đang lau bụi.",
+          "name": "Nhân viên lau bụi",
+          "priority": 3,
+          "action": "Cầm chổi lông gà phủi bụi, bất ngờ giật mình lùi lại rồi quay đi giả vờ lau chỗ khác.",
           "answers": {
             "TG-S04-Q01": false,
             "TG-S04-Q02": true,
-            "TG-S04-Q03": true,
-            "TG-S04-Q04": true,
-            "TG-S04-Q05": false
-          }
-        },
-        {
-          "id": "TG-S04-R09",
-          "name": "Hướng dẫn viên",
-          "action": "Điều khiển đoàn khách, ra hiệu cùng nhìn một hướng và tổ chức so sánh các bức tượng.",
-          "answers": {
-            "TG-S04-Q01": true,
-            "TG-S04-Q02": false,
-            "TG-S04-Q03": true,
-            "TG-S04-Q04": false,
-            "TG-S04-Q05": false
-          }
-        },
-        {
-          "id": "TG-S04-R10",
-          "name": "Du khách đánh lạc hướng",
-          "action": "Lén ra hiệu bạn quay lưng bảo vệ, phối hợp quan sát tượng trước khi cơ hội biến mất.",
-          "answers": {
-            "TG-S04-Q01": false,
-            "TG-S04-Q02": false,
-            "TG-S04-Q03": true,
-            "TG-S04-Q04": true,
-            "TG-S04-Q05": true
-          }
-        },
-        {
-          "id": "TG-S04-R11",
-          "name": "Chuyên viên bảo tồn",
-          "action": "Giữ tượng khỏi nghiêng, kiểm soát bệ đỡ và gấp rút ổn định hiện vật.",
-          "answers": {
-            "TG-S04-Q01": true,
-            "TG-S04-Q02": true,
             "TG-S04-Q03": false,
             "TG-S04-Q04": false,
-            "TG-S04-Q05": true
+            "TG-S04-Q05": true,
+            "TG-S04-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Lớp học vẽ người mẫu sống",
-        "description": "Một lớp mỹ thuật đang quan sát người mẫu đổi tư thế theo hướng dẫn của giáo viên.",
+        "description": "Một lớp mỹ thuật đang chăm chú quan sát người mẫu thật đứng tạo dáng và đổi tư thế theo hiệu lệnh của giáo viên.",
         "roles": [
           {
             "id": "TG-S04-G01",
             "name": "Người mẫu bị chuột rút",
-            "action": "Tự điều chỉnh tư thế, giữ tấm vải phủ và lén che việc chân mình đang mỏi.",
-            "shadow_role_id": "TG-S04-R02",
+            "glitch_slot": 1,
+            "action": "Đứng im tạo dáng một tay chống hông, bất ngờ nhăn mặt lén lắc nhẹ chân bị mỏi rồi giữ nguyên dáng cũ.",
             "answers": {
               "TG-S04-Q01": true,
-              "TG-S04-Q02": true,
-              "TG-S04-Q03": false,
-              "TG-S04-Q04": true,
-              "TG-S04-Q05": false
+              "TG-S04-Q02": false,
+              "TG-S04-Q03": true,
+              "TG-S04-Q04": false,
+              "TG-S04-Q05": false,
+              "TG-S04-Q06": true
             }
           },
           {
             "id": "TG-S04-G02",
-            "name": "Học viên giữ bảng vẽ",
-            "action": "Giữ bảng vẽ an toàn, phối hợp với giáo viên và vội hoàn thành nét cuối trước khi đổi dáng.",
-            "shadow_role_id": "TG-S04-R04",
+            "name": "Học viên vẽ tranh",
+            "glitch_slot": 2,
+            "action": "Giơ ngón cái nheo một mắt đo khoảng cách, rồi cầm bút chì vẽ nhanh lên bảng vẽ trước mặt.",
             "answers": {
               "TG-S04-Q01": false,
               "TG-S04-Q02": true,
               "TG-S04-Q03": true,
-              "TG-S04-Q04": false,
-              "TG-S04-Q05": true
+              "TG-S04-Q04": true,
+              "TG-S04-Q05": false,
+              "TG-S04-Q06": true
             }
           }
         ]
@@ -786,191 +734,170 @@
       "id": "TG-S05",
       "slug": "buffet-luot-cuoi",
       "title": "Cuộc chiến lượt cuối ở quầy buffet",
-      "description": "Nhà hàng chuẩn bị đóng quầy buffet trong khi nhóm khách cố lấy lượt thức ăn cuối cùng.",
+      "description": "Chỉ còn 2 phút là nhà hàng đóng quầy buffet, nhóm khách và nhân viên đều tất bật ở lượt thức ăn cuối cùng.",
+      "difficulty": "easy",
       "questions": [
         {
           "id": "TG-S05-Q01",
-          "text": "Bạn có đang chủ động cố đưa tình hình trở lại đúng kế hoạch không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có hành động lén lút hoặc liếc nhìn xung quanh xem có ai để ý không?"
         },
         {
           "id": "TG-S05-Q02",
-          "text": "Bạn có đang giữ hoặc bảo vệ một thứ gì đó không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có đưa tay vẫy, chỉ trỏ hoặc xua tay ra hiệu với người khác không?"
         },
         {
           "id": "TG-S05-Q03",
-          "text": "Bạn có cần người khác hợp tác để hoàn thành việc của mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là khách hàng (chứ không phải nhân viên làm việc ở đây) không?"
         },
         {
           "id": "TG-S05-Q04",
-          "text": "Bạn có đang cố che giấu điều mình làm không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang muốn tranh thủ lấy thêm/bán thêm đồ thay vì dọn dẹp đóng cửa ngay lập tức không?"
         },
         {
           "id": "TG-S05-Q05",
-          "text": "Bạn có đang chịu áp lực phải hành động nhanh không?"
+          "category": "clear",
+          "text": "Những món đồ mọi người đang tranh nhau ở hiện trường của bạn có phải là đồ ăn nấu chín sẵn để ăn ngay tại chỗ không?"
+        },
+        {
+          "id": "TG-S05-Q06",
+          "category": "clear",
+          "text": "Theo quy định của nơi này, khách hàng có được phép mang những món đồ họ lấy ra khỏi cửa đem về nhà không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S05-R01",
-          "name": "Quản lý quầy",
-          "action": "Bảo vệ lối lấy thức ăn, điều phối hàng khách và cố đưa quầy về trạng thái đóng cửa.",
+          "name": "Khách ôm đĩa chất núi",
+          "priority": 1,
+          "action": "Hai tay nâng đĩa thức ăn cao ngất cố giữ thăng bằng, đi bước nhỏ chậm rãi sợ rơi đồ xuống đất.",
           "answers": {
-            "TG-S05-Q01": true,
-            "TG-S05-Q02": true,
+            "TG-S05-Q01": false,
+            "TG-S05-Q02": false,
             "TG-S05-Q03": true,
-            "TG-S05-Q04": false,
-            "TG-S05-Q05": false
+            "TG-S05-Q04": true,
+            "TG-S05-Q05": true,
+            "TG-S05-Q06": false
           }
         },
         {
           "id": "TG-S05-R02",
-          "name": "Khách có đĩa quá đầy",
-          "action": "Giữ và kiểm soát đĩa thức ăn cao ngất, lén che phần mình vừa lấy quá nhiều.",
+          "name": "Đầu bếp dọn quầy",
+          "priority": 1,
+          "action": "Một tay đóng sầm nắp từng khay thức ăn, tay kia xua mạnh ra hiệu khách rời khỏi quầy.",
           "answers": {
-            "TG-S05-Q01": true,
+            "TG-S05-Q01": false,
             "TG-S05-Q02": true,
             "TG-S05-Q03": false,
-            "TG-S05-Q04": true,
-            "TG-S05-Q05": false
+            "TG-S05-Q04": false,
+            "TG-S05-Q05": true,
+            "TG-S05-Q06": false
           }
         },
         {
           "id": "TG-S05-R03",
-          "name": "Đầu bếp",
-          "action": "Đóng từng khu phục vụ, ra hiệu nhân viên dọn khay và thúc mọi người rời quầy.",
+          "name": "Khách lén nhét đồ mang về",
+          "priority": 1,
+          "action": "Liếc trái liếc phải xem có ai nhìn không, vội bốc đồ bỏ vào hộp rồi nhét nhanh vào túi xách bên hông.",
           "answers": {
             "TG-S05-Q01": true,
             "TG-S05-Q02": false,
             "TG-S05-Q03": true,
-            "TG-S05-Q04": false,
-            "TG-S05-Q05": true
+            "TG-S05-Q04": true,
+            "TG-S05-Q05": true,
+            "TG-S05-Q06": false
           }
         },
         {
           "id": "TG-S05-R04",
-          "name": "Nhân viên bê khay",
-          "action": "Giữ khay thức ăn an toàn, gọi người mở đường và vội mang nó khỏi quầy.",
+          "name": "Nhân viên bê khay lớn",
+          "priority": 1,
+          "action": "Cúi xuống bê khay đồ nặng lên, rồi giơ một tay vẫy gọi người phía trước tránh đường để mang vào bếp.",
           "answers": {
             "TG-S05-Q01": false,
             "TG-S05-Q02": true,
-            "TG-S05-Q03": true,
+            "TG-S05-Q03": false,
             "TG-S05-Q04": false,
-            "TG-S05-Q05": true
+            "TG-S05-Q05": true,
+            "TG-S05-Q06": false
           }
         },
         {
           "id": "TG-S05-R05",
-          "name": "Khách giấu thức ăn",
-          "action": "Lén cất thức ăn mang về rồi thao tác thật nhanh trước khi nhân viên nhìn thấy.",
+          "name": "Đứa trẻ giấu món tráng miệng",
+          "priority": 2,
+          "action": "Lén quay lưng che ly kem khỏi người lớn, liếc qua vai một cái rồi vội múc một muỗng to ăn liền.",
           "answers": {
-            "TG-S05-Q01": false,
+            "TG-S05-Q01": true,
             "TG-S05-Q02": false,
-            "TG-S05-Q03": false,
+            "TG-S05-Q03": true,
             "TG-S05-Q04": true,
-            "TG-S05-Q05": true
+            "TG-S05-Q05": true,
+            "TG-S05-Q06": false
           }
         },
         {
           "id": "TG-S05-R06",
-          "name": "Đứa trẻ giữ món tráng miệng",
-          "action": "Ôm phần tráng miệng cuối cùng, che nó khỏi người lớn và lén ăn tiếp.",
+          "name": "Người bạn chắn tầm nhìn",
+          "priority": 2,
+          "action": "Đứng dang nhẹ hai tay che phía trước, liếc trái liếc phải rồi lén đẩy đĩa đồ ăn sang cho người bên cạnh.",
           "answers": {
-            "TG-S05-Q01": false,
-            "TG-S05-Q02": true,
-            "TG-S05-Q03": false,
+            "TG-S05-Q01": true,
+            "TG-S05-Q02": false,
+            "TG-S05-Q03": true,
             "TG-S05-Q04": true,
-            "TG-S05-Q05": false
+            "TG-S05-Q05": true,
+            "TG-S05-Q06": false
           }
         },
         {
           "id": "TG-S05-R07",
-          "name": "Thu ngân chữa cháy",
-          "action": "Điều khiển dòng khách, giả vờ hệ thống đã đóng và vội che việc mình cho một người vào muộn.",
-          "answers": {
-            "TG-S05-Q01": true,
-            "TG-S05-Q02": false,
-            "TG-S05-Q03": false,
-            "TG-S05-Q04": true,
-            "TG-S05-Q05": true
-          }
-        },
-        {
-          "id": "TG-S05-R08",
-          "name": "Người bạn giữ chỗ",
-          "action": "Giữ nhiều đĩa, phối hợp chắn tầm nhìn và lén chuyền thức ăn cho bạn.",
+          "name": "Quản lý quầy",
+          "priority": 3,
+          "action": "Đứng khoanh tay trước lối đi, chỉ vào đồng hồ đeo tay rồi giơ tay chặn khách bước vào thêm.",
           "answers": {
             "TG-S05-Q01": false,
             "TG-S05-Q02": true,
-            "TG-S05-Q03": true,
-            "TG-S05-Q04": true,
-            "TG-S05-Q05": false
-          }
-        },
-        {
-          "id": "TG-S05-R09",
-          "name": "Trưởng nhóm đi ăn",
-          "action": "Chia nhiệm vụ cho mọi người, ra hiệu mỗi người lấy một món và gom cả nhóm về bàn.",
-          "answers": {
-            "TG-S05-Q01": true,
-            "TG-S05-Q02": false,
-            "TG-S05-Q03": true,
-            "TG-S05-Q04": false,
-            "TG-S05-Q05": false
-          }
-        },
-        {
-          "id": "TG-S05-R10",
-          "name": "Khách đánh lạc hướng",
-          "action": "Lén nhờ bạn giữ chân nhân viên, phối hợp lấy món cuối rồi vội rời quầy.",
-          "answers": {
-            "TG-S05-Q01": false,
-            "TG-S05-Q02": false,
-            "TG-S05-Q03": true,
-            "TG-S05-Q04": true,
-            "TG-S05-Q05": true
-          }
-        },
-        {
-          "id": "TG-S05-R11",
-          "name": "Phụ bếp",
-          "action": "Kiểm soát khay nóng, bảo vệ thức ăn khỏi đổ và gấp rút đưa nó vào bếp.",
-          "answers": {
-            "TG-S05-Q01": true,
-            "TG-S05-Q02": true,
             "TG-S05-Q03": false,
             "TG-S05-Q04": false,
-            "TG-S05-Q05": true
+            "TG-S05-Q05": true,
+            "TG-S05-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Siêu thị kết thúc chương trình flash sale",
-        "description": "Một siêu thị sắp kết thúc đợt giảm giá, khiến khách và nhân viên cùng tranh thủ xử lý hàng hóa.",
+        "description": "Chỉ còn 2 phút là hết giờ giảm giá sốc các mặt hàng gia dụng và đồ đóng gói, khách và nhân viên siêu thị đều tranh thủ xử lý những món cuối cùng.",
         "roles": [
           {
             "id": "TG-S05-G01",
-            "name": "Khách giữ món giảm giá",
-            "action": "Kiểm soát xe hàng tưởng tượng, giữ chặt món vừa lấy và lén che nó dưới các món khác.",
-            "shadow_role_id": "TG-S05-R02",
+            "name": "Khách giấu món giảm giá",
+            "glitch_slot": 1,
+            "action": "Chộp vội một món đồ giảm giá trên kệ, liếc trái liếc phải rồi lén nhét sâu xuống dưới giỏ hàng cho khỏi ai thấy.",
             "answers": {
               "TG-S05-Q01": true,
-              "TG-S05-Q02": true,
-              "TG-S05-Q03": false,
+              "TG-S05-Q02": false,
+              "TG-S05-Q03": true,
               "TG-S05-Q04": true,
-              "TG-S05-Q05": false
+              "TG-S05-Q05": false,
+              "TG-S05-Q06": true
             }
           },
           {
             "id": "TG-S05-G02",
-            "name": "Nhân viên bổ sung hàng",
-            "action": "Giữ thùng hàng, gọi đồng nghiệp mở lối và vội đặt đủ sản phẩm trước khi flash sale kết thúc.",
-            "shadow_role_id": "TG-S05-R04",
+            "name": "Nhân viên châm thêm hàng",
+            "glitch_slot": 2,
+            "action": "Cúi xuống bê thùng hàng nặng đặt lên kệ, xếp nhanh ra trước mặt rồi vẫy tay gọi khách lại lấy trước khi hết giờ.",
             "answers": {
               "TG-S05-Q01": false,
               "TG-S05-Q02": true,
-              "TG-S05-Q03": true,
-              "TG-S05-Q04": false,
-              "TG-S05-Q05": true
+              "TG-S05-Q03": false,
+              "TG-S05-Q04": true,
+              "TG-S05-Q05": false,
+              "TG-S05-Q06": true
             }
           }
         ]
@@ -980,191 +907,170 @@
       "id": "TG-S06",
       "slug": "anh-cuoi-kieu-can-cuoc",
       "title": "Buổi chụp ảnh cưới kiểu căn cước",
-      "description": "Một cặp đôi đến chụp ảnh cưới nhưng nhiếp ảnh gia cứ bắt họ tạo dáng như đang chụp ảnh căn cước.",
+      "description": "Một cặp đôi mặc đồ cưới lộng lẫy đến chụp ảnh cưới, nhưng nhiếp ảnh gia cứ bắt họ ngồi thẳng đơ, vén tóc lộ tai như chụp ảnh căn cước.",
+      "difficulty": "hard",
       "questions": [
         {
           "id": "TG-S06-Q01",
-          "text": "Nếu mọi người nghe theo bạn, tình hình có dễ kiểm soát hơn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có đưa tay lên chạm vào tóc, mặt hoặc cổ áo của chính mình không?"
         },
         {
           "id": "TG-S06-Q02",
-          "text": "Phần lớn hành động của bạn có nhằm giữ một người hoặc vật an toàn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm một món đồ gì đó trên tay (như hoa, máy ảnh, bông phấn, xấp giấy...) không?"
         },
         {
           "id": "TG-S06-Q03",
-          "text": "Vai của bạn có phụ thuộc vào phản ứng của ít nhất một người khác không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có thấy kiểu ngồi thẳng đơ, mặt nghiêm túc này là hoàn toàn đúng và hợp lý không?"
         },
         {
           "id": "TG-S06-Q04",
-          "text": "Bạn có không muốn người khác phát hiện mục đích thật của mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có thuộc nhóm nhân viên / ê-kíp đang làm việc (chứ không phải khách) không?"
         },
         {
           "id": "TG-S06-Q05",
-          "text": "Nếu chậm thêm một lúc, nhân vật của bạn có gặp rắc rối hơn không?"
+          "category": "clear",
+          "text": "Bức ảnh đang được chụp ở hiện trường của bạn có dùng để làm giấy tờ tùy thân nhà nước (như căn cước) không?"
+        },
+        {
+          "id": "TG-S06-Q06",
+          "category": "clear",
+          "text": "Trong căn phòng hiện tại, có ai đang mặc váy cưới hoặc đồ vest cưới lộng lẫy không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S06-R01",
-          "name": "Điều phối viên đám cưới",
-          "action": "Bảo vệ lịch chụp và trang phục, điều phối cặp đôi cùng ê-kíp trở lại kế hoạch ảnh cưới.",
-          "answers": {
-            "TG-S06-Q01": true,
-            "TG-S06-Q02": true,
-            "TG-S06-Q03": true,
-            "TG-S06-Q04": false,
-            "TG-S06-Q05": false
-          }
-        },
-        {
-          "id": "TG-S06-R02",
           "name": "Cô dâu",
-          "action": "Giữ váy và bó hoa, tự chỉnh tư thế rồi che sự khó chịu khi lại bị bắt ngồi thẳng.",
+          "priority": 1,
+          "action": "Một tay ôm bó hoa cưới, tay kia vén tóc ra sau tai rồi ngồi thẳng lưng đơ mặt nhìn chằm chằm phía trước.",
           "answers": {
             "TG-S06-Q01": true,
             "TG-S06-Q02": true,
             "TG-S06-Q03": false,
-            "TG-S06-Q04": true,
-            "TG-S06-Q05": false
+            "TG-S06-Q04": false,
+            "TG-S06-Q05": false,
+            "TG-S06-Q06": true
+          }
+        },
+        {
+          "id": "TG-S06-R02",
+          "name": "Chú rể",
+          "priority": 1,
+          "action": "Ngồi chỉnh lại nơ cổ áo vest, định nghiêng sang cười với người bên cạnh nhưng lại giật mình ngồi cứng đờ nhìn thẳng.",
+          "answers": {
+            "TG-S06-Q01": true,
+            "TG-S06-Q02": false,
+            "TG-S06-Q03": false,
+            "TG-S06-Q04": false,
+            "TG-S06-Q05": false,
+            "TG-S06-Q06": true
           }
         },
         {
           "id": "TG-S06-R03",
           "name": "Nhiếp ảnh gia",
-          "action": "Chỉnh cằm, ra hiệu nhìn thẳng và thúc giục chụp nhanh trước khi hết lịch studio.",
+          "priority": 1,
+          "action": "Đưa tay chỉnh thẳng cằm người đối diện, ra hiệu vén tóc lên rồi giơ máy ảnh bấm chụp một cái dứt khoát.",
           "answers": {
-            "TG-S06-Q01": true,
-            "TG-S06-Q02": false,
+            "TG-S06-Q01": false,
+            "TG-S06-Q02": true,
             "TG-S06-Q03": true,
-            "TG-S06-Q04": false,
-            "TG-S06-Q05": true
+            "TG-S06-Q04": true,
+            "TG-S06-Q05": false,
+            "TG-S06-Q06": true
           }
         },
         {
           "id": "TG-S06-R04",
-          "name": "Chú rể",
-          "action": "Giữ nhẫn và tay cô dâu, phối hợp tạo dáng rồi vội đổi lại theo hiệu lệnh.",
+          "name": "Bạn thân phá đám",
+          "priority": 1,
+          "action": "Đi rón rén ra phía sau, giơ hai tay tạo hình trái tim thật to rồi vội thụt người trốn khi có người nhìn tới.",
           "answers": {
             "TG-S06-Q01": false,
-            "TG-S06-Q02": true,
-            "TG-S06-Q03": true,
+            "TG-S06-Q02": false,
+            "TG-S06-Q03": false,
             "TG-S06-Q04": false,
-            "TG-S06-Q05": true
+            "TG-S06-Q05": false,
+            "TG-S06-Q06": true
           }
         },
         {
           "id": "TG-S06-R05",
-          "name": "Người thân chen hình",
-          "action": "Lén bước vào khung ảnh rồi nhanh chóng tạo dáng trước khi bị mời ra.",
+          "name": "Thợ trang điểm",
+          "priority": 2,
+          "action": "Cầm bông phấn chạy tới dặm nhanh lên mặt người đối diện rồi vội lùi ra khỏi khung hình.",
           "answers": {
             "TG-S06-Q01": false,
-            "TG-S06-Q02": false,
+            "TG-S06-Q02": true,
             "TG-S06-Q03": false,
             "TG-S06-Q04": true,
-            "TG-S06-Q05": true
+            "TG-S06-Q05": false,
+            "TG-S06-Q06": true
           }
         },
         {
           "id": "TG-S06-R06",
-          "name": "Chuyên viên trang điểm",
-          "action": "Che khuôn mặt cô dâu, giữ lớp trang điểm và lén sửa phần vừa bị lem.",
+          "name": "Thợ chỉnh váy",
+          "priority": 2,
+          "action": "Cúi thấp người trải rộng tà váy cưới ra hai bên rồi vội lùi lại đứng nhìn.",
           "answers": {
             "TG-S06-Q01": false,
-            "TG-S06-Q02": true,
+            "TG-S06-Q02": false,
             "TG-S06-Q03": false,
             "TG-S06-Q04": true,
-            "TG-S06-Q05": false
+            "TG-S06-Q05": false,
+            "TG-S06-Q06": true
           }
         },
         {
           "id": "TG-S06-R07",
-          "name": "Trợ lý studio",
-          "action": "Điều khiển vị trí ghế, giả vờ cách chụp cứng nhắc là bình thường và vội che phông bị lệch.",
-          "answers": {
-            "TG-S06-Q01": true,
-            "TG-S06-Q02": false,
-            "TG-S06-Q03": false,
-            "TG-S06-Q04": true,
-            "TG-S06-Q05": true
-          }
-        },
-        {
-          "id": "TG-S06-R08",
-          "name": "Thợ may",
-          "action": "Giữ tà váy, phối hợp cô dâu đổi tư thế và che một chỗ trang phục vừa bung.",
-          "answers": {
-            "TG-S06-Q01": false,
-            "TG-S06-Q02": true,
-            "TG-S06-Q03": true,
-            "TG-S06-Q04": true,
-            "TG-S06-Q05": false
-          }
-        },
-        {
-          "id": "TG-S06-R09",
           "name": "Người hướng dẫn tạo dáng",
-          "action": "Ra hiệu cặp đôi nghiêng đầu, nắm tay và cùng chuyển qua các tư thế lãng mạn.",
+          "priority": 3,
+          "action": "Đứng nghiêng đầu áp tay lên má làm mẫu dáng chụp ảnh lãng mạn rồi lắc đầu ngao ngán.",
           "answers": {
             "TG-S06-Q01": true,
             "TG-S06-Q02": false,
-            "TG-S06-Q03": true,
-            "TG-S06-Q04": false,
-            "TG-S06-Q05": false
-          }
-        },
-        {
-          "id": "TG-S06-R10",
-          "name": "Bạn thân của cặp đôi",
-          "action": "Lén ra hiệu tạo hình trái tim, phối hợp đúng lúc rồi vội dừng khi nhiếp ảnh gia quay lại.",
-          "answers": {
-            "TG-S06-Q01": false,
-            "TG-S06-Q02": false,
-            "TG-S06-Q03": true,
-            "TG-S06-Q04": true,
-            "TG-S06-Q05": true
-          }
-        },
-        {
-          "id": "TG-S06-R11",
-          "name": "Trợ lý máy ảnh",
-          "action": "Kiểm soát và bảo vệ thiết bị, thay góc chụp rồi gấp rút báo hiệu máy đã sẵn sàng.",
-          "answers": {
-            "TG-S06-Q01": true,
-            "TG-S06-Q02": true,
             "TG-S06-Q03": false,
-            "TG-S06-Q04": false,
-            "TG-S06-Q05": true
+            "TG-S06-Q04": true,
+            "TG-S06-Q05": false,
+            "TG-S06-Q06": true
           }
         }
       ],
       "glitch_scene": {
         "title": "Trung tâm làm thẻ căn cước",
-        "description": "Người dân đang được hướng dẫn chụp ảnh chính diện và hoàn tất các bước nhận dạng.",
+        "description": "Người dân đang xếp hàng chờ chụp ảnh chính diện và hoàn tất thủ tục làm thẻ căn cước công dân.",
         "roles": [
           {
             "id": "TG-S06-G01",
-            "name": "Người làm lại ảnh hồ sơ",
-            "action": "Giữ giấy tờ, tự chỉnh tóc và lén che tấm ảnh cũ mà mình không muốn dùng.",
-            "shadow_role_id": "TG-S06-R02",
+            "name": "Người đi làm căn cước",
+            "glitch_slot": 1,
+            "action": "Ngồi thẳng lưng, hai tay vuốt gọn tóc ra sau tai rồi giữ mặt nghiêm túc nhìn thẳng phía trước.",
             "answers": {
               "TG-S06-Q01": true,
-              "TG-S06-Q02": true,
-              "TG-S06-Q03": false,
-              "TG-S06-Q04": true,
-              "TG-S06-Q05": false
+              "TG-S06-Q02": false,
+              "TG-S06-Q03": true,
+              "TG-S06-Q04": false,
+              "TG-S06-Q05": true,
+              "TG-S06-Q06": false
             }
           },
           {
             "id": "TG-S06-G02",
-            "name": "Nhân viên tiếp nhận",
-            "action": "Giữ hồ sơ an toàn, phối hợp chỉnh tư thế người chụp và thúc giục hoàn tất lượt.",
-            "shadow_role_id": "TG-S06-R04",
+            "name": "Nhân viên chụp ảnh thẻ",
+            "glitch_slot": 2,
+            "action": "Đứng cầm xấp giấy hồ sơ kiểm tra, giơ tay ra hiệu người đối diện ngồi thẳng, ngẩng cằm lên rồi bấm nút chụp.",
             "answers": {
               "TG-S06-Q01": false,
               "TG-S06-Q02": true,
               "TG-S06-Q03": true,
-              "TG-S06-Q04": false,
-              "TG-S06-Q05": true
+              "TG-S06-Q04": true,
+              "TG-S06-Q05": true,
+              "TG-S06-Q06": false
             }
           }
         ]
@@ -1174,191 +1080,170 @@
       "id": "TG-S07",
       "slug": "ket-thang-may-cung-banh",
       "title": "Kẹt thang máy cùng bánh sinh nhật",
-      "description": "Thang máy bị kẹt giữa tầng khi cả nhóm đang mang bánh và quà đến một buổi sinh nhật.",
+      "description": "Thang máy đột ngột bị kẹt giữa tầng khi cả nhóm đang đứng chen chúc mang theo bánh kem, bóng bay và quà đi dự sinh nhật.",
+      "difficulty": "easy",
       "questions": [
         {
           "id": "TG-S07-Q01",
-          "text": "Bạn có đang trực tiếp xử lý rắc rối chính không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có đưa tay lên chạm vào mặt, miệng hoặc tai của chính mình không?"
         },
         {
           "id": "TG-S07-Q02",
-          "text": "Bạn có đang cố ngăn người khác lấy, chạm hoặc làm hỏng thứ mình quản lý không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm hoặc ôm một món đồ gì đó trên tay (như bánh, điện thoại, bóng bay, hộp quà, kính...) không?"
         },
         {
           "id": "TG-S07-Q03",
-          "text": "Bạn có đang ra hiệu, hướng dẫn hoặc yêu cầu người khác hành động không?"
+          "category": "ambiguous",
+          "text": "Tâm trạng lúc này của nhân vật bạn có đang vui vẻ, hào hứng hoặc nghịch ngợm (chứ không lo lắng hay hoảng sợ) không?"
         },
         {
           "id": "TG-S07-Q04",
-          "text": "Bạn có đang lén làm điều trái với kế hoạch chung không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang dùng một thiết bị điện tử (như điện thoại hoặc màn hình cảm ứng) không?"
         },
         {
           "id": "TG-S07-Q05",
-          "text": "Bạn có cần hoàn thành việc trước khi một chuyện khác xảy ra không?"
+          "category": "clear",
+          "text": "Nhóm người trong hiện trường của bạn có đang bị mắc kẹt ngoài ý muốn và muốn thoát ra ngoài ngay không?"
+        },
+        {
+          "id": "TG-S07-Q06",
+          "category": "clear",
+          "text": "Mục đích chính khiến cả nhóm chui vào không gian chật hẹp này là để chụp ảnh lấy liền đúng không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S07-R01",
-          "name": "Người tổ chức sinh nhật",
-          "action": "Giữ chiếc bánh an toàn, điều phối mọi người và cố kiểm soát tình hình để buổi tiệc không hỏng.",
+          "name": "Người bưng bánh kem",
+          "priority": 1,
+          "action": "Hai tay nâng hộp bánh ngang ngực cố giữ thăng bằng, nhăn mặt nghiêng người né không cho ai đụng vào bánh.",
           "answers": {
-            "TG-S07-Q01": true,
+            "TG-S07-Q01": false,
             "TG-S07-Q02": true,
-            "TG-S07-Q03": true,
+            "TG-S07-Q03": false,
             "TG-S07-Q04": false,
-            "TG-S07-Q05": false
+            "TG-S07-Q05": true,
+            "TG-S07-Q06": false
           }
         },
         {
           "id": "TG-S07-R02",
-          "name": "Người mang bánh",
-          "action": "Ôm và giữ thăng bằng cho bánh, lén che phần kem vừa bị quệt.",
+          "name": "Người gọi cứu hộ",
+          "priority": 1,
+          "action": "Một tay áp điện thoại lên tai nói gấp gáp, tay kia ấn mạnh nút chuông báo động liên tục.",
           "answers": {
             "TG-S07-Q01": true,
             "TG-S07-Q02": true,
             "TG-S07-Q03": false,
             "TG-S07-Q04": true,
-            "TG-S07-Q05": false
+            "TG-S07-Q05": true,
+            "TG-S07-Q06": false
           }
         },
         {
           "id": "TG-S07-R03",
-          "name": "Người gọi cứu hộ",
-          "action": "Ra hiệu mọi người im lặng, hướng dẫn thông tin qua điện thoại và thúc giục hỗ trợ đến nhanh.",
+          "name": "Đứa trẻ nếm kem",
+          "priority": 1,
+          "action": "Rón rén thò một ngón tay quẹt nhẹ vào bánh, liếm nhanh ngón tay rồi vội giấu tay ra sau lưng.",
           "answers": {
             "TG-S07-Q01": true,
             "TG-S07-Q02": false,
             "TG-S07-Q03": true,
             "TG-S07-Q04": false,
-            "TG-S07-Q05": true
+            "TG-S07-Q05": true,
+            "TG-S07-Q06": false
           }
         },
         {
           "id": "TG-S07-R04",
-          "name": "Người giữ bóng bay",
-          "action": "Giữ đồ trang trí khỏi vướng, phối hợp đổi chỗ và vội bảo vệ chúng khi cửa rung.",
+          "name": "Người sợ không gian kín",
+          "priority": 1,
+          "action": "Hai tay ôm ngực thở gấp, kéo cổ áo quạt phành phạch rồi lấy tay che mặt hoảng hốt.",
           "answers": {
-            "TG-S07-Q01": false,
-            "TG-S07-Q02": true,
-            "TG-S07-Q03": true,
+            "TG-S07-Q01": true,
+            "TG-S07-Q02": false,
+            "TG-S07-Q03": false,
             "TG-S07-Q04": false,
-            "TG-S07-Q05": true
+            "TG-S07-Q05": true,
+            "TG-S07-Q06": false
           }
         },
         {
           "id": "TG-S07-R05",
-          "name": "Đứa trẻ nếm bánh",
-          "action": "Lén chạm vào kem rồi vội giấu tay trước khi người mang bánh nhìn thấy.",
+          "name": "Người bạn vô tư giữ bóng bay",
+          "priority": 2,
+          "action": "Một tay giơ cao giữ chùm bóng bay, tay kia giơ điện thoại cười tươi quay clip cảnh cả nhóm đang kẹt.",
           "answers": {
             "TG-S07-Q01": false,
-            "TG-S07-Q02": false,
-            "TG-S07-Q03": false,
+            "TG-S07-Q02": true,
+            "TG-S07-Q03": true,
             "TG-S07-Q04": true,
-            "TG-S07-Q05": true
+            "TG-S07-Q05": true,
+            "TG-S07-Q06": false
           }
         },
         {
           "id": "TG-S07-R06",
-          "name": "Người giữ món quà vỡ",
-          "action": "Ôm món quà, che tiếng động tưởng tượng và lén giữ chỗ bị nứt khỏi tầm nhìn.",
+          "name": "Người cố cạy cửa",
+          "priority": 2,
+          "action": "Hai tay tì mạnh vào khe cửa trước mặt, gồng sức kéo sang hai bên nhưng cửa không nhúc nhích.",
           "answers": {
             "TG-S07-Q01": false,
-            "TG-S07-Q02": true,
+            "TG-S07-Q02": false,
             "TG-S07-Q03": false,
-            "TG-S07-Q04": true,
-            "TG-S07-Q05": false
+            "TG-S07-Q04": false,
+            "TG-S07-Q05": true,
+            "TG-S07-Q06": false
           }
         },
         {
           "id": "TG-S07-R07",
-          "name": "Người sợ không gian kín",
-          "action": "Cố kiểm soát hơi thở, giả vờ bình tĩnh và vội che cơn hoảng loạn.",
-          "answers": {
-            "TG-S07-Q01": true,
-            "TG-S07-Q02": false,
-            "TG-S07-Q03": false,
-            "TG-S07-Q04": true,
-            "TG-S07-Q05": true
-          }
-        },
-        {
-          "id": "TG-S07-R08",
-          "name": "Người bạn trấn an",
-          "action": "Giữ vai người đang hoảng, phối hợp che cho họ và âm thầm ra hiệu cả nhóm bình tĩnh.",
+          "name": "Người giữ hộp quà vỡ",
+          "priority": 3,
+          "action": "Ôm hộp quà lắc nhẹ nghe tiếng kêu bên trong, giật mình trợn mắt rồi vội ôm chặt vào bụng giấu đi.",
           "answers": {
             "TG-S07-Q01": false,
             "TG-S07-Q02": true,
-            "TG-S07-Q03": true,
-            "TG-S07-Q04": true,
-            "TG-S07-Q05": false
-          }
-        },
-        {
-          "id": "TG-S07-R09",
-          "name": "Người tìm cách mở cửa",
-          "action": "Phân công người bấm nút, người nghe bên ngoài và cùng thử tách cửa.",
-          "answers": {
-            "TG-S07-Q01": true,
-            "TG-S07-Q02": false,
-            "TG-S07-Q03": true,
-            "TG-S07-Q04": false,
-            "TG-S07-Q05": false
-          }
-        },
-        {
-          "id": "TG-S07-R10",
-          "name": "Người nhắn trì hoãn",
-          "action": "Lén nhờ bạn đánh lạc hướng chủ tiệc, phối hợp gửi tin và vội giấu nguyên nhân thật.",
-          "answers": {
-            "TG-S07-Q01": false,
-            "TG-S07-Q02": false,
-            "TG-S07-Q03": true,
-            "TG-S07-Q04": true,
-            "TG-S07-Q05": true
-          }
-        },
-        {
-          "id": "TG-S07-R11",
-          "name": "Người có kinh nghiệm an toàn",
-          "action": "Kiểm soát khu vực cửa, bảo vệ mọi người đứng lùi lại và gấp rút kiểm tra nút khẩn cấp.",
-          "answers": {
-            "TG-S07-Q01": true,
-            "TG-S07-Q02": true,
             "TG-S07-Q03": false,
             "TG-S07-Q04": false,
-            "TG-S07-Q05": true
+            "TG-S07-Q05": true,
+            "TG-S07-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Nhóm bạn chen vào buồng chụp ảnh tự động",
-        "description": "Một nhóm đông người đang cố nằm gọn trong buồng chụp ảnh trước khi máy đếm ngược.",
+        "description": "Một nhóm đông bạn bè đang cố chen nhau đứng gọn vào buồng chụp ảnh (photobooth) chật hẹp trước khi máy đếm ngược xong.",
         "roles": [
           {
             "id": "TG-S07-G01",
-            "name": "Người xếp khung hình",
-            "action": "Điều khiển vị trí cả nhóm, giữ máy ảnh tưởng tượng và lén giấu việc còn thừa một người ngoài khung.",
-            "shadow_role_id": "TG-S07-R02",
+            "name": "Người chỉnh màn hình chụp",
+            "glitch_slot": 1,
+            "action": "Đứng sát trước màn hình bấm chọn khung ảnh, rồi vẫy tay kéo mọi người đứng dồn sát lại gần nhau.",
             "answers": {
-              "TG-S07-Q01": true,
-              "TG-S07-Q02": true,
-              "TG-S07-Q03": false,
+              "TG-S07-Q01": false,
+              "TG-S07-Q02": false,
+              "TG-S07-Q03": true,
               "TG-S07-Q04": true,
-              "TG-S07-Q05": false
+              "TG-S07-Q05": false,
+              "TG-S07-Q06": true
             }
           },
           {
             "id": "TG-S07-G02",
-            "name": "Người giữ đạo cụ ảnh",
-            "action": "Giữ các món trang trí, phối hợp kéo mọi người sát lại và thúc giục tạo dáng trước khi máy chụp.",
-            "shadow_role_id": "TG-S07-R04",
+            "name": "Người đeo kính tạo dáng",
+            "glitch_slot": 2,
+            "action": "Một tay đeo chiếc kính vui nhộn lên mặt, tay kia giơ ngón tay chữ V cười toe toét rồi chen sát vào giữa.",
             "answers": {
-              "TG-S07-Q01": false,
+              "TG-S07-Q01": true,
               "TG-S07-Q02": true,
               "TG-S07-Q03": true,
               "TG-S07-Q04": false,
-              "TG-S07-Q05": true
+              "TG-S07-Q05": false,
+              "TG-S07-Q06": true
             }
           }
         ]
@@ -1368,191 +1253,170 @@
       "id": "TG-S08",
       "slug": "thi-nau-an-mat-dien",
       "title": "Cuộc thi nấu ăn nhưng toàn bộ bếp không hoạt động",
-      "description": "Cuộc thi nấu ăn đã bắt đầu nhưng toàn bộ bếp đều không thể tạo nhiệt.",
+      "description": "Giờ thi nấu ăn đã bắt đầu và đồng hồ đang đếm ngược, nhưng toàn bộ bếp trong trường quay đều hỏng không tạo được nhiệt.",
+      "difficulty": "medium",
       "questions": [
         {
           "id": "TG-S08-Q01",
-          "text": "Bạn có đang chủ động điều khiển diễn biến xung quanh mình không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có hành động lén lút hoặc liếc nhìn xung quanh sợ người khác thấy không?"
         },
         {
           "id": "TG-S08-Q02",
-          "text": "Có thứ gì đó bạn nhất định không muốn đánh mất hoặc làm hỏng không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có đưa tay vẫy, chỉ trỏ hoặc ra hiệu cho người khác làm gì đó không?"
         },
         {
           "id": "TG-S08-Q03",
-          "text": "Bạn có cần ít nhất một người khác phối hợp với mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có thuộc nhóm thí sinh hoặc học viên đang trực tiếp làm bài (chứ không phải ban tổ chức, kỹ thuật hay người hướng dẫn) không?"
         },
         {
           "id": "TG-S08-Q04",
-          "text": "Bạn có đang giả vờ rằng mọi thứ vẫn bình thường không?"
+          "category": "ambiguous",
+          "text": "Hành động vừa rồi của bạn có tác động trực tiếp lên sản phẩm đang làm dở (chứ không phải kiểm tra thiết bị hay điều hành mọi người) không?"
         },
         {
           "id": "TG-S08-Q05",
-          "text": "Bạn có đang thúc giục bản thân hoặc người khác vì thời gian không?"
+          "category": "clear",
+          "text": "Thứ mọi người đang cố hoàn thành trong phòng này sau khi xong có thể ăn vào bụng được không?"
+        },
+        {
+          "id": "TG-S08-Q06",
+          "category": "clear",
+          "text": "Mọi người tụ tập ở đây hôm nay có phải để tham gia một buổi học thực hành thủ công (không phải cuộc thi chấm điểm ăn thua) không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S08-R01",
           "name": "Đội trưởng bếp",
-          "action": "Bảo vệ nguyên liệu, điều phối thành viên và cố kiểm soát bàn thi khi bếp không nóng.",
+          "priority": 1,
+          "action": "Vặn nút bếp liên tục, đưa tay hơ lên trên kiểm tra nhiệt rồi đập bàn lắc đầu bực bội.",
           "answers": {
-            "TG-S08-Q01": true,
-            "TG-S08-Q02": true,
+            "TG-S08-Q01": false,
+            "TG-S08-Q02": false,
             "TG-S08-Q03": true,
             "TG-S08-Q04": false,
-            "TG-S08-Q05": false
+            "TG-S08-Q05": true,
+            "TG-S08-Q06": false
           }
         },
         {
           "id": "TG-S08-R02",
           "name": "Thí sinh giấu món sống",
-          "action": "Giữ đĩa thành phẩm, tự sắp xếp nó và lén che những phần chưa chín.",
+          "priority": 1,
+          "action": "Xếp đồ ăn lên đĩa rồi vội lấy lá rau phủ kín mặt đĩa, liếc quanh sợ giám khảo nhìn thấy.",
           "answers": {
             "TG-S08-Q01": true,
-            "TG-S08-Q02": true,
-            "TG-S08-Q03": false,
+            "TG-S08-Q02": false,
+            "TG-S08-Q03": true,
             "TG-S08-Q04": true,
-            "TG-S08-Q05": false
+            "TG-S08-Q05": true,
+            "TG-S08-Q06": false
           }
         },
         {
           "id": "TG-S08-R03",
-          "name": "Kỹ thuật viên",
-          "action": "Kiểm tra nguồn điện, ra hiệu các đội chờ và thúc giục khởi động lại trước khi hết giờ.",
+          "name": "Thợ sửa điện bếp",
+          "priority": 1,
+          "action": "Cúi xuống rút phích cắm dưới gầm bàn rồi cắm mạnh lại, sau đó giơ tay ra hiệu mọi người đứng chờ chút.",
           "answers": {
-            "TG-S08-Q01": true,
-            "TG-S08-Q02": false,
-            "TG-S08-Q03": true,
+            "TG-S08-Q01": false,
+            "TG-S08-Q02": true,
+            "TG-S08-Q03": false,
             "TG-S08-Q04": false,
-            "TG-S08-Q05": true
+            "TG-S08-Q05": true,
+            "TG-S08-Q06": false
           }
         },
         {
           "id": "TG-S08-R04",
-          "name": "Trợ lý nguyên liệu",
-          "action": "Giữ các nguyên liệu khỏi đổ, phối hợp chuyền chúng và vội thay đổi kế hoạch món ăn.",
+          "name": "Giám khảo trưởng",
+          "priority": 1,
+          "action": "Đứng khoanh tay cầm bảng điểm nhìn đồng hồ, rồi giơ tay ra hiệu các đội chuẩn bị mang món lên nếm.",
           "answers": {
             "TG-S08-Q01": false,
             "TG-S08-Q02": true,
-            "TG-S08-Q03": true,
+            "TG-S08-Q03": false,
             "TG-S08-Q04": false,
-            "TG-S08-Q05": true
+            "TG-S08-Q05": true,
+            "TG-S08-Q06": false
           }
         },
         {
           "id": "TG-S08-R05",
-          "name": "Thí sinh dùng đồ làm sẵn",
-          "action": "Lén lấy nguyên liệu đã chế biến rồi vội trộn vào trước khi giám khảo nhìn thấy.",
+          "name": "Thí sinh gian lận đồ làm sẵn",
+          "priority": 2,
+          "action": "Liếc trái liếc phải, lén rút hộp đồ ăn mua sẵn dưới bàn trút nhanh ra đĩa rồi giấu hộp đi.",
           "answers": {
-            "TG-S08-Q01": false,
+            "TG-S08-Q01": true,
             "TG-S08-Q02": false,
-            "TG-S08-Q03": false,
+            "TG-S08-Q03": true,
             "TG-S08-Q04": true,
-            "TG-S08-Q05": true
+            "TG-S08-Q05": true,
+            "TG-S08-Q06": false
           }
         },
         {
           "id": "TG-S08-R06",
-          "name": "Thí sinh giữ công thức bí mật",
-          "action": "Bảo vệ phần gia vị riêng, che nó khỏi đối thủ và lén tiếp tục trộn.",
+          "name": "MC chương trình",
+          "priority": 2,
+          "action": "Cầm micro cười tươi vỗ tay khuấy động, rồi đưa tay ra hiệu mọi người tập trung về phía mình để kéo dài thời gian.",
           "answers": {
             "TG-S08-Q01": false,
             "TG-S08-Q02": true,
             "TG-S08-Q03": false,
-            "TG-S08-Q04": true,
-            "TG-S08-Q05": false
+            "TG-S08-Q04": false,
+            "TG-S08-Q05": true,
+            "TG-S08-Q06": false
           }
         },
         {
           "id": "TG-S08-R07",
-          "name": "MC chương trình",
-          "action": "Điều khiển nhịp thi, giả vờ sự cố nằm trong kịch bản và vội che khoảng thời gian bị mất.",
-          "answers": {
-            "TG-S08-Q01": true,
-            "TG-S08-Q02": false,
-            "TG-S08-Q03": false,
-            "TG-S08-Q04": true,
-            "TG-S08-Q05": true
-          }
-        },
-        {
-          "id": "TG-S08-R08",
-          "name": "Phụ bếp che sai sót",
-          "action": "Giữ đĩa giúp đồng đội, phối hợp che phần hỏng và lén đổi cách trình bày.",
-          "answers": {
-            "TG-S08-Q01": false,
-            "TG-S08-Q02": true,
-            "TG-S08-Q03": true,
-            "TG-S08-Q04": true,
-            "TG-S08-Q05": false
-          }
-        },
-        {
-          "id": "TG-S08-R09",
-          "name": "Giám khảo trưởng",
-          "action": "Ra hiệu thứ tự nếm, điều phối các giám khảo và yêu cầu từng đội trình bày.",
+          "name": "Thí sinh giấu gia vị bí mật",
+          "priority": 3,
+          "action": "Một tay che hũ gia vị, liếc dè chừng sang đội bên cạnh rồi vội rắc nhanh vào đĩa thức ăn.",
           "answers": {
             "TG-S08-Q01": true,
             "TG-S08-Q02": false,
             "TG-S08-Q03": true,
-            "TG-S08-Q04": false,
-            "TG-S08-Q05": false
-          }
-        },
-        {
-          "id": "TG-S08-R10",
-          "name": "Thí sinh đánh lạc hướng",
-          "action": "Lén nhờ đồng đội giữ chân giám khảo, phối hợp sửa món và vội trở lại vị trí.",
-          "answers": {
-            "TG-S08-Q01": false,
-            "TG-S08-Q02": false,
-            "TG-S08-Q03": true,
             "TG-S08-Q04": true,
-            "TG-S08-Q05": true
-          }
-        },
-        {
-          "id": "TG-S08-R11",
-          "name": "Nhân viên an toàn",
-          "action": "Kiểm soát khu vực bếp, bảo vệ người chơi khỏi thiết bị lỗi và gấp rút ngắt nguồn.",
-          "answers": {
-            "TG-S08-Q01": true,
-            "TG-S08-Q02": true,
-            "TG-S08-Q03": false,
-            "TG-S08-Q04": false,
-            "TG-S08-Q05": true
+            "TG-S08-Q05": true,
+            "TG-S08-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Lớp làm gốm gặp sự cố với lò nung",
-        "description": "Một lớp làm gốm đang tạo hình sản phẩm nhưng chiếc lò nung không hoạt động.",
+        "description": "Một lớp học làm gốm đang miệt mài nặn và chỉnh sửa sản phẩm, nhưng chiếc lò nung của lớp lại gặp sự cố không hoạt động.",
         "roles": [
           {
             "id": "TG-S08-G01",
-            "name": "Học viên có sản phẩm nứt",
-            "action": "Tự chỉnh hình chiếc bình, giữ nó khỏi vỡ và lén che đường nứt trước khi giáo viên tới.",
-            "shadow_role_id": "TG-S08-R02",
+            "name": "Học viên che bình gốm nứt",
+            "glitch_slot": 1,
+            "action": "Hai tay xoay nhẹ chiếc bình trên bàn, liếc xung quanh rồi vội dùng tay miết đất sét che vết nứt lại.",
             "answers": {
               "TG-S08-Q01": true,
-              "TG-S08-Q02": true,
-              "TG-S08-Q03": false,
+              "TG-S08-Q02": false,
+              "TG-S08-Q03": true,
               "TG-S08-Q04": true,
-              "TG-S08-Q05": false
+              "TG-S08-Q05": false,
+              "TG-S08-Q06": true
             }
           },
           {
             "id": "TG-S08-G02",
-            "name": "Trợ giảng làm gốm",
-            "action": "Giữ đất sét còn ướt, phối hợp chuyển sản phẩm và thúc giục xử lý trước khi chúng khô.",
-            "shadow_role_id": "TG-S08-R04",
+            "name": "Trợ giảng lớp gốm",
+            "glitch_slot": 2,
+            "action": "Cầm bình xịt nước xịt đều lên các món đồ đất sét cho khỏi khô, rồi chỉ tay ra hiệu mọi người bưng sang bàn khác.",
             "answers": {
               "TG-S08-Q01": false,
               "TG-S08-Q02": true,
-              "TG-S08-Q03": true,
-              "TG-S08-Q04": false,
-              "TG-S08-Q05": true
+              "TG-S08-Q03": false,
+              "TG-S08-Q04": true,
+              "TG-S08-Q05": false,
+              "TG-S08-Q06": true
             }
           }
         ]
@@ -1562,191 +1426,170 @@
       "id": "TG-S09",
       "slug": "xe-du-lich-dung-nham-dam-cuoi",
       "title": "Xe du lịch dừng nhầm tại một đám cưới",
-      "description": "Một xe du lịch đưa cả đoàn đến nhầm sảnh cưới, nhưng vài người đã xuống xe và hòa vào buổi lễ.",
+      "description": "Xe du lịch chở cả đoàn dừng nhầm ngay trước sảnh một đám cưới, nhưng vài du khách tưởng đến nơi đã xuống xe hòa luôn vào tiệc.",
+      "difficulty": "easy",
       "questions": [
         {
           "id": "TG-S09-Q01",
-          "text": "Bạn có đang chủ động cố đưa tình hình trở lại đúng kế hoạch không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có hành động lén lút hoặc cố giấu giếm điều gì đó không?"
         },
         {
           "id": "TG-S09-Q02",
-          "text": "Bạn có đang giữ hoặc bảo vệ một thứ gì đó không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có vẫy tay hoặc chỉ tay hướng dẫn mọi người đi về một phía nào đó không?"
         },
         {
           "id": "TG-S09-Q03",
-          "text": "Bạn có cần người khác hợp tác để hoàn thành việc của mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là khách đi du lịch (chứ không phải tài xế, hướng dẫn viên, nhân viên phục vụ hay người nhà tiệc cưới) không?"
         },
         {
           "id": "TG-S09-Q04",
-          "text": "Bạn có đang cố che giấu điều mình làm không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang muốn ở lại hoặc đưa khách vào bên trong tòa nhà này (thay vì kéo hay đuổi mọi người ra ngoài) không?"
         },
         {
           "id": "TG-S09-Q05",
-          "text": "Bạn có đang chịu áp lực phải hành động nhanh không?"
+          "category": "clear",
+          "text": "Đoàn du lịch trong hiện trường của bạn có đang dừng NHẦM địa điểm ngoài kế hoạch không?"
+        },
+        {
+          "id": "TG-S09-Q06",
+          "category": "clear",
+          "text": "Ở không gian bạn đang đứng, có sự xuất hiện của cô dâu chú rể hoặc bàn tiệc đám cưới không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S09-R01",
-          "name": "Hướng dẫn viên",
-          "action": "Giữ danh sách và vé của đoàn, tập hợp mọi người rồi cố điều khiển họ quay lại xe.",
+          "name": "Hướng dẫn viên du lịch",
+          "priority": 1,
+          "action": "Giơ cao lá cờ dẫn đoàn, chỉ tay vào tờ danh sách rồi vẫy rối rít gọi mọi người quay lại lên xe.",
           "answers": {
-            "TG-S09-Q01": true,
+            "TG-S09-Q01": false,
             "TG-S09-Q02": true,
-            "TG-S09-Q03": true,
+            "TG-S09-Q03": false,
             "TG-S09-Q04": false,
-            "TG-S09-Q05": false
+            "TG-S09-Q05": true,
+            "TG-S09-Q06": true
           }
         },
         {
           "id": "TG-S09-R02",
-          "name": "Du khách lấy đồ ăn",
-          "action": "Giữ đĩa thức ăn tưởng tượng, tự chọn món và lén che việc mình không phải khách mời.",
+          "name": "Du khách ăn ké tiệc cưới",
+          "priority": 1,
+          "action": "Cầm đĩa đồ ăn lén gắp bỏ vào miệng nhai ngon lành, liếc thấy có người nhìn tới liền gật đầu cười giả vờ là người quen.",
           "answers": {
             "TG-S09-Q01": true,
-            "TG-S09-Q02": true,
-            "TG-S09-Q03": false,
+            "TG-S09-Q02": false,
+            "TG-S09-Q03": true,
             "TG-S09-Q04": true,
-            "TG-S09-Q05": false
+            "TG-S09-Q05": true,
+            "TG-S09-Q06": true
           }
         },
         {
           "id": "TG-S09-R03",
-          "name": "Wedding planner",
-          "action": "Chặn đoàn khách, ra hiệu tìm đúng danh sách và thúc giục đưa họ ra trước nghi thức.",
+          "name": "Nhân viên tổ chức cưới",
+          "priority": 1,
+          "action": "Đứng giơ hai tay chặn trước cổng sảnh, lắc đầu từ chối rồi chỉ tay đuổi đoàn khách lạ ra ngoài.",
           "answers": {
-            "TG-S09-Q01": true,
-            "TG-S09-Q02": false,
-            "TG-S09-Q03": true,
+            "TG-S09-Q01": false,
+            "TG-S09-Q02": true,
+            "TG-S09-Q03": false,
             "TG-S09-Q04": false,
-            "TG-S09-Q05": true
+            "TG-S09-Q05": true,
+            "TG-S09-Q06": true
           }
         },
         {
           "id": "TG-S09-R04",
-          "name": "Tài xế",
-          "action": "Giữ chìa khóa và hành lý, phối hợp gọi từng người rồi vội chuẩn bị rời đi.",
+          "name": "Tài xế xe du lịch",
+          "priority": 1,
+          "action": "Một tay lắc chùm chìa khóa xe, tay kia chỉ đồng hồ rồi giả động tác bấm còi giục cả đoàn lên xe ngay.",
           "answers": {
             "TG-S09-Q01": false,
-            "TG-S09-Q02": true,
-            "TG-S09-Q03": true,
+            "TG-S09-Q02": false,
+            "TG-S09-Q03": false,
             "TG-S09-Q04": false,
-            "TG-S09-Q05": true
+            "TG-S09-Q05": true,
+            "TG-S09-Q06": true
           }
         },
         {
           "id": "TG-S09-R05",
-          "name": "Du khách chen ảnh cưới",
-          "action": "Lén bước vào hàng chụp ảnh rồi vội tạo dáng trước khi bị phát hiện.",
+          "name": "Du khách chen chụp ảnh cưới",
+          "priority": 2,
+          "action": "Rón rén bước vào đứng ké bên cạnh, giơ tay chữ V cười tươi chụp ảnh rồi vội lủi đi khi bị để ý.",
           "answers": {
-            "TG-S09-Q01": false,
+            "TG-S09-Q01": true,
             "TG-S09-Q02": false,
-            "TG-S09-Q03": false,
+            "TG-S09-Q03": true,
             "TG-S09-Q04": true,
-            "TG-S09-Q05": true
+            "TG-S09-Q05": true,
+            "TG-S09-Q06": true
           }
         },
         {
           "id": "TG-S09-R06",
-          "name": "Đứa trẻ giữ bánh",
-          "action": "Ôm phần bánh cưới, giấu nó sau lưng và lén ăn tiếp.",
+          "name": "Đứa trẻ bốc bánh cưới",
+          "priority": 2,
+          "action": "Cúi xuống bốc một miếng bánh ăn vội, lén giấu thêm một miếng ra sau lưng rồi đi lùi lại.",
           "answers": {
-            "TG-S09-Q01": false,
-            "TG-S09-Q02": true,
-            "TG-S09-Q03": false,
+            "TG-S09-Q01": true,
+            "TG-S09-Q02": false,
+            "TG-S09-Q03": true,
             "TG-S09-Q04": true,
-            "TG-S09-Q05": false
+            "TG-S09-Q05": true,
+            "TG-S09-Q06": true
           }
         },
         {
           "id": "TG-S09-R07",
-          "name": "Trợ lý hướng dẫn",
-          "action": "Điều khiển đoàn, giả vờ đây là điểm dừng đúng và vội che lỗi xem bản đồ.",
-          "answers": {
-            "TG-S09-Q01": true,
-            "TG-S09-Q02": false,
-            "TG-S09-Q03": false,
-            "TG-S09-Q04": true,
-            "TG-S09-Q05": true
-          }
-        },
-        {
-          "id": "TG-S09-R08",
-          "name": "Bạn của chú rể",
-          "action": "Giữ quà cưới, phối hợp kéo một du khách khỏi khung hình và lén che sự nhầm lẫn.",
+          "name": "Bạn chú rể giữ quà",
+          "priority": 3,
+          "action": "Ôm hộp quà cưới trên tay, cau mày kéo tay một người lạ ra khỏi hàng rồi chỉ thẳng lối ra cửa.",
           "answers": {
             "TG-S09-Q01": false,
             "TG-S09-Q02": true,
-            "TG-S09-Q03": true,
-            "TG-S09-Q04": true,
-            "TG-S09-Q05": false
-          }
-        },
-        {
-          "id": "TG-S09-R09",
-          "name": "Đại diện hai họ",
-          "action": "Ra hiệu chia khách thành hai phía, điều phối lối đi và yêu cầu người lạ đứng riêng.",
-          "answers": {
-            "TG-S09-Q01": true,
-            "TG-S09-Q02": false,
-            "TG-S09-Q03": true,
-            "TG-S09-Q04": false,
-            "TG-S09-Q05": false
-          }
-        },
-        {
-          "id": "TG-S09-R10",
-          "name": "Du khách giả làm khách mời",
-          "action": "Lén ra hiệu bạn bè chào hỏi, phối hợp hòa vào đám đông và vội tránh hướng dẫn viên.",
-          "answers": {
-            "TG-S09-Q01": false,
-            "TG-S09-Q02": false,
-            "TG-S09-Q03": true,
-            "TG-S09-Q04": true,
-            "TG-S09-Q05": true
-          }
-        },
-        {
-          "id": "TG-S09-R11",
-          "name": "Bảo vệ sảnh",
-          "action": "Kiểm soát cửa vào, bảo vệ buổi lễ và gấp rút hướng đoàn khách trở ra.",
-          "answers": {
-            "TG-S09-Q01": true,
-            "TG-S09-Q02": true,
             "TG-S09-Q03": false,
             "TG-S09-Q04": false,
-            "TG-S09-Q05": true
+            "TG-S09-Q05": true,
+            "TG-S09-Q06": true
           }
         }
       ],
       "glitch_scene": {
         "title": "Đoàn khách làm thủ tục nhận phòng khách sạn",
-        "description": "Một đoàn du lịch vừa đến khách sạn, đang kiểm tra danh sách, chuyển hành lý và nhận phòng.",
+        "description": "Một đoàn du lịch vừa tới sảnh khách sạn theo đúng lịch trình, đang kiểm tra danh sách, chuyển hành lý và làm thủ tục nhận phòng.",
         "roles": [
           {
             "id": "TG-S09-G01",
             "name": "Khách giấu người ở ghép",
-            "action": "Kiểm soát hành lý, giữ chìa khóa phòng và lén che việc nhóm mình có thêm một người.",
-            "shadow_role_id": "TG-S09-R02",
+            "glitch_slot": 1,
+            "action": "Kéo vali đứng trước quầy nhận chìa khóa phòng, liếc xung quanh rồi lén đẩy người bạn đi thêm núp ra sau lưng mình.",
             "answers": {
               "TG-S09-Q01": true,
-              "TG-S09-Q02": true,
-              "TG-S09-Q03": false,
+              "TG-S09-Q02": false,
+              "TG-S09-Q03": true,
               "TG-S09-Q04": true,
-              "TG-S09-Q05": false
+              "TG-S09-Q05": false,
+              "TG-S09-Q06": false
             }
           },
           {
             "id": "TG-S09-G02",
-            "name": "Nhân viên hành lý",
-            "action": "Giữ vali an toàn, phối hợp với lễ tân và thúc giục chuyển đủ đồ trước khi thang máy đóng.",
-            "shadow_role_id": "TG-S09-R04",
+            "name": "Nhân viên đẩy hành lý",
+            "glitch_slot": 2,
+            "action": "Hai tay đẩy xe hành lý nặng trĩu đi tới, rồi giơ một tay vẫy gọi đoàn khách đi theo mình về phía thang máy.",
             "answers": {
               "TG-S09-Q01": false,
               "TG-S09-Q02": true,
-              "TG-S09-Q03": true,
-              "TG-S09-Q04": false,
-              "TG-S09-Q05": true
+              "TG-S09-Q03": false,
+              "TG-S09-Q04": true,
+              "TG-S09-Q05": false,
+              "TG-S09-Q06": false
             }
           }
         ]
@@ -1756,191 +1599,170 @@
       "id": "TG-S10",
       "slug": "khai-truong-cat-nham-day-dien",
       "title": "Khai trương nhưng cắt nhầm dây điện",
-      "description": "Trong lễ khai trương cửa hàng, người cắt băng khánh thành lại cắt nhầm dây điện khiến cả nơi mất điện.",
+      "description": "Trong lễ khai trương cửa hàng, người cắt băng khánh thành lại cắt nhầm trúng dây điện khiến cả cửa hàng mất điện tối om.",
+      "difficulty": "medium",
       "questions": [
         {
           "id": "TG-S10-Q01",
-          "text": "Nếu mọi người nghe theo bạn, tình hình có dễ kiểm soát hơn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có lén che giấu một lỗi sai hoặc vật gây sự cố vì sợ bị phát hiện không?"
         },
         {
           "id": "TG-S10-Q02",
-          "text": "Phần lớn hành động của bạn có nhằm giữ một người hoặc vật an toàn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có vẫy tay, xua tay hoặc chỉ tay ra hiệu cho người khác làm gì đó không?"
         },
         {
           "id": "TG-S10-Q03",
-          "text": "Vai của bạn có phụ thuộc vào phản ứng của ít nhất một người khác không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là người có chuyên môn kỹ thuật đang trực tiếp thao tác với hệ thống điện (cầu dao, bảng điện, kìm, bút thử điện) không?"
         },
         {
           "id": "TG-S10-Q04",
-          "text": "Bạn có không muốn người khác phát hiện mục đích thật của mình không?"
+          "category": "ambiguous",
+          "text": "Tâm trạng lúc này của nhân vật bạn có đang bối rối, cuống cuồng hoặc sợ bị người khác phát hiện sai sót không?"
         },
         {
           "id": "TG-S10-Q05",
-          "text": "Nếu chậm thêm một lúc, nhân vật của bạn có gặp rắc rối hơn không?"
+          "category": "clear",
+          "text": "Hiện trường của bạn có đang bị mất điện tối om hoàn toàn ngoài ý muốn không?"
+        },
+        {
+          "id": "TG-S10-Q06",
+          "category": "clear",
+          "text": "Mục đích ban đầu của buổi tập trung hôm nay có phải là để ăn mừng lễ khai trương một cửa hàng mới không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S10-R01",
-          "name": "Chủ cửa hàng",
-          "action": "Bảo vệ khu vực khai trương, điều phối nhân viên và cố kiểm soát chương trình sau khi mất điện.",
+          "name": "Người cắt băng khánh thành",
+          "priority": 1,
+          "action": "Cầm chiếc kéo to cười tươi cắt một cái, bỗng giật bắn mình vì tối om rồi vội giấu kéo ra sau lưng.",
           "answers": {
             "TG-S10-Q01": true,
-            "TG-S10-Q02": true,
-            "TG-S10-Q03": true,
-            "TG-S10-Q04": false,
-            "TG-S10-Q05": false
+            "TG-S10-Q02": false,
+            "TG-S10-Q03": false,
+            "TG-S10-Q04": true,
+            "TG-S10-Q05": true,
+            "TG-S10-Q06": true
           }
         },
         {
           "id": "TG-S10-R02",
-          "name": "Người cắt băng",
-          "action": "Giữ chiếc kéo tưởng tượng, tự che đoạn dây vừa cắt và giả vờ mình không gây ra sự cố.",
+          "name": "Thợ điện cửa hàng",
+          "priority": 1,
+          "action": "Xua tay ra hiệu mọi người đứng lùi ra xa, rồi bình tĩnh với tay gạt mạnh cầu dao điện xuống.",
           "answers": {
-            "TG-S10-Q01": true,
+            "TG-S10-Q01": false,
             "TG-S10-Q02": true,
-            "TG-S10-Q03": false,
-            "TG-S10-Q04": true,
-            "TG-S10-Q05": false
+            "TG-S10-Q03": true,
+            "TG-S10-Q04": false,
+            "TG-S10-Q05": true,
+            "TG-S10-Q06": true
           }
         },
         {
           "id": "TG-S10-R03",
-          "name": "Thợ điện",
-          "action": "Chỉ mọi người lùi lại, hướng dẫn ngắt nguồn và thúc giục xử lý điểm bị cắt.",
+          "name": "MC khai trương",
+          "priority": 1,
+          "action": "Đang cầm micro vỗ tay vui vẻ bỗng khựng lại nhìn lên trần tối om, lúng túng gãi đầu rồi cười gượng vỗ tay tiếp.",
           "answers": {
-            "TG-S10-Q01": true,
+            "TG-S10-Q01": false,
             "TG-S10-Q02": false,
-            "TG-S10-Q03": true,
-            "TG-S10-Q04": false,
-            "TG-S10-Q05": true
+            "TG-S10-Q03": false,
+            "TG-S10-Q04": true,
+            "TG-S10-Q05": true,
+            "TG-S10-Q06": true
           }
         },
         {
           "id": "TG-S10-R04",
-          "name": "Nhiếp ảnh gia",
-          "action": "Giữ máy ảnh an toàn, gọi khách tạo lại khoảnh khắc và vội tìm góc còn ánh sáng.",
+          "name": "Nhân viên rọi đèn điện thoại",
+          "priority": 1,
+          "action": "Bật đèn pin điện thoại giơ cao quơ qua lại soi đường, tay kia vẫy ra hiệu khách đứng yên tại chỗ.",
           "answers": {
             "TG-S10-Q01": false,
             "TG-S10-Q02": true,
-            "TG-S10-Q03": true,
+            "TG-S10-Q03": false,
             "TG-S10-Q04": false,
-            "TG-S10-Q05": true
+            "TG-S10-Q05": true,
+            "TG-S10-Q06": true
           }
         },
         {
           "id": "TG-S10-R05",
-          "name": "Nhân viên dùng đèn điện thoại",
-          "action": "Lén chiếu sáng khu vực rồi vội che việc một phần trang trí đã đổ.",
+          "name": "Chủ cửa hàng",
+          "priority": 2,
+          "action": "Đang tươi cười bắt tay khách thì sững người vì tắt điện, quay sang chỉ tay cuống cuồng thúc nhân viên đi kiểm tra ngay.",
           "answers": {
             "TG-S10-Q01": false,
-            "TG-S10-Q02": false,
+            "TG-S10-Q02": true,
             "TG-S10-Q03": false,
             "TG-S10-Q04": true,
-            "TG-S10-Q05": true
+            "TG-S10-Q05": true,
+            "TG-S10-Q06": true
           }
         },
         {
           "id": "TG-S10-R06",
-          "name": "Thu ngân",
-          "action": "Giữ và che ngăn tiền, đứng chắn quầy rồi lén kiểm tra thiết bị đã tắt.",
+          "name": "Trợ lý giấu dây điện",
+          "priority": 2,
+          "action": "Cúi xuống nhặt đoạn dây vừa bị cắt đứt, lén nhét vào góc rồi đứng chắn phía trước giả vờ bình thường.",
           "answers": {
-            "TG-S10-Q01": false,
-            "TG-S10-Q02": true,
+            "TG-S10-Q01": true,
+            "TG-S10-Q02": false,
             "TG-S10-Q03": false,
             "TG-S10-Q04": true,
-            "TG-S10-Q05": false
+            "TG-S10-Q05": true,
+            "TG-S10-Q06": true
           }
         },
         {
           "id": "TG-S10-R07",
-          "name": "MC",
-          "action": "Điều khiển khách mời, giả vờ mất điện là tiết mục và vội kéo chương trình tiếp tục.",
+          "name": "Nhân viên làm đổ chậu hoa",
+          "priority": 3,
+          "action": "Trong lúc tối om lỡ tay đụng đổ chậu hoa trang trí, giật mình vội dựng lên rồi lén quay lưng bỏ đi như vô can.",
           "answers": {
             "TG-S10-Q01": true,
             "TG-S10-Q02": false,
             "TG-S10-Q03": false,
             "TG-S10-Q04": true,
-            "TG-S10-Q05": true
-          }
-        },
-        {
-          "id": "TG-S10-R08",
-          "name": "Trợ lý sự kiện",
-          "action": "Giữ tấm băng và che đoạn dây, phối hợp dời khách trong khi giấu nguyên nhân tai nạn.",
-          "answers": {
-            "TG-S10-Q01": false,
-            "TG-S10-Q02": true,
-            "TG-S10-Q03": true,
-            "TG-S10-Q04": true,
-            "TG-S10-Q05": false
-          }
-        },
-        {
-          "id": "TG-S10-R09",
-          "name": "Điều phối viên",
-          "action": "Ra hiệu nhân viên chia khu vực, hướng khách đứng yên và tổ chức lại nghi thức.",
-          "answers": {
-            "TG-S10-Q01": true,
-            "TG-S10-Q02": false,
-            "TG-S10-Q03": true,
-            "TG-S10-Q04": false,
-            "TG-S10-Q05": false
-          }
-        },
-        {
-          "id": "TG-S10-R10",
-          "name": "Nhân viên giữ cửa",
-          "action": "Lén nhờ người khác giữ cửa tự động, phối hợp đưa khách ra vào trước khi cửa đóng.",
-          "answers": {
-            "TG-S10-Q01": false,
-            "TG-S10-Q02": false,
-            "TG-S10-Q03": true,
-            "TG-S10-Q04": true,
-            "TG-S10-Q05": true
-          }
-        },
-        {
-          "id": "TG-S10-R11",
-          "name": "Kỹ thuật viên tòa nhà",
-          "action": "Kiểm soát cầu dao, bảo vệ vùng dây điện và gấp rút thử khôi phục nguồn.",
-          "answers": {
-            "TG-S10-Q01": true,
-            "TG-S10-Q02": true,
-            "TG-S10-Q03": false,
-            "TG-S10-Q04": false,
-            "TG-S10-Q05": true
+            "TG-S10-Q05": true,
+            "TG-S10-Q06": true
           }
         }
       ],
       "glitch_scene": {
         "title": "Buổi trình diễn sửa chữa điện",
-        "description": "Một kỹ thuật viên đang hướng dẫn cách ngắt nguồn, kiểm tra dây và khôi phục điện an toàn.",
+        "description": "Một buổi hướng dẫn thực hành kỹ thuật đang diễn ra, nơi đội kỹ thuật thao tác ngắt nguồn, kiểm tra dây và hướng dẫn sửa điện an toàn.",
         "roles": [
           {
             "id": "TG-S10-G01",
             "name": "Kỹ thuật viên đấu nhầm dây",
-            "action": "Tự kiểm soát bảng điện, giữ dụng cụ và lén che một mối nối vừa làm sai.",
-            "shadow_role_id": "TG-S10-R02",
+            "glitch_slot": 1,
+            "action": "Cầm kìm nối dây trên bảng điện, phát hiện làm sai liền liếc quanh rồi lén lấy tay che mối nối đó lại.",
             "answers": {
               "TG-S10-Q01": true,
-              "TG-S10-Q02": true,
-              "TG-S10-Q03": false,
+              "TG-S10-Q02": false,
+              "TG-S10-Q03": true,
               "TG-S10-Q04": true,
-              "TG-S10-Q05": false
+              "TG-S10-Q05": false,
+              "TG-S10-Q06": false
             }
           },
           {
             "id": "TG-S10-G02",
             "name": "Trợ lý an toàn điện",
-            "action": "Giữ dụng cụ và rào chắn, phối hợp với kỹ thuật viên rồi thúc giục mọi người lùi lại.",
-            "shadow_role_id": "TG-S10-R04",
+            "glitch_slot": 2,
+            "action": "Đeo găng tay bảo hộ, cầm bút thử điện kiểm tra bảng mạch rồi vẫy tay ra hiệu mọi người đứng lùi lại xem.",
             "answers": {
               "TG-S10-Q01": false,
               "TG-S10-Q02": true,
               "TG-S10-Q03": true,
               "TG-S10-Q04": false,
-              "TG-S10-Q05": true
+              "TG-S10-Q05": false,
+              "TG-S10-Q06": false
             }
           }
         ]
@@ -1950,191 +1772,170 @@
       "id": "TG-S11",
       "slug": "cau-hon-thanh-trao-giai",
       "title": "Màn cầu hôn bị điều hành như lễ trao giải",
-      "description": "Một người đang cầu hôn, nhưng đội tổ chức nhầm kịch bản và liên tục biến khoảnh khắc đó thành lễ trao giải.",
+      "description": "Một người đang quỳ xuống cầu hôn, nhưng đội tổ chức cầm nhầm kịch bản và liên tục điều hành khoảnh khắc đó như một lễ trao giải.",
+      "difficulty": "hard",
       "questions": [
         {
           "id": "TG-S11-Q01",
-          "text": "Bạn có đang trực tiếp xử lý rắc rối chính không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có vỗ tay hoặc đưa tay vẫy, chỉ ra hiệu cho người khác không?"
         },
         {
           "id": "TG-S11-Q02",
-          "text": "Bạn có đang cố ngăn người khác lấy, chạm hoặc làm hỏng thứ mình quản lý không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có tỏ vẻ giật mình, ngơ ngác hoặc ngượng ngùng không?"
         },
         {
           "id": "TG-S11-Q03",
-          "text": "Bạn có đang ra hiệu, hướng dẫn hoặc yêu cầu người khác hành động không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có thuộc đội tổ chức / hậu trường đang điều hành buổi lễ (chứ không phải nhân vật chính hay khách ngồi xem) không?"
         },
         {
           "id": "TG-S11-Q04",
-          "text": "Bạn có đang lén làm điều trái với kế hoạch chung không?"
+          "category": "ambiguous",
+          "text": "Trong mắt nhân vật bạn lúc này, trên sân khấu có đang bị sai sót, thiếu đồ hoặc lỡ khoảnh khắc quan trọng không?"
         },
         {
           "id": "TG-S11-Q05",
-          "text": "Bạn có cần hoàn thành việc trước khi một chuyện khác xảy ra không?"
+          "category": "clear",
+          "text": "Mục đích thật sự của buổi hôm nay có phải là một màn cầu hôn lãng mạn của một cặp đôi không?"
+        },
+        {
+          "id": "TG-S11-Q06",
+          "category": "clear",
+          "text": "Trong hiện trường của bạn, mục đích chính của sự kiện là vinh danh người chiến thắng và trao cúp giải thưởng đúng không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S11-R01",
-          "name": "Điều phối màn cầu hôn",
-          "action": "Bảo vệ chiếc nhẫn và vị trí trung tâm, điều phối bạn bè để khoảnh khắc diễn ra đúng kế hoạch.",
+          "name": "Người cầu hôn",
+          "priority": 1,
+          "action": "Quỳ một gối xuống đất mở hộp nhẫn dâng lên, bỗng giật mình ngơ ngác vì bị MC mời đứng dậy phát biểu.",
           "answers": {
-            "TG-S11-Q01": true,
+            "TG-S11-Q01": false,
             "TG-S11-Q02": true,
-            "TG-S11-Q03": true,
-            "TG-S11-Q04": false,
-            "TG-S11-Q05": false
+            "TG-S11-Q03": false,
+            "TG-S11-Q04": true,
+            "TG-S11-Q05": true,
+            "TG-S11-Q06": false
           }
         },
         {
           "id": "TG-S11-R02",
-          "name": "Người cầu hôn",
-          "action": "Giữ và kiểm soát chiếc nhẫn, quỳ xuống rồi lén che nó cho đến đúng thời điểm.",
+          "name": "Người được cầu hôn",
+          "priority": 1,
+          "action": "Hai tay che miệng xúc động chuẩn bị gật đầu, rồi ngẩn người ngó quanh khi thấy mọi người vỗ tay như trao giải.",
           "answers": {
-            "TG-S11-Q01": true,
+            "TG-S11-Q01": false,
             "TG-S11-Q02": true,
             "TG-S11-Q03": false,
             "TG-S11-Q04": true,
-            "TG-S11-Q05": false
+            "TG-S11-Q05": true,
+            "TG-S11-Q06": false
           }
         },
         {
           "id": "TG-S11-R03",
           "name": "MC cầm nhầm kịch bản",
-          "action": "Mời người nhận bước lên, ra hiệu phát biểu và thúc giục chương trình theo lịch.",
+          "priority": 1,
+          "action": "Cầm micro cười tươi vỗ tay lớn, rồi chỉ tay mời nhân vật chính bước lên bục phát biểu cảm nghĩ.",
           "answers": {
             "TG-S11-Q01": true,
             "TG-S11-Q02": false,
             "TG-S11-Q03": true,
             "TG-S11-Q04": false,
-            "TG-S11-Q05": true
+            "TG-S11-Q05": true,
+            "TG-S11-Q06": false
           }
         },
         {
           "id": "TG-S11-R04",
-          "name": "Bạn giữ hoa",
-          "action": "Giữ bó hoa và hộp nhẫn, phối hợp trao đúng người rồi vội lùi khỏi khung hình.",
+          "name": "Bạn giữ bó hoa",
+          "priority": 1,
+          "action": "Ôm bó hoa tươi chạy tới trao vào tay nhân vật chính rồi lặng lẽ lùi ra đứng nhìn.",
           "answers": {
             "TG-S11-Q01": false,
-            "TG-S11-Q02": true,
-            "TG-S11-Q03": true,
+            "TG-S11-Q02": false,
+            "TG-S11-Q03": false,
             "TG-S11-Q04": false,
-            "TG-S11-Q05": true
+            "TG-S11-Q05": true,
+            "TG-S11-Q06": false
           }
         },
         {
           "id": "TG-S11-R05",
-          "name": "Người được cầu hôn",
-          "action": "Che sự bối rối, nhìn quanh tìm lời giải thích và vội phản ứng trước khi mọi người thúc giục.",
+          "name": "Nhiếp ảnh gia lỡ nhịp",
+          "priority": 2,
+          "action": "Đang cúi xuống loay hoay chỉnh máy ảnh, ngẩng lên thấy xong khoảnh khắc liền vẫy tay ra hiệu mọi người làm lại.",
           "answers": {
-            "TG-S11-Q01": false,
+            "TG-S11-Q01": true,
             "TG-S11-Q02": false,
-            "TG-S11-Q03": false,
+            "TG-S11-Q03": true,
             "TG-S11-Q04": true,
-            "TG-S11-Q05": true
+            "TG-S11-Q05": true,
+            "TG-S11-Q06": false
           }
         },
         {
           "id": "TG-S11-R06",
-          "name": "Nhiếp ảnh gia lỡ khoảnh khắc",
-          "action": "Giữ máy ảnh, lén che việc mình chưa chụp được và cố yêu cầu mọi người làm lại.",
+          "name": "Người phụ trách nhạc",
+          "priority": 2,
+          "action": "Đeo tai nghe gật gù, bỗng giật mình vội xoay nút chỉnh bàn nhạc rồi vẫy tay báo ban nhạc đổi bài.",
           "answers": {
-            "TG-S11-Q01": false,
+            "TG-S11-Q01": true,
             "TG-S11-Q02": true,
-            "TG-S11-Q03": false,
+            "TG-S11-Q03": true,
             "TG-S11-Q04": true,
-            "TG-S11-Q05": false
+            "TG-S11-Q05": true,
+            "TG-S11-Q06": false
           }
         },
         {
           "id": "TG-S11-R07",
-          "name": "Quản lý sân khấu",
-          "action": "Điều khiển vị trí, giả vờ kịch bản trao giải là đúng và vội che bảng tên bị nhầm.",
-          "answers": {
-            "TG-S11-Q01": true,
-            "TG-S11-Q02": false,
-            "TG-S11-Q03": false,
-            "TG-S11-Q04": true,
-            "TG-S11-Q05": true
-          }
-        },
-        {
-          "id": "TG-S11-R08",
-          "name": "Bạn thân giữ bí mật",
-          "action": "Giữ đạo cụ bất ngờ, phối hợp che tầm nhìn và lén ra hiệu người cầu hôn bắt đầu.",
-          "answers": {
-            "TG-S11-Q01": false,
-            "TG-S11-Q02": true,
-            "TG-S11-Q03": true,
-            "TG-S11-Q04": true,
-            "TG-S11-Q05": false
-          }
-        },
-        {
-          "id": "TG-S11-R09",
-          "name": "Người phụ trách âm nhạc",
-          "action": "Ra hiệu ban nhạc đổi bài, điều phối điểm vào và cố đưa bầu không khí về lãng mạn.",
-          "answers": {
-            "TG-S11-Q01": true,
-            "TG-S11-Q02": false,
-            "TG-S11-Q03": true,
-            "TG-S11-Q04": false,
-            "TG-S11-Q05": false
-          }
-        },
-        {
-          "id": "TG-S11-R10",
-          "name": "Khách mời dẫn vỗ tay",
-          "action": "Lén ra hiệu mọi người vỗ tay đúng lúc, phối hợp tạo phản ứng và vội dừng khi thấy nhầm.",
-          "answers": {
-            "TG-S11-Q01": false,
-            "TG-S11-Q02": false,
-            "TG-S11-Q03": true,
-            "TG-S11-Q04": true,
-            "TG-S11-Q05": true
-          }
-        },
-        {
-          "id": "TG-S11-R11",
-          "name": "Trợ lý sân khấu",
-          "action": "Kiểm soát bục và dây thiết bị, bảo vệ lối bước lên rồi gấp rút dọn vật cản.",
+          "name": "Khách mời vỗ tay nhầm",
+          "priority": 3,
+          "action": "Đứng vỗ tay rào rào hò reo đầy nhiệt tình, thấy xung quanh im bặt liền ngượng ngùng rụt tay lại.",
           "answers": {
             "TG-S11-Q01": true,
             "TG-S11-Q02": true,
             "TG-S11-Q03": false,
-            "TG-S11-Q04": false,
-            "TG-S11-Q05": true
+            "TG-S11-Q04": true,
+            "TG-S11-Q05": true,
+            "TG-S11-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Lễ trao giải nhỏ bị thất lạc cúp",
-        "description": "Một lễ trao giải đang diễn ra, nhưng chiếc cúp chưa tới nên ban tổ chức phải ứng biến trên sân khấu.",
+        "description": "Một lễ trao giải đang diễn ra trên sân khấu, nhưng chiếc cúp chưa giao tới nên ban tổ chức phải tìm cách ứng biến.",
         "roles": [
           {
             "id": "TG-S11-G01",
             "name": "Người giữ phong bì kết quả",
-            "action": "Tự kiểm soát phong bì, giữ nó an toàn và lén che việc tên người thắng bị in sai.",
-            "shadow_role_id": "TG-S11-R02",
+            "glitch_slot": 1,
+            "action": "Cầm chiếc phong bì bóc ra đọc, giật mình thấy in sai tên liền vội giấu ra sau lưng nhìn quanh.",
             "answers": {
-              "TG-S11-Q01": true,
+              "TG-S11-Q01": false,
               "TG-S11-Q02": true,
-              "TG-S11-Q03": false,
+              "TG-S11-Q03": true,
               "TG-S11-Q04": true,
-              "TG-S11-Q05": false
+              "TG-S11-Q05": false,
+              "TG-S11-Q06": true
             }
           },
           {
             "id": "TG-S11-G02",
             "name": "Trợ lý trao cúp",
-            "action": "Giữ vật trao giải, phối hợp với MC và thúc giục người nhận đứng đúng vị trí.",
-            "shadow_role_id": "TG-S11-R04",
+            "glitch_slot": 2,
+            "action": "Hai tay nâng món quà tạm thay thế chiếc cúp bước lên sân khấu, rồi chỉ tay ra hiệu người thắng đứng vào giữa.",
             "answers": {
-              "TG-S11-Q01": false,
-              "TG-S11-Q02": true,
+              "TG-S11-Q01": true,
+              "TG-S11-Q02": false,
               "TG-S11-Q03": true,
-              "TG-S11-Q04": false,
-              "TG-S11-Q05": true
+              "TG-S11-Q04": true,
+              "TG-S11-Q05": false,
+              "TG-S11-Q06": true
             }
           }
         ]
@@ -2144,191 +1945,170 @@
       "id": "TG-S12",
       "slug": "cho-chay-khoi-anh-khai-truong",
       "title": "Chó chạy khỏi buổi chụp ảnh khai trương",
-      "description": "Cửa hàng thú cưng đang chụp ảnh khai trương thì một chú chó chạy thoát khỏi vị trí.",
+      "description": "Cửa hàng thú cưng đang xếp hàng chụp ảnh khai trương thì một chú chó bất ngờ tuột dây chạy thoát khắp phòng.",
+      "difficulty": "easy",
       "questions": [
         {
           "id": "TG-S12-Q01",
-          "text": "Bạn có đang chủ động điều khiển diễn biến xung quanh mình không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có hành động lén lút giấu giếm một món đồ gì đó không?"
         },
         {
           "id": "TG-S12-Q02",
-          "text": "Có thứ gì đó bạn nhất định không muốn đánh mất hoặc làm hỏng không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm hoặc ôm một vật dụng (hoặc thú cưng) trên tay không?"
         },
         {
           "id": "TG-S12-Q03",
-          "text": "Bạn có cần ít nhất một người khác phối hợp với mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang trực tiếp tham gia chặn bắt hoặc gọi thứ vừa chạy mất quay lại không?"
         },
         {
           "id": "TG-S12-Q04",
-          "text": "Bạn có đang giả vờ rằng mọi thứ vẫn bình thường không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là khách hàng hoặc học viên (chứ không phải chủ hay nhân viên làm việc ở đó) không?"
         },
         {
           "id": "TG-S12-Q05",
-          "text": "Bạn có đang thúc giục bản thân hoặc người khác vì thời gian không?"
+          "category": "clear",
+          "text": "Thứ vừa chạy thoát khiến cả phòng nhốn nháo trong cảnh của bạn có phải là một con vật sống (chú chó) không?"
+        },
+        {
+          "id": "TG-S12-Q06",
+          "category": "clear",
+          "text": "Mọi người trong hiện trường của bạn có đang mặc đồ thể thao tập luyện và đuổi theo một quả bóng lớn không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S12-R01",
-          "name": "Chủ cửa hàng",
-          "action": "Bảo vệ các thú cưng còn lại, điều phối người tìm kiếm và cố kiểm soát lối ra.",
+          "name": "Chủ tiệm thú cưng",
+          "priority": 1,
+          "action": "Chỉ tay rối rít về phía cửa, hai tay dang rộng chặn lối ra rồi vẫy gọi mọi người vây lại.",
           "answers": {
-            "TG-S12-Q01": true,
-            "TG-S12-Q02": true,
+            "TG-S12-Q01": false,
+            "TG-S12-Q02": false,
             "TG-S12-Q03": true,
             "TG-S12-Q04": false,
-            "TG-S12-Q05": false
+            "TG-S12-Q05": true,
+            "TG-S12-Q06": false
           }
         },
         {
           "id": "TG-S12-R02",
-          "name": "Nhân viên làm đẹp thú cưng",
-          "action": "Giữ dây dắt và dụng cụ, tự chặn lối rồi lén che việc mình vừa để tuột dây.",
+          "name": "Nhân viên tuột dây dắt",
+          "priority": 1,
+          "action": "Nhìn xuống sợi dây dắt trống không trên tay, giật mình trợn mắt rồi lén giấu dây ra sau lưng.",
           "answers": {
             "TG-S12-Q01": true,
             "TG-S12-Q02": true,
             "TG-S12-Q03": false,
-            "TG-S12-Q04": true,
-            "TG-S12-Q05": false
+            "TG-S12-Q04": false,
+            "TG-S12-Q05": true,
+            "TG-S12-Q06": false
           }
         },
         {
           "id": "TG-S12-R03",
-          "name": "Nhiếp ảnh gia",
-          "action": "Ra hiệu mọi người tạo vòng vây, điều chỉnh khung hình và thúc giục đưa chó về trước lúc chụp.",
+          "name": "Nhân viên cầm đồ ăn dụ chó",
+          "priority": 1,
+          "action": "Ngồi xổm xuống đất, tay cầm túi đồ ăn lắc mạnh rồi vỗ đùi gọi rối rít về phía trước.",
           "answers": {
-            "TG-S12-Q01": true,
-            "TG-S12-Q02": false,
+            "TG-S12-Q01": false,
+            "TG-S12-Q02": true,
             "TG-S12-Q03": true,
             "TG-S12-Q04": false,
-            "TG-S12-Q05": true
+            "TG-S12-Q05": true,
+            "TG-S12-Q06": false
           }
         },
         {
           "id": "TG-S12-R04",
-          "name": "Nhân viên cầm thức ăn thưởng",
-          "action": "Giữ túi đồ ăn, phối hợp gọi chó và vội dụ nó tránh xa cửa.",
+          "name": "Nhiếp ảnh gia",
+          "priority": 1,
+          "action": "Cầm máy ảnh xoay trái xoay phải đuổi theo khung hình, rồi hạ máy xuống lắc đầu bất lực.",
           "answers": {
             "TG-S12-Q01": false,
             "TG-S12-Q02": true,
-            "TG-S12-Q03": true,
+            "TG-S12-Q03": false,
             "TG-S12-Q04": false,
-            "TG-S12-Q05": true
+            "TG-S12-Q05": true,
+            "TG-S12-Q06": false
           }
         },
         {
           "id": "TG-S12-R05",
-          "name": "Đứa trẻ gây ra sự cố",
-          "action": "Lén giấu món đồ chơi vừa ném, chạy lấy lại rồi vội tỏ ra vô can.",
+          "name": "Đứa trẻ làm chó sợ",
+          "priority": 2,
+          "action": "Lén nhặt món đồ chơi vừa ném dưới sàn giấu vào túi áo, rồi đứng khoanh tay giả vờ vô tội.",
           "answers": {
-            "TG-S12-Q01": false,
-            "TG-S12-Q02": false,
+            "TG-S12-Q01": true,
+            "TG-S12-Q02": true,
             "TG-S12-Q03": false,
             "TG-S12-Q04": true,
-            "TG-S12-Q05": true
+            "TG-S12-Q05": true,
+            "TG-S12-Q06": false
           }
         },
         {
           "id": "TG-S12-R06",
-          "name": "Khách giữ thú cưng khác",
-          "action": "Ôm và che một con vật khác, lén lùi khỏi đám đông để nó không chạy theo.",
+          "name": "Khách ôm con mèo khác",
+          "priority": 2,
+          "action": "Ôm chặt thú cưng trong lòng, lấy tay che mắt nó lại rồi lùi ra góc phòng đứng né.",
           "answers": {
             "TG-S12-Q01": false,
             "TG-S12-Q02": true,
             "TG-S12-Q03": false,
             "TG-S12-Q04": true,
-            "TG-S12-Q05": false
+            "TG-S12-Q05": true,
+            "TG-S12-Q06": false
           }
         },
         {
           "id": "TG-S12-R07",
-          "name": "Trợ lý chụp ảnh",
-          "action": "Điều khiển vị trí khách, giả vờ chú chó vẫn trong khung và vội che khoảng trống.",
-          "answers": {
-            "TG-S12-Q01": true,
-            "TG-S12-Q02": false,
-            "TG-S12-Q03": false,
-            "TG-S12-Q04": true,
-            "TG-S12-Q05": true
-          }
-        },
-        {
-          "id": "TG-S12-R08",
-          "name": "Người bạn che lỗi",
-          "action": "Giữ dây dắt, phối hợp với nhân viên và lén che việc móc khóa đang mở.",
-          "answers": {
-            "TG-S12-Q01": false,
-            "TG-S12-Q02": true,
-            "TG-S12-Q03": true,
-            "TG-S12-Q04": true,
-            "TG-S12-Q05": false
-          }
-        },
-        {
-          "id": "TG-S12-R09",
           "name": "Huấn luyện viên chó",
-          "action": "Ra hiệu mọi người đứng yên, phân công hướng chặn và cùng gọi chú chó quay lại.",
-          "answers": {
-            "TG-S12-Q01": true,
-            "TG-S12-Q02": false,
-            "TG-S12-Q03": true,
-            "TG-S12-Q04": false,
-            "TG-S12-Q05": false
-          }
-        },
-        {
-          "id": "TG-S12-R10",
-          "name": "Khách lén dùng đồ ăn",
-          "action": "Lén nhờ người khác che mình, phối hợp dụ chó bằng thức ăn rồi vội giấu phần còn lại.",
+          "priority": 3,
+          "action": "Đứng giơ một tay ra hiệu mọi người đứng im, tay kia chỉ hướng chia vòng vây thật chậm rãi.",
           "answers": {
             "TG-S12-Q01": false,
             "TG-S12-Q02": false,
             "TG-S12-Q03": true,
-            "TG-S12-Q04": true,
-            "TG-S12-Q05": true
-          }
-        },
-        {
-          "id": "TG-S12-R11",
-          "name": "Nhân viên giữ cửa",
-          "action": "Kiểm soát cửa ra, bảo vệ các con vật và gấp rút chặn mọi khe hở.",
-          "answers": {
-            "TG-S12-Q01": true,
-            "TG-S12-Q02": true,
-            "TG-S12-Q03": false,
             "TG-S12-Q04": false,
-            "TG-S12-Q05": true
+            "TG-S12-Q05": true,
+            "TG-S12-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Lớp thể dục đuổi theo quả bóng tập bị lăn mất",
-        "description": "Một lớp thể dục đang cố chặn quả bóng lớn bị lăn khỏi khu tập trước giờ chụp ảnh đội.",
+        "description": "Một lớp thể dục đang chuẩn bị chụp ảnh đội thì quả bóng tập cỡ lớn bị lăn mạnh ra khỏi khu tập khiến cả lớp phải chặn lại.",
         "roles": [
           {
             "id": "TG-S12-G01",
-            "name": "Học viên giấu quả bóng xẹp",
-            "action": "Tự kiểm soát quả bóng, giữ nó khỏi lăn và lén che phần vừa bị xì.",
-            "shadow_role_id": "TG-S12-R02",
+            "name": "Học viên giấu bóng bị xẹp",
+            "glitch_slot": 1,
+            "action": "Cúi xuống ôm quả bóng tập hơi xẹp, liếc xung quanh rồi lén xoay chỗ bị xì vào sát bụng che đi.",
             "answers": {
               "TG-S12-Q01": true,
               "TG-S12-Q02": true,
               "TG-S12-Q03": false,
               "TG-S12-Q04": true,
-              "TG-S12-Q05": false
+              "TG-S12-Q05": false,
+              "TG-S12-Q06": true
             }
           },
           {
             "id": "TG-S12-G02",
             "name": "Trợ lý lớp thể dục",
-            "action": "Giữ dụng cụ tập, phối hợp chặn các hướng và thúc giục đưa bóng về trước giờ chụp.",
-            "shadow_role_id": "TG-S12-R04",
+            "glitch_slot": 2,
+            "action": "Đứng giơ hai tay dang rộng chặn ngang cửa, chỉ tay về phía trước ra hiệu mọi người chặn quả bóng đang lăn.",
             "answers": {
               "TG-S12-Q01": false,
-              "TG-S12-Q02": true,
+              "TG-S12-Q02": false,
               "TG-S12-Q03": true,
               "TG-S12-Q04": false,
-              "TG-S12-Q05": true
+              "TG-S12-Q05": false,
+              "TG-S12-Q06": true
             }
           }
         ]
@@ -2338,191 +2118,170 @@
       "id": "TG-S13",
       "slug": "karaoke-micro-tre",
       "title": "Karaoke nhưng micro phát chậm năm giây",
-      "description": "Trong một buổi karaoke, âm thanh từ micro luôn phát ra chậm hơn người hát khoảng năm giây.",
+      "description": "Trong một buổi hát karaoke, âm thanh từ micro bị lỗi luôn phát ra loa chậm hơn người hát đúng năm giây.",
+      "difficulty": "hard",
       "questions": [
         {
           "id": "TG-S13-Q01",
-          "text": "Bạn có đang chủ động cố đưa tình hình trở lại đúng kế hoạch không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm micro hoặc làm khẩu hình nhép miệng theo bài hát không?"
         },
         {
           "id": "TG-S13-Q02",
-          "text": "Bạn có đang giữ hoặc bảo vệ một thứ gì đó không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có chỉ tay hoặc vẫy tay ra hiệu cho người khác không?"
         },
         {
           "id": "TG-S13-Q03",
-          "text": "Bạn có cần người khác hợp tác để hoàn thành việc của mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang trực tiếp biểu diễn (hát hoặc nhép miệng trước mọi người) không?"
         },
         {
           "id": "TG-S13-Q04",
-          "text": "Bạn có đang cố che giấu điều mình làm không?"
+          "category": "ambiguous",
+          "text": "Hành động của nhân vật bạn có nhằm cố gắng che giấu sự cố hoặc giúp màn trình diễn trông trôi chảy hơn không?"
         },
         {
           "id": "TG-S13-Q05",
-          "text": "Bạn có đang chịu áp lực phải hành động nhanh không?"
+          "category": "clear",
+          "text": "Sự cố chính trong hiện trường của bạn có phải là thiết bị micro bị lỗi phát âm thanh chậm 5 giây không?"
+        },
+        {
+          "id": "TG-S13-Q06",
+          "category": "clear",
+          "text": "Trong hiện trường của bạn, mọi người có đang cố tình tập nhép miệng (lip-sync) theo một bản nhạc thu âm sẵn không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S13-R01",
-          "name": "Chủ phòng karaoke",
-          "action": "Giữ micro và khu vực biểu diễn, điều phối mọi người rồi cố kiểm soát buổi hát.",
+          "name": "Ca sĩ chính",
+          "priority": 1,
+          "action": "Cầm micro hát say sưa rồi hạ xuống, bỗng giật mình nghe tiếng loa phát trễ nên vội đưa micro lên nhép theo.",
           "answers": {
             "TG-S13-Q01": true,
-            "TG-S13-Q02": true,
+            "TG-S13-Q02": false,
             "TG-S13-Q03": true,
-            "TG-S13-Q04": false,
-            "TG-S13-Q05": false
+            "TG-S13-Q04": true,
+            "TG-S13-Q05": true,
+            "TG-S13-Q06": false
           }
         },
         {
           "id": "TG-S13-R02",
-          "name": "Ca sĩ chính",
-          "action": "Giữ micro, tự điều chỉnh nhịp và lén che sự hoảng hốt khi âm thanh tiếp tục sau mình.",
+          "name": "Kỹ thuật viên âm thanh",
+          "priority": 1,
+          "action": "Cúi xuống bấm chỉnh các nút trên dàn máy, rồi giơ tay ra hiệu người hát dừng lại thử lại lần nữa.",
           "answers": {
-            "TG-S13-Q01": true,
+            "TG-S13-Q01": false,
             "TG-S13-Q02": true,
             "TG-S13-Q03": false,
-            "TG-S13-Q04": true,
-            "TG-S13-Q05": false
+            "TG-S13-Q04": false,
+            "TG-S13-Q05": true,
+            "TG-S13-Q06": false
           }
         },
         {
           "id": "TG-S13-R03",
-          "name": "Kỹ thuật viên âm thanh",
-          "action": "Ra hiệu thử lại, hướng dẫn người hát dừng đúng lúc và thúc giục khởi động lại hệ thống.",
+          "name": "Bạn hát song ca",
+          "priority": 1,
+          "action": "Cầm micro nhìn chằm chằm màn hình, gật đầu theo nhịp rồi cố hát chậm rì lại để khớp với tiếng loa bị trễ.",
           "answers": {
             "TG-S13-Q01": true,
             "TG-S13-Q02": false,
             "TG-S13-Q03": true,
-            "TG-S13-Q04": false,
-            "TG-S13-Q05": true
+            "TG-S13-Q04": true,
+            "TG-S13-Q05": true,
+            "TG-S13-Q06": false
           }
         },
         {
           "id": "TG-S13-R04",
-          "name": "Bạn hát song ca",
-          "action": "Giữ micro thứ hai, phối hợp khẩu hình và vội đổi nhịp để bám theo âm thanh trễ.",
+          "name": "Người hát nhép hộ",
+          "priority": 1,
+          "action": "Đứng nép phía sau lén nhép miệng thật nhanh theo nhạc, thấy có người quay lại nhìn liền vội ngậm miệng cười trừ.",
           "answers": {
-            "TG-S13-Q01": false,
-            "TG-S13-Q02": true,
+            "TG-S13-Q01": true,
+            "TG-S13-Q02": false,
             "TG-S13-Q03": true,
             "TG-S13-Q04": false,
-            "TG-S13-Q05": true
+            "TG-S13-Q05": true,
+            "TG-S13-Q06": false
           }
         },
         {
           "id": "TG-S13-R05",
-          "name": "Người hát hộ",
-          "action": "Lén nhép thay bạn rồi nhanh chóng dừng khẩu hình trước khi người khác phát hiện.",
+          "name": "MC chữa quê",
+          "priority": 2,
+          "action": "Cầm micro nhún nhảy nhiệt tình, vỗ tay khuấy động rồi chỉ tay mời cả phòng cùng hát theo cho đỡ ngượng.",
           "answers": {
-            "TG-S13-Q01": false,
-            "TG-S13-Q02": false,
-            "TG-S13-Q03": false,
+            "TG-S13-Q01": true,
+            "TG-S13-Q02": true,
+            "TG-S13-Q03": true,
             "TG-S13-Q04": true,
-            "TG-S13-Q05": true
+            "TG-S13-Q05": true,
+            "TG-S13-Q06": false
           }
         },
         {
           "id": "TG-S13-R06",
-          "name": "Người giữ lời bài hát",
-          "action": "Che màn hình lời tưởng tượng, giữ đúng đoạn và lén ra hiệu câu tiếp theo.",
+          "name": "Khán giả nhắc lời",
+          "priority": 2,
+          "action": "Chỉ liên tục vào màn hình phía trước, làm khẩu hình miệng thật to để nhắc lời bài hát cho người cầm micro.",
           "answers": {
-            "TG-S13-Q01": false,
+            "TG-S13-Q01": true,
             "TG-S13-Q02": true,
             "TG-S13-Q03": false,
             "TG-S13-Q04": true,
-            "TG-S13-Q05": false
+            "TG-S13-Q05": true,
+            "TG-S13-Q06": false
           }
         },
         {
           "id": "TG-S13-R07",
-          "name": "MC của nhóm",
-          "action": "Điều khiển lượt hát, giả vờ độ trễ là hiệu ứng và vội chuyển mọi người sang đoạn mới.",
-          "answers": {
-            "TG-S13-Q01": true,
-            "TG-S13-Q02": false,
-            "TG-S13-Q03": false,
-            "TG-S13-Q04": true,
-            "TG-S13-Q05": true
-          }
-        },
-        {
-          "id": "TG-S13-R08",
-          "name": "Bạn che cho ca sĩ",
-          "action": "Giữ vai bạn, phối hợp làm động tác minh họa và lén che lúc người đó hát sai.",
-          "answers": {
-            "TG-S13-Q01": false,
-            "TG-S13-Q02": true,
-            "TG-S13-Q03": true,
-            "TG-S13-Q04": true,
-            "TG-S13-Q05": false
-          }
-        },
-        {
-          "id": "TG-S13-R09",
-          "name": "Người dẫn nhịp",
-          "action": "Ra hiệu đếm phách, điều phối cả nhóm và cố đưa khẩu hình về cùng một thời điểm.",
-          "answers": {
-            "TG-S13-Q01": true,
-            "TG-S13-Q02": false,
-            "TG-S13-Q03": true,
-            "TG-S13-Q04": false,
-            "TG-S13-Q05": false
-          }
-        },
-        {
-          "id": "TG-S13-R10",
-          "name": "Khán giả nhắc bài",
-          "action": "Lén ra hiệu câu sắp tới, phối hợp với người hát rồi vội dừng trước phần âm thanh muộn.",
+          "name": "Chủ phòng karaoke",
+          "priority": 3,
+          "action": "Đứng khoanh tay nhăn mặt nhìn cái loa trên tường, rồi vỗ nhẹ lên loa kiểm tra xem có bị hỏng không.",
           "answers": {
             "TG-S13-Q01": false,
             "TG-S13-Q02": false,
-            "TG-S13-Q03": true,
-            "TG-S13-Q04": true,
-            "TG-S13-Q05": true
-          }
-        },
-        {
-          "id": "TG-S13-R11",
-          "name": "Nhân viên thiết bị",
-          "action": "Kiểm soát dây và loa, bảo vệ thiết bị rồi gấp rút thử nhiều nút chỉnh.",
-          "answers": {
-            "TG-S13-Q01": true,
-            "TG-S13-Q02": true,
             "TG-S13-Q03": false,
             "TG-S13-Q04": false,
-            "TG-S13-Q05": true
+            "TG-S13-Q05": true,
+            "TG-S13-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Buổi tập biểu diễn lip-sync",
-        "description": "Một nhóm biểu diễn đang luyện khớp khẩu hình và động tác với bản nhạc phát sẵn.",
+        "description": "Một nhóm biểu diễn đang luyện khớp khẩu hình miệng và động tác sân khấu với bản nhạc thu âm phát sẵn.",
         "roles": [
           {
             "id": "TG-S13-G01",
-            "name": "Người diễn lỡ nhịp",
-            "action": "Tự điều chỉnh khẩu hình, giữ micro và lén che việc mình vừa vào sai câu.",
-            "shadow_role_id": "TG-S13-R02",
+            "name": "Diễn viên lỡ nhịp lip-sync",
+            "glitch_slot": 1,
+            "action": "Cầm micro nhép miệng biểu diễn theo nhạc, nhận ra mình nhép trễ liền liếc quanh rồi vội múa tay che mặt cho qua.",
             "answers": {
               "TG-S13-Q01": true,
-              "TG-S13-Q02": true,
-              "TG-S13-Q03": false,
+              "TG-S13-Q02": false,
+              "TG-S13-Q03": true,
               "TG-S13-Q04": true,
-              "TG-S13-Q05": false
+              "TG-S13-Q05": false,
+              "TG-S13-Q06": true
             }
           },
           {
             "id": "TG-S13-G02",
-            "name": "Trợ lý biểu diễn",
-            "action": "Giữ bảng nhắc, phối hợp với nhóm và thúc giục mọi người vào đúng nhịp.",
-            "shadow_role_id": "TG-S13-R04",
+            "name": "Trợ lý cầm bảng nhắc",
+            "glitch_slot": 2,
+            "action": "Hai tay giơ cao tấm bảng lời bài hát trước mặt, gật đầu đếm nhịp rồi chỉ tay ra hiệu nhóm diễn vào đúng đoạn.",
             "answers": {
               "TG-S13-Q01": false,
               "TG-S13-Q02": true,
-              "TG-S13-Q03": true,
-              "TG-S13-Q04": false,
-              "TG-S13-Q05": true
+              "TG-S13-Q03": false,
+              "TG-S13-Q04": true,
+              "TG-S13-Q05": false,
+              "TG-S13-Q06": true
             }
           }
         ]
@@ -2532,191 +2291,170 @@
       "id": "TG-S14",
       "slug": "cam-trai-trong-phong-khach",
       "title": "Cắm trại trong phòng khách vì mưa bão",
-      "description": "Chuyến cắm trại bị hủy vì mưa bão, nên cả nhóm quyết định dựng lều ngay trong phòng khách.",
+      "description": "Chuyến đi cắm trại bị hủy vì mưa bão lớn, nên cả nhóm quyết định dựng lều và bày đồ cắm trại ngay giữa phòng khách.",
+      "difficulty": "medium",
       "questions": [
         {
           "id": "TG-S14-Q01",
-          "text": "Nếu mọi người nghe theo bạn, tình hình có dễ kiểm soát hơn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có hành động lén lút che giấu một món đồ hoặc lỗi sai của mình không?"
         },
         {
           "id": "TG-S14-Q02",
-          "text": "Phần lớn hành động của bạn có nhằm giữ một người hoặc vật an toàn không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có vẫy tay hoặc chỉ tay gọi/phân công người khác làm gì đó không?"
         },
         {
           "id": "TG-S14-Q03",
-          "text": "Vai của bạn có phụ thuộc vào phản ứng của ít nhất một người khác không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang cố bảo vệ đồ đạc, nội thất trong nhà khỏi bị hỏng hoặc bị ướt không?"
         },
         {
           "id": "TG-S14-Q04",
-          "text": "Bạn có không muốn người khác phát hiện mục đích thật của mình không?"
+          "category": "ambiguous",
+          "text": "Trong động tác vừa diễn, bạn có chạm vào bạt, vải phủ, gối hoặc khung đồ vật cồng kềnh không?"
         },
         {
           "id": "TG-S14-Q05",
-          "text": "Nếu chậm thêm một lúc, nhân vật của bạn có gặp rắc rối hơn không?"
+          "category": "clear",
+          "text": "Trong phòng khách hiện trường của bạn có sự xuất hiện của lều trại hoặc túi ngủ để cả nhóm đi chơi không?"
+        },
+        {
+          "id": "TG-S14-Q06",
+          "category": "clear",
+          "text": "Công việc chính của nhóm người trong hiện trường bạn có phải là dịch vụ chuyển nhà / khuân vác đồ nội thất không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S14-R01",
-          "name": "Chủ nhà",
-          "action": "Bảo vệ nội thất, phân khu dựng lều và điều phối mọi người để phòng khách vẫn dùng được.",
+          "name": "Chủ nhà xót nội thất",
+          "priority": 1,
+          "action": "Đứng giang tay bảo vệ chiếc tivi, rồi chỉ tay ra hiệu mọi người dời chỗ dựng lều sang góc khác.",
           "answers": {
-            "TG-S14-Q01": true,
+            "TG-S14-Q01": false,
             "TG-S14-Q02": true,
             "TG-S14-Q03": true,
             "TG-S14-Q04": false,
-            "TG-S14-Q05": false
+            "TG-S14-Q05": true,
+            "TG-S14-Q06": false
           }
         },
         {
           "id": "TG-S14-R02",
-          "name": "Người có cọc lều gãy",
-          "action": "Giữ và tự chỉnh khung lều, lén che đoạn vừa bị gãy bằng một chiếc gối.",
+          "name": "Người làm gãy cọc lều",
+          "priority": 1,
+          "action": "Loay hoay dựng khung lều, thấy thanh cọc gãy liền giật mình vội lấy cái gối chèn vào che lại.",
           "answers": {
             "TG-S14-Q01": true,
-            "TG-S14-Q02": true,
+            "TG-S14-Q02": false,
             "TG-S14-Q03": false,
             "TG-S14-Q04": true,
-            "TG-S14-Q05": false
+            "TG-S14-Q05": true,
+            "TG-S14-Q06": false
           }
         },
         {
           "id": "TG-S14-R03",
           "name": "Trưởng nhóm cắm trại",
-          "action": "Hướng dẫn dựng lều, phân công trải chỗ ngủ và thúc giục hoàn tất trước khi bão mạnh hơn.",
+          "priority": 1,
+          "action": "Mở bản hướng dẫn dựng lều xem, rồi chỉ tay phân công mọi người trải túi ngủ và căng bạt.",
           "answers": {
-            "TG-S14-Q01": true,
-            "TG-S14-Q02": false,
-            "TG-S14-Q03": true,
+            "TG-S14-Q01": false,
+            "TG-S14-Q02": true,
+            "TG-S14-Q03": false,
             "TG-S14-Q04": false,
-            "TG-S14-Q05": true
+            "TG-S14-Q05": true,
+            "TG-S14-Q06": false
           }
         },
         {
           "id": "TG-S14-R04",
-          "name": "Người giữ mái lều",
-          "action": "Giữ chăn và khung, phối hợp căng hai phía rồi vội chặn phần đang sập.",
+          "name": "Đứa trẻ mang bùn vào nhà",
+          "priority": 1,
+          "action": "Nhìn xuống dấu chân bùn dưới sàn, liếc quanh rồi vội lấy khăn lau sạch và giấu đôi giày ra sau sofa.",
           "answers": {
-            "TG-S14-Q01": false,
-            "TG-S14-Q02": true,
-            "TG-S14-Q03": true,
+            "TG-S14-Q01": true,
+            "TG-S14-Q02": false,
+            "TG-S14-Q03": false,
             "TG-S14-Q04": false,
-            "TG-S14-Q05": true
+            "TG-S14-Q05": true,
+            "TG-S14-Q06": false
           }
         },
         {
           "id": "TG-S14-R05",
-          "name": "Đứa trẻ mang bùn vào",
-          "action": "Lén lau dấu chân tưởng tượng rồi vội giấu đôi giày trước khi chủ nhà thấy.",
+          "name": "Người giữ túi đồ ăn vặt",
+          "priority": 2,
+          "action": "Ôm chặt bịch bánh snack vào lòng, quay lưng che không cho ai thấy rồi lén bốc ăn ngon lành.",
           "answers": {
-            "TG-S14-Q01": false,
+            "TG-S14-Q01": true,
             "TG-S14-Q02": false,
             "TG-S14-Q03": false,
-            "TG-S14-Q04": true,
-            "TG-S14-Q05": true
+            "TG-S14-Q04": false,
+            "TG-S14-Q05": true,
+            "TG-S14-Q06": false
           }
         },
         {
           "id": "TG-S14-R06",
-          "name": "Người giữ đồ ăn vặt",
-          "action": "Ôm túi thức ăn, che nó khỏi mọi người và lén chọn phần ngon nhất.",
+          "name": "Người giữ mái lều sắp sập",
+          "priority": 2,
+          "action": "Giơ hai tay lên cao đỡ tấm bạt lều đang trĩu xuống, nhăn mặt gồng tay rồi vẫy gọi người tới phụ.",
           "answers": {
             "TG-S14-Q01": false,
             "TG-S14-Q02": true,
             "TG-S14-Q03": false,
             "TG-S14-Q04": true,
-            "TG-S14-Q05": false
+            "TG-S14-Q05": true,
+            "TG-S14-Q06": false
           }
         },
         {
           "id": "TG-S14-R07",
-          "name": "Chủ nhà chữa ngượng",
-          "action": "Điều khiển cách sắp đồ, giả vờ cắm trại trong nhà là kế hoạch ban đầu và vội che chỗ dột.",
-          "answers": {
-            "TG-S14-Q01": true,
-            "TG-S14-Q02": false,
-            "TG-S14-Q03": false,
-            "TG-S14-Q04": true,
-            "TG-S14-Q05": true
-          }
-        },
-        {
-          "id": "TG-S14-R08",
-          "name": "Người bạn giấu túi ướt",
-          "action": "Giữ túi đồ, phối hợp che nó sau sofa và lén tránh để nước chảy ra sàn.",
-          "answers": {
-            "TG-S14-Q01": false,
-            "TG-S14-Q02": true,
-            "TG-S14-Q03": true,
-            "TG-S14-Q04": true,
-            "TG-S14-Q05": false
-          }
-        },
-        {
-          "id": "TG-S14-R09",
-          "name": "Người tổ chức hoạt động",
-          "action": "Chia chỗ ngủ, hướng dẫn nhóm nhóm lửa tưởng tượng và điều phối trò chơi.",
-          "answers": {
-            "TG-S14-Q01": true,
-            "TG-S14-Q02": false,
-            "TG-S14-Q03": true,
-            "TG-S14-Q04": false,
-            "TG-S14-Q05": false
-          }
-        },
-        {
-          "id": "TG-S14-R10",
-          "name": "Người mượn gối",
-          "action": "Lén nhờ bạn che tầm nhìn, phối hợp lấy gối sofa rồi vội nhét vào lều.",
+          "name": "Người canh xô hứng nước dột",
+          "priority": 3,
+          "action": "Cúi xuống đặt chiếc xô xuống sàn, ngẩng đầu nhìn lên trần nhà xem nước nhỏ giọt rồi lấy khăn lau sàn.",
           "answers": {
             "TG-S14-Q01": false,
             "TG-S14-Q02": false,
             "TG-S14-Q03": true,
-            "TG-S14-Q04": true,
-            "TG-S14-Q05": true
-          }
-        },
-        {
-          "id": "TG-S14-R11",
-          "name": "Người canh chỗ dột",
-          "action": "Kiểm soát vùng sàn ướt, giữ xô tưởng tượng và gấp rút bảo vệ đồ khỏi nước.",
-          "answers": {
-            "TG-S14-Q01": true,
-            "TG-S14-Q02": true,
-            "TG-S14-Q03": false,
             "TG-S14-Q04": false,
-            "TG-S14-Q05": true
+            "TG-S14-Q05": true,
+            "TG-S14-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Nhóm chuyển nhà che đồ vì trần bị dột",
-        "description": "Một nhóm chuyển nhà đang vội bọc và di chuyển đồ đạc để tránh nước từ trần nhà.",
+        "description": "Một nhóm nhân viên chuyển nhà đang vội bọc bạt và di chuyển đồ nội thất để tránh nước mưa rơi từ trần nhà bị dột.",
         "roles": [
           {
             "id": "TG-S14-G01",
-            "name": "Người chuyển đồ gây xước",
-            "action": "Tự điều khiển món nội thất, giữ nó an toàn và lén che vết xước vừa gây ra.",
-            "shadow_role_id": "TG-S14-R02",
+            "name": "Người chuyển đồ làm xước tủ",
+            "glitch_slot": 1,
+            "action": "Đẩy chiếc tủ gỗ nặng tới góc phòng, phát hiện vết xước liền liếc quanh rồi vội kéo tấm vải phủ lên che lại.",
             "answers": {
               "TG-S14-Q01": true,
-              "TG-S14-Q02": true,
-              "TG-S14-Q03": false,
+              "TG-S14-Q02": false,
+              "TG-S14-Q03": true,
               "TG-S14-Q04": true,
-              "TG-S14-Q05": false
+              "TG-S14-Q05": false,
+              "TG-S14-Q06": true
             }
           },
           {
             "id": "TG-S14-G02",
-            "name": "Trợ lý bọc đồ",
-            "action": "Giữ tấm phủ, phối hợp với người khác và thúc giục che kín đồ trước khi nước lan tới.",
-            "shadow_role_id": "TG-S14-R04",
+            "name": "Trợ lý phủ bạt chống dột",
+            "glitch_slot": 2,
+            "action": "Hai tay giơ tấm bạt lớn trùm lên đồ đạc, rồi vẫy tay gọi đồng nghiệp kéo căng góc còn lại kẻo nước mưa rơi trúng.",
             "answers": {
               "TG-S14-Q01": false,
               "TG-S14-Q02": true,
               "TG-S14-Q03": true,
-              "TG-S14-Q04": false,
-              "TG-S14-Q05": true
+              "TG-S14-Q04": true,
+              "TG-S14-Q05": false,
+              "TG-S14-Q06": true
             }
           }
         ]
@@ -2726,191 +2464,170 @@
       "id": "TG-S15",
       "slug": "show-thoi-trang-nhan-nham-dong-phuc",
       "title": "Show thời trang nhận nhầm đồng phục học sinh",
-      "description": "Ngay trước giờ diễn, show thời trang nhận nhầm toàn bộ trang phục thành đồng phục học sinh.",
+      "description": "Ngay trước giờ diễn, show thời trang nhận nhầm toàn bộ trang phục thành đồng phục học sinh nhưng chương trình vẫn phải chạy.",
+      "difficulty": "medium",
       "questions": [
         {
           "id": "TG-S15-Q01",
-          "text": "Bạn có đang trực tiếp xử lý rắc rối chính không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có lén che giấu một chi tiết lỗi trên bộ đồng phục (như phù hiệu, nhãn áo) không?"
         },
         {
           "id": "TG-S15-Q02",
-          "text": "Bạn có đang cố ngăn người khác lấy, chạm hoặc làm hỏng thứ mình quản lý không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có vẫy tay hoặc chỉ tay hướng dẫn mọi người bước đi hoặc đứng vào hàng không?"
         },
         {
           "id": "TG-S15-Q03",
-          "text": "Bạn có đang ra hiệu, hướng dẫn hoặc yêu cầu người khác hành động không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là người đang mặc bộ đồng phục học sinh để đứng trước ống kính / khán giả không?"
         },
         {
           "id": "TG-S15-Q04",
-          "text": "Bạn có đang lén làm điều trái với kế hoạch chung không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đóng vai trò là người quản lý, hướng dẫn hoặc chỉnh trang phục cho người khác không?"
         },
         {
           "id": "TG-S15-Q05",
-          "text": "Bạn có cần hoàn thành việc trước khi một chuyện khác xảy ra không?"
+          "category": "clear",
+          "text": "Việc mọi người mặc đồng phục học sinh ở hiện trường bạn có phải là do bị giao nhầm trang phục ngay trước giờ diễn không?"
+        },
+        {
+          "id": "TG-S15-Q06",
+          "category": "clear",
+          "text": "Địa điểm diễn ra hiện trường của bạn có phải là một ngôi trường học thật sự không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S15-R01",
-          "name": "Nhà thiết kế",
-          "action": "Bảo vệ hình ảnh bộ sưu tập, điều phối hậu trường và cố kiểm soát cách biến đồng phục thành thời trang.",
+          "name": "Người mẫu mặc đồng phục đi catwalk",
+          "priority": 1,
+          "action": "Bước đi uyển chuyển từng bước như sàn diễn, lấy tay che phù hiệu trường trên ngực rồi chống hông tạo dáng cực ngầu.",
           "answers": {
             "TG-S15-Q01": true,
-            "TG-S15-Q02": true,
+            "TG-S15-Q02": false,
             "TG-S15-Q03": true,
             "TG-S15-Q04": false,
-            "TG-S15-Q05": false
+            "TG-S15-Q05": true,
+            "TG-S15-Q06": false
           }
         },
         {
           "id": "TG-S15-R02",
-          "name": "Người mẫu mặc sai đồ",
-          "action": "Giữ và tự chỉnh bộ đồng phục, lén che phù hiệu trường khi bước ra sân khấu.",
+          "name": "Nhà thiết kế chữa cháy",
+          "priority": 1,
+          "action": "Xắn vội tay áo cho người mẫu, kéo lệch cổ áo sơ mi cho có kiểu rồi khoanh tay gật gù tỏ vẻ nghệ thuật.",
           "answers": {
-            "TG-S15-Q01": true,
-            "TG-S15-Q02": true,
+            "TG-S15-Q01": false,
+            "TG-S15-Q02": false,
             "TG-S15-Q03": false,
             "TG-S15-Q04": true,
-            "TG-S15-Q05": false
+            "TG-S15-Q05": true,
+            "TG-S15-Q06": false
           }
         },
         {
           "id": "TG-S15-R03",
           "name": "Quản lý sân khấu",
-          "action": "Xếp thứ tự người mẫu, ra hiệu bước ra và thúc giục chương trình chạy đúng giờ.",
+          "priority": 1,
+          "action": "Cầm danh sách kiểm tra, nhìn đồng hồ rồi vẫy mạnh tay thúc người mẫu bước nhanh ra sàn diễn.",
           "answers": {
-            "TG-S15-Q01": true,
-            "TG-S15-Q02": false,
-            "TG-S15-Q03": true,
-            "TG-S15-Q04": false,
-            "TG-S15-Q05": true
+            "TG-S15-Q01": false,
+            "TG-S15-Q02": true,
+            "TG-S15-Q03": false,
+            "TG-S15-Q04": true,
+            "TG-S15-Q05": true,
+            "TG-S15-Q06": false
           }
         },
         {
           "id": "TG-S15-R04",
-          "name": "Thợ may",
-          "action": "Giữ trang phục, phối hợp chỉnh nhanh trên người mẫu và vội hoàn tất trước lượt diễn.",
+          "name": "Thợ may chỉnh gấp",
+          "priority": 1,
+          "action": "Quỳ xuống dùng kim ghim vội gấu váy đồng phục cho gọn rồi vội lùi ra ngoài.",
           "answers": {
             "TG-S15-Q01": false,
-            "TG-S15-Q02": true,
-            "TG-S15-Q03": true,
-            "TG-S15-Q04": false,
-            "TG-S15-Q05": true
+            "TG-S15-Q02": false,
+            "TG-S15-Q03": false,
+            "TG-S15-Q04": true,
+            "TG-S15-Q05": true,
+            "TG-S15-Q06": false
           }
         },
         {
           "id": "TG-S15-R05",
-          "name": "Người mẫu giấu nhãn",
-          "action": "Lén che nhãn đồng phục rồi nhanh chóng tạo dáng trước khi máy ảnh hướng tới.",
+          "name": "Đạo diễn catwalk",
+          "priority": 2,
+          "action": "Đi mẫu vài bước đánh hông cực điệu, rồi chỉ tay hướng dẫn người mẫu quay người tạo dáng cuối sàn.",
           "answers": {
             "TG-S15-Q01": false,
-            "TG-S15-Q02": false,
+            "TG-S15-Q02": true,
             "TG-S15-Q03": false,
             "TG-S15-Q04": true,
-            "TG-S15-Q05": true
+            "TG-S15-Q05": true,
+            "TG-S15-Q06": false
           }
         },
         {
           "id": "TG-S15-R06",
-          "name": "Chuyên viên trang điểm",
-          "action": "Giữ phần tạo hình, lén che một phụ kiện không phù hợp và cố bảo vệ diện mạo người mẫu.",
+          "name": "Người mẫu giấu nhãn áo",
+          "priority": 2,
+          "action": "Liếc thấy cái nhãn áo học sinh lòi ra ở cổ, lén nhét sâu vào trong rồi quay mặt lạnh lùng tạo dáng trước ống kính.",
           "answers": {
-            "TG-S15-Q01": false,
-            "TG-S15-Q02": true,
-            "TG-S15-Q03": false,
-            "TG-S15-Q04": true,
-            "TG-S15-Q05": false
+            "TG-S15-Q01": true,
+            "TG-S15-Q02": false,
+            "TG-S15-Q03": true,
+            "TG-S15-Q04": false,
+            "TG-S15-Q05": true,
+            "TG-S15-Q06": false
           }
         },
         {
           "id": "TG-S15-R07",
-          "name": "Nhà sản xuất",
-          "action": "Điều khiển chương trình, giả vờ đồng phục là chủ đề mới và vội che thông tin giao nhầm.",
-          "answers": {
-            "TG-S15-Q01": true,
-            "TG-S15-Q02": false,
-            "TG-S15-Q03": false,
-            "TG-S15-Q04": true,
-            "TG-S15-Q05": true
-          }
-        },
-        {
-          "id": "TG-S15-R08",
-          "name": "Trợ lý trang phục",
-          "action": "Giữ áo khoác che bộ đồ, phối hợp thay nhanh và lén giấu phần trang phục lỗi.",
-          "answers": {
-            "TG-S15-Q01": false,
-            "TG-S15-Q02": true,
-            "TG-S15-Q03": true,
-            "TG-S15-Q04": true,
-            "TG-S15-Q05": false
-          }
-        },
-        {
-          "id": "TG-S15-R09",
-          "name": "Đạo diễn catwalk",
-          "action": "Ra hiệu nhịp bước, chỉnh đội hình và phối hợp người mẫu biến động tác học sinh thành dáng diễn.",
-          "answers": {
-            "TG-S15-Q01": true,
-            "TG-S15-Q02": false,
-            "TG-S15-Q03": true,
-            "TG-S15-Q04": false,
-            "TG-S15-Q05": false
-          }
-        },
-        {
-          "id": "TG-S15-R10",
-          "name": "Nhân viên chạy đồ",
-          "action": "Lén đổi quần áo giữa hai người, phối hợp che tầm nhìn và vội hoàn thành trước lượt tiếp theo.",
+          "name": "Chuyên viên trang điểm",
+          "priority": 3,
+          "action": "Cầm cọ đánh má hồng và chải tóc thật nhanh cho người mẫu rồi kiểm tra lại tổng thể.",
           "answers": {
             "TG-S15-Q01": false,
             "TG-S15-Q02": false,
-            "TG-S15-Q03": true,
-            "TG-S15-Q04": true,
-            "TG-S15-Q05": true
-          }
-        },
-        {
-          "id": "TG-S15-R11",
-          "name": "Quản lý kho đồ",
-          "action": "Kiểm soát giá treo, bảo vệ trang phục và gấp rút tìm bất kỳ món nào đúng chủ đề.",
-          "answers": {
-            "TG-S15-Q01": true,
-            "TG-S15-Q02": true,
             "TG-S15-Q03": false,
-            "TG-S15-Q04": false,
-            "TG-S15-Q05": true
+            "TG-S15-Q04": true,
+            "TG-S15-Q05": true,
+            "TG-S15-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Ngày chụp ảnh tập thể tại trường học",
-        "description": "Học sinh đang chỉnh đồng phục, xếp hàng và chuẩn bị chụp ảnh tập thể trước giờ vào lớp.",
+        "description": "Học sinh đang chỉnh lại đồng phục, xếp hàng ngoài sân trường và chuẩn bị chụp ảnh tập thể trước giờ vào lớp.",
         "roles": [
           {
             "id": "TG-S15-G01",
             "name": "Học sinh mặc sai phù hiệu",
-            "action": "Tự chỉnh đồng phục, giữ nó ngay ngắn và lén che phù hiệu không đúng lớp.",
-            "shadow_role_id": "TG-S15-R02",
+            "glitch_slot": 1,
+            "action": "Đứng chỉnh cổ áo đồng phục ngay ngắn, liếc sang bên cạnh rồi lén dùng tay che phù hiệu lớp bị gắn nhầm trên ngực.",
             "answers": {
               "TG-S15-Q01": true,
-              "TG-S15-Q02": true,
-              "TG-S15-Q03": false,
-              "TG-S15-Q04": true,
-              "TG-S15-Q05": false
+              "TG-S15-Q02": false,
+              "TG-S15-Q03": true,
+              "TG-S15-Q04": false,
+              "TG-S15-Q05": false,
+              "TG-S15-Q06": true
             }
           },
           {
             "id": "TG-S15-G02",
             "name": "Giáo viên chủ nhiệm",
-            "action": "Giữ danh sách lớp, phối hợp xếp hàng và thúc giục học sinh chỉnh trang phục trước khi chụp.",
-            "shadow_role_id": "TG-S15-R04",
+            "glitch_slot": 2,
+            "action": "Cầm danh sách lớp kiểm tra, vẫy tay gọi học sinh đứng xếp thành hai hàng ngay ngắn rồi ra hiệu chỉnh lại áo cho đẹp.",
             "answers": {
               "TG-S15-Q01": false,
               "TG-S15-Q02": true,
-              "TG-S15-Q03": true,
-              "TG-S15-Q04": false,
-              "TG-S15-Q05": true
+              "TG-S15-Q03": false,
+              "TG-S15-Q04": true,
+              "TG-S15-Q05": false,
+              "TG-S15-Q06": true
             }
           }
         ]
@@ -2920,191 +2637,862 @@
       "id": "TG-S16",
       "slug": "thu-vien-tai-nghe-silent-disco",
       "title": "Thư viện phát nhầm tai nghe của silent disco",
-      "description": "Một nhóm học trong thư viện nhận nhầm tai nghe của silent disco và bắt đầu phản ứng với những bài nhạc khác nhau.",
+      "description": "Nhóm sinh viên trong thư viện yên tĩnh nhận nhầm tai nghe của tiệc nhạc silent disco và bắt đầu lén nhún nhảy theo nhiều bài nhạc khác nhau.",
+      "difficulty": "easy",
       "questions": [
         {
           "id": "TG-S16-Q01",
-          "text": "Bạn có đang chủ động điều khiển diễn biến xung quanh mình không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có hành động lén lút che giấu hoặc vội giả vờ bình thường khi sợ bị phát hiện không?"
         },
         {
           "id": "TG-S16-Q02",
-          "text": "Có thứ gì đó bạn nhất định không muốn đánh mất hoặc làm hỏng không?"
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có vẫy tay hoặc chỉ tay yêu cầu mọi người làm theo hướng dẫn của mình không?"
         },
         {
           "id": "TG-S16-Q03",
-          "text": "Bạn có cần ít nhất một người khác phối hợp với mình không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang trực tiếp đeo tai nghe lên đầu trong lúc diễn không?"
         },
         {
           "id": "TG-S16-Q04",
-          "text": "Bạn có đang giả vờ rằng mọi thứ vẫn bình thường không?"
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là người quản lý, DJ hoặc nhân viên phụ trách thiết bị (chứ không phải sinh viên đang ngồi học) không?"
         },
         {
           "id": "TG-S16-Q05",
-          "text": "Bạn có đang thúc giục bản thân hoặc người khác vì thời gian không?"
+          "category": "clear",
+          "text": "Không gian bạn đang có mặt có bắt buộc mọi người phải giữ yên lặng để đọc sách, học bài không?"
+        },
+        {
+          "id": "TG-S16-Q06",
+          "category": "clear",
+          "text": "Mục đích ban đầu của tất cả mọi người khi đến hiện trường này có phải là để tham gia tiệc nhảy nhạc (silent disco) không?"
         }
       ],
       "roles": [
         {
           "id": "TG-S16-R01",
-          "name": "Thủ thư",
-          "action": "Bảo vệ không gian yên tĩnh, điều phối người học và cố kiểm soát việc thu lại tai nghe.",
+          "name": "Thủ thư nghiêm khắc",
+          "priority": 1,
+          "action": "Đưa ngón trỏ lên miệng suỵt giữ im lặng, cau mày chỉ vào tai nghe rồi vẫy tay yêu cầu mọi người tháo ra nộp lại.",
           "answers": {
-            "TG-S16-Q01": true,
+            "TG-S16-Q01": false,
             "TG-S16-Q02": true,
-            "TG-S16-Q03": true,
-            "TG-S16-Q04": false,
-            "TG-S16-Q05": false
+            "TG-S16-Q03": false,
+            "TG-S16-Q04": true,
+            "TG-S16-Q05": true,
+            "TG-S16-Q06": false
           }
         },
         {
           "id": "TG-S16-R02",
-          "name": "Sinh viên lén nhảy",
-          "action": "Giữ tai nghe, tự kiểm soát động tác và lén che việc chân mình đang nhún theo nhạc.",
+          "name": "Sinh viên lén nhún nhảy",
+          "priority": 1,
+          "action": "Đeo tai nghe cắm cúi đọc sách, nhưng vai và chân cứ nhún theo nhạc, thấy có người nhìn liền vội ngồi im giả vờ ghi chép.",
           "answers": {
             "TG-S16-Q01": true,
-            "TG-S16-Q02": true,
-            "TG-S16-Q03": false,
-            "TG-S16-Q04": true,
-            "TG-S16-Q05": false
+            "TG-S16-Q02": false,
+            "TG-S16-Q03": true,
+            "TG-S16-Q04": false,
+            "TG-S16-Q05": true,
+            "TG-S16-Q06": false
           }
         },
         {
           "id": "TG-S16-R03",
-          "name": "Nhân viên sự kiện",
-          "action": "Ra hiệu tháo tai nghe, hướng dẫn đổi thiết bị và thúc giục thu hồi trước khi sự kiện bắt đầu.",
+          "name": "Sinh viên đổi kênh quẩy mạnh",
+          "priority": 1,
+          "action": "Bấm nút trên tai nghe đổi bài, bất ngờ giơ hai tay lắc lư cực sung rồi giật mình úp mặt xuống sách trốn.",
           "answers": {
             "TG-S16-Q01": true,
             "TG-S16-Q02": false,
             "TG-S16-Q03": true,
             "TG-S16-Q04": false,
-            "TG-S16-Q05": true
+            "TG-S16-Q05": true,
+            "TG-S16-Q06": false
           }
         },
         {
           "id": "TG-S16-R04",
-          "name": "Bạn học giữ sách",
-          "action": "Giữ sách và tai nghe, phối hợp nhắc bạn ngồi xuống rồi vội chuyển đúng thiết bị.",
+          "name": "Nhân viên sự kiện thu hồi tai nghe",
+          "priority": 1,
+          "action": "Ôm thùng đựng thiết bị đi tới, chỉ tay vào đồng hồ rồi vẫy gọi mọi người nhanh tay trả lại tai nghe.",
           "answers": {
             "TG-S16-Q01": false,
             "TG-S16-Q02": true,
-            "TG-S16-Q03": true,
-            "TG-S16-Q04": false,
-            "TG-S16-Q05": true
+            "TG-S16-Q03": false,
+            "TG-S16-Q04": true,
+            "TG-S16-Q05": true,
+            "TG-S16-Q06": false
           }
         },
         {
           "id": "TG-S16-R05",
-          "name": "Sinh viên đổi kênh",
-          "action": "Lén bấm đổi nhạc, nhảy thật nhanh rồi vội ngồi im khi thủ thư nhìn tới.",
+          "name": "Nghiên cứu sinh cố tập trung",
+          "priority": 2,
+          "action": "Một tay giữ chặt tai nghe trên đầu, tay kia lật trang sách liên tục trong khi đầu vẫn lắc lư theo điệu nhạc.",
           "answers": {
             "TG-S16-Q01": false,
             "TG-S16-Q02": false,
-            "TG-S16-Q03": false,
-            "TG-S16-Q04": true,
-            "TG-S16-Q05": true
+            "TG-S16-Q03": true,
+            "TG-S16-Q04": false,
+            "TG-S16-Q05": true,
+            "TG-S16-Q06": false
           }
         },
         {
           "id": "TG-S16-R06",
-          "name": "Nghiên cứu sinh",
-          "action": "Giữ tài liệu, che tai nghe và lén tiếp tục đọc trong khi cơ thể vẫn theo nhịp.",
+          "name": "Bạn học che cho bạn nhảy",
+          "priority": 2,
+          "action": "Giơ quyển sách to chắn trước mặt người bên cạnh, liếc canh chừng rồi huých nhẹ vai nhắc bạn ngồi xuống.",
           "answers": {
-            "TG-S16-Q01": false,
-            "TG-S16-Q02": true,
+            "TG-S16-Q01": true,
+            "TG-S16-Q02": false,
             "TG-S16-Q03": false,
-            "TG-S16-Q04": true,
-            "TG-S16-Q05": false
+            "TG-S16-Q04": false,
+            "TG-S16-Q05": true,
+            "TG-S16-Q06": false
           }
         },
         {
           "id": "TG-S16-R07",
-          "name": "Trợ lý thư viện",
-          "action": "Điều khiển chỗ ngồi, giả vờ nhún nhảy là bài tập học và vội che việc phát nhầm đồ.",
-          "answers": {
-            "TG-S16-Q01": true,
-            "TG-S16-Q02": false,
-            "TG-S16-Q03": false,
-            "TG-S16-Q04": true,
-            "TG-S16-Q05": true
-          }
-        },
-        {
-          "id": "TG-S16-R08",
-          "name": "Người bạn che chắn",
-          "action": "Giữ sách che cho bạn, phối hợp đổi tai nghe và lén giấu động tác nhảy.",
+          "name": "Trưởng nhóm học bài",
+          "priority": 3,
+          "action": "Gõ nhẹ lên bàn gọi cả nhóm tập trung, chỉ vào trang sách rồi lắc đầu ngao ngán khi thấy mọi người cứ nhún nhảy.",
           "answers": {
             "TG-S16-Q01": false,
             "TG-S16-Q02": true,
-            "TG-S16-Q03": true,
-            "TG-S16-Q04": true,
-            "TG-S16-Q05": false
-          }
-        },
-        {
-          "id": "TG-S16-R09",
-          "name": "Trưởng nhóm học",
-          "action": "Ra hiệu mọi người tập trung, điều phối đổi chỗ và cố đưa cả nhóm về cùng nhịp học.",
-          "answers": {
-            "TG-S16-Q01": true,
-            "TG-S16-Q02": false,
-            "TG-S16-Q03": true,
-            "TG-S16-Q04": false,
-            "TG-S16-Q05": false
-          }
-        },
-        {
-          "id": "TG-S16-R10",
-          "name": "Sinh viên truyền nhịp",
-          "action": "Lén ra hiệu nhịp cho bạn, phối hợp một đoạn ngắn rồi vội dừng trước khi bị nhắc.",
-          "answers": {
-            "TG-S16-Q01": false,
-            "TG-S16-Q02": false,
-            "TG-S16-Q03": true,
-            "TG-S16-Q04": true,
-            "TG-S16-Q05": true
-          }
-        },
-        {
-          "id": "TG-S16-R11",
-          "name": "Nhân viên kỹ thuật",
-          "action": "Kiểm soát bộ phát, bảo vệ tai nghe và gấp rút tìm đúng kênh tín hiệu.",
-          "answers": {
-            "TG-S16-Q01": true,
-            "TG-S16-Q02": true,
             "TG-S16-Q03": false,
             "TG-S16-Q04": false,
-            "TG-S16-Q05": true
+            "TG-S16-Q05": true,
+            "TG-S16-Q06": false
           }
         }
       ],
       "glitch_scene": {
         "title": "Silent disco gặp lỗi mất tín hiệu",
-        "description": "Một buổi silent disco bị lỗi tín hiệu, khiến người tham gia nghe các kênh khác nhau và cố tìm lại nhịp chung.",
+        "description": "Một buổi tiệc nhảy silent disco bị lỗi tín hiệu âm thanh, khiến mọi người nghe các kênh nhạc lệch nhau và cố bắt lại nhịp chung.",
         "roles": [
           {
             "id": "TG-S16-G01",
             "name": "DJ giấu bộ phát lỗi",
-            "action": "Tự kiểm soát thiết bị, giữ bộ phát và lén che việc một kênh đang hỏng.",
-            "shadow_role_id": "TG-S16-R02",
+            "glitch_slot": 1,
+            "action": "Đeo tai nghe một bên vặn nút trên bàn DJ, thấy đèn báo lỗi liền liếc quanh rồi lấy tay che bộ phát đang hỏng lại.",
             "answers": {
               "TG-S16-Q01": true,
-              "TG-S16-Q02": true,
-              "TG-S16-Q03": false,
+              "TG-S16-Q02": false,
+              "TG-S16-Q03": true,
               "TG-S16-Q04": true,
-              "TG-S16-Q05": false
+              "TG-S16-Q05": false,
+              "TG-S16-Q06": true
             }
           },
           {
             "id": "TG-S16-G02",
-            "name": "Nhân viên phát tai nghe",
-            "action": "Giữ tai nghe dự phòng, phối hợp đổi thiết bị và thúc giục người chơi bắt lại nhịp.",
-            "shadow_role_id": "TG-S16-R04",
+            "name": "Nhân viên phát tai nghe dự phòng",
+            "glitch_slot": 2,
+            "action": "Ôm vài chiếc tai nghe mới đưa cho khách, chỉ nút bấm trên tai nghe rồi vẫy tay ra hiệu mọi người bắt lại nhịp nhảy.",
             "answers": {
               "TG-S16-Q01": false,
               "TG-S16-Q02": true,
-              "TG-S16-Q03": true,
-              "TG-S16-Q04": false,
-              "TG-S16-Q05": true
+              "TG-S16-Q03": false,
+              "TG-S16-Q04": true,
+              "TG-S16-Q05": false,
+              "TG-S16-Q06": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TG-S17",
+      "slug": "tiem-cat-toc-cup-dien",
+      "title": "Tiệm cắt tóc cúp điện giữa chừng",
+      "description": "Đang giờ cao điểm ở tiệm cắt tóc thì bất ngờ cúp điện khiến cả tiệm tối om, khách phải ngồi chờ với mái tóc cắt dở và áo choàng trùm kín cổ.",
+      "difficulty": "easy",
+      "questions": [
+        {
+          "id": "TG-S17-Q01",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có ngồi yên trên ghế hoặc ngả người ra sau không?"
+        },
+        {
+          "id": "TG-S17-Q02",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm một món đồ gì đó trên tay (như tông đơ, tạp chí, điện thoại, lược, khăn, mũ...) không?"
+        },
+        {
+          "id": "TG-S17-Q03",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là khách hàng đến sử dụng dịch vụ (chứ không phải chủ tiệm hay nhân viên) không?"
+        },
+        {
+          "id": "TG-S17-Q04",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang sử dụng hoặc chạm vào khăn (áo choàng, khăn lau, khăn ấm) trong tiệm không?"
+        },
+        {
+          "id": "TG-S17-Q05",
+          "category": "clear",
+          "text": "Lý do chính khiến phòng tối và mọi người phải dừng tay trong hiện trường của bạn có phải là do sự cố mất điện bất ngờ không?"
+        },
+        {
+          "id": "TG-S17-Q06",
+          "category": "clear",
+          "text": "Khách hàng đến tiệm trong hiện trường của bạn có đang tận hưởng buổi gội đầu dưỡng sinh và massage thư giãn không?"
+        }
+      ],
+      "roles": [
+        {
+          "id": "TG-S17-R01",
+          "name": "Khách bị cắt dở nửa đầu",
+          "priority": 1,
+          "action": "Ngồi trên ghế choàng áo kín cổ, đưa tay sờ hai bên đầu thấy bên dài bên ngắn rồi trợn mắt nhìn gương hoảng hốt.",
+          "answers": {
+            "TG-S17-Q01": true,
+            "TG-S17-Q02": false,
+            "TG-S17-Q03": true,
+            "TG-S17-Q04": true,
+            "TG-S17-Q05": true,
+            "TG-S17-Q06": false
+          }
+        },
+        {
+          "id": "TG-S17-R02",
+          "name": "Thợ cắt tóc chính",
+          "priority": 1,
+          "action": "Đứng bấm nút tông đơ liên tục nhưng không chạy, bực mình vỗ nhẹ vào máy rồi giơ tay ra hiệu khách ngồi chờ chút.",
+          "answers": {
+            "TG-S17-Q01": false,
+            "TG-S17-Q02": true,
+            "TG-S17-Q03": false,
+            "TG-S17-Q04": false,
+            "TG-S17-Q05": true,
+            "TG-S17-Q06": false
+          }
+        },
+        {
+          "id": "TG-S17-R03",
+          "name": "Khách nóng bức tự quạt",
+          "priority": 1,
+          "action": "Ngồi trên ghế kéo rộng cổ áo choàng, cầm quyển tạp chí quạt phành phạch lên mặt rồi lau mồ hôi trán.",
+          "answers": {
+            "TG-S17-Q01": true,
+            "TG-S17-Q02": true,
+            "TG-S17-Q03": true,
+            "TG-S17-Q04": true,
+            "TG-S17-Q05": true,
+            "TG-S17-Q06": false
+          }
+        },
+        {
+          "id": "TG-S17-R04",
+          "name": "Thợ phụ rọi đèn điện thoại",
+          "priority": 1,
+          "action": "Đứng một tay bật đèn pin điện thoại giơ cao chiếu vào đầu khách, tay kia cầm lược chải thử xem cắt đều chưa.",
+          "answers": {
+            "TG-S17-Q01": false,
+            "TG-S17-Q02": true,
+            "TG-S17-Q03": false,
+            "TG-S17-Q04": false,
+            "TG-S17-Q05": true,
+            "TG-S17-Q06": false
+          }
+        },
+        {
+          "id": "TG-S17-R05",
+          "name": "Khách lén trốn về",
+          "priority": 2,
+          "action": "Liếc trái liếc phải xem thợ có để ý không, vội tháo áo choàng, cầm mũ đội che mái tóc dở rồi rón rén đi ra cửa.",
+          "answers": {
+            "TG-S17-Q01": false,
+            "TG-S17-Q02": true,
+            "TG-S17-Q03": true,
+            "TG-S17-Q04": true,
+            "TG-S17-Q05": true,
+            "TG-S17-Q06": false
+          }
+        },
+        {
+          "id": "TG-S17-R06",
+          "name": "Chủ tiệm kiểm tra cầu dao",
+          "priority": 2,
+          "action": "Đi tới bức tường gạt cầu dao điện lên xuống mấy lần, lắc đầu rồi rút điện thoại gọi báo thợ điện.",
+          "answers": {
+            "TG-S17-Q01": false,
+            "TG-S17-Q02": true,
+            "TG-S17-Q03": false,
+            "TG-S17-Q04": false,
+            "TG-S17-Q05": true,
+            "TG-S17-Q06": false
+          }
+        },
+        {
+          "id": "TG-S17-R07",
+          "name": "Khách đang gội đầu dở",
+          "priority": 3,
+          "action": "Ngả đầu ra sau nhắm nghiền mắt vì xà phòng sắp chảy xuống, quơ tay loạn xạ gọi người lấy khăn lau mắt.",
+          "answers": {
+            "TG-S17-Q01": true,
+            "TG-S17-Q02": false,
+            "TG-S17-Q03": true,
+            "TG-S17-Q04": true,
+            "TG-S17-Q05": true,
+            "TG-S17-Q06": false
+          }
+        }
+      ],
+      "glitch_scene": {
+        "title": "Buổi gội đầu dưỡng sinh tại spa",
+        "description": "Một tiệm spa gội đầu dưỡng sinh đang phục vụ khách nằm thư giãn, đắp khăn ấm và massage đầu trong không gian tắt đèn dịu nhẹ.",
+        "roles": [
+          {
+            "id": "TG-S17-G01",
+            "name": "Khách đi spa thư giãn",
+            "glitch_slot": 1,
+            "action": "Ngả người ra sau nhắm mắt tận hưởng, đặt nhẹ hai tay lên bụng với chiếc khăn ấm đắp trên trán rồi thở ra khoan khoái.",
+            "answers": {
+              "TG-S17-Q01": true,
+              "TG-S17-Q02": false,
+              "TG-S17-Q03": true,
+              "TG-S17-Q04": true,
+              "TG-S17-Q05": false,
+              "TG-S17-Q06": true
+            }
+          },
+          {
+            "id": "TG-S17-G02",
+            "name": "Nhân viên massage đầu",
+            "glitch_slot": 2,
+            "action": "Đứng phía sau hai tay xoa bóp nhẹ nhàng lên đầu và vai khách, rồi cầm chiếc khăn ấm đắp gọn lên trán cho khách.",
+            "answers": {
+              "TG-S17-Q01": false,
+              "TG-S17-Q02": true,
+              "TG-S17-Q03": false,
+              "TG-S17-Q04": true,
+              "TG-S17-Q05": false,
+              "TG-S17-Q06": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TG-S18",
+      "slug": "ban-lau-via-he-gap-mua",
+      "title": "Bàn lẩu vỉa hè bất ngờ gặp mưa rào",
+      "description": "Cả nhóm đang ăn lẩu ngon lành ngoài vỉa hè thì cơn mưa rào bất ngờ ập xuống, ai cũng cuống cuồng vừa che đầu vừa cứu đồ ăn.",
+      "difficulty": "easy",
+      "questions": [
+        {
+          "id": "TG-S18-Q01",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có đưa tay lên che đầu, che mắt hoặc dụi mắt không?"
+        },
+        {
+          "id": "TG-S18-Q02",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm dụng cụ ăn uống hoặc đồ ăn (như đũa, kẹp gắp, nồi, đĩa đồ ăn, ly nước...) không?"
+        },
+        {
+          "id": "TG-S18-Q03",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là khách đi ăn cùng nhóm bạn (chứ không phải chủ quán hay nhân viên phục vụ) không?"
+        },
+        {
+          "id": "TG-S18-Q04",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải di chuyển chỗ ngồi hoặc chạy sang vị trí khác để tránh sự cố không?"
+        },
+        {
+          "id": "TG-S18-Q05",
+          "category": "clear",
+          "text": "Rắc rối bất ngờ xảy ra trong hiện trường của bạn có phải là do trời đổ mưa làm ướt hết mọi người không?"
+        },
+        {
+          "id": "TG-S18-Q06",
+          "category": "clear",
+          "text": "Thứ đang làm mọi người khó chịu ở hiện trường của bạn có phải là khói bay mù mịt từ bếp nướng than không?"
+        }
+      ],
+      "roles": [
+        {
+          "id": "TG-S18-R01",
+          "name": "Chủ quán kéo bạt",
+          "priority": 1,
+          "action": "Hai tay nắm dây kéo mạnh tấm bạt mái hiên ra, rồi vẫy tay ra hiệu khách dời bàn vào sát trong nhà.",
+          "answers": {
+            "TG-S18-Q01": false,
+            "TG-S18-Q02": false,
+            "TG-S18-Q03": false,
+            "TG-S18-Q04": false,
+            "TG-S18-Q05": true,
+            "TG-S18-Q06": false
+          }
+        },
+        {
+          "id": "TG-S18-R02",
+          "name": "Người cứu nồi lẩu",
+          "priority": 1,
+          "action": "Một tay giơ chiếc mâm cao che phía trên nồi lẩu, tay kia vội đậy nắp nồi lại cho khỏi dính nước.",
+          "answers": {
+            "TG-S18-Q01": false,
+            "TG-S18-Q02": true,
+            "TG-S18-Q03": true,
+            "TG-S18-Q04": false,
+            "TG-S18-Q05": true,
+            "TG-S18-Q06": false
+          }
+        },
+        {
+          "id": "TG-S18-R03",
+          "name": "Người vẫn cố gắp thịt",
+          "priority": 1,
+          "action": "Một tay che phía trên mắt, tay kia vẫn cầm đũa gắp nhanh miếng thịt cuối trong nồi bỏ vào miệng ăn.",
+          "answers": {
+            "TG-S18-Q01": true,
+            "TG-S18-Q02": true,
+            "TG-S18-Q03": true,
+            "TG-S18-Q04": false,
+            "TG-S18-Q05": true,
+            "TG-S18-Q06": false
+          }
+        },
+        {
+          "id": "TG-S18-R04",
+          "name": "Người ôm ghế chạy trú",
+          "priority": 1,
+          "action": "Đứng bật dậy, hai tay bê chiếc ghế nhựa úp lên trên đầu che rồi chạy bước nhỏ vào mái hiên.",
+          "answers": {
+            "TG-S18-Q01": true,
+            "TG-S18-Q02": false,
+            "TG-S18-Q03": true,
+            "TG-S18-Q04": true,
+            "TG-S18-Q05": true,
+            "TG-S18-Q06": false
+          }
+        },
+        {
+          "id": "TG-S18-R05",
+          "name": "Người che túi xách",
+          "priority": 2,
+          "action": "Ôm chặt chiếc túi xách giấu vào trong áo khoác, cúi người chạy lẹ về phía khô ráo.",
+          "answers": {
+            "TG-S18-Q01": false,
+            "TG-S18-Q02": false,
+            "TG-S18-Q03": true,
+            "TG-S18-Q04": true,
+            "TG-S18-Q05": true,
+            "TG-S18-Q06": false
+          }
+        },
+        {
+          "id": "TG-S18-R06",
+          "name": "Nhân viên bưng đĩa đồ sống",
+          "priority": 2,
+          "action": "Ôm chồng đĩa rau thịt chạy vội vào trong, lỡ trượt chân suýt ngã nên vội giơ tay giữ thăng bằng.",
+          "answers": {
+            "TG-S18-Q01": false,
+            "TG-S18-Q02": true,
+            "TG-S18-Q03": false,
+            "TG-S18-Q04": true,
+            "TG-S18-Q05": true,
+            "TG-S18-Q06": false
+          }
+        },
+        {
+          "id": "TG-S18-R07",
+          "name": "Người bình tĩnh mở ô",
+          "priority": 3,
+          "action": "Bình thản bật chiếc ô lên che trên đầu, ngồi yên tại chỗ cầm ly nước uống tỉnh bơ.",
+          "answers": {
+            "TG-S18-Q01": false,
+            "TG-S18-Q02": true,
+            "TG-S18-Q03": true,
+            "TG-S18-Q04": false,
+            "TG-S18-Q05": true,
+            "TG-S18-Q06": false
+          }
+        }
+      ],
+      "glitch_scene": {
+        "title": "Tiệc nướng BBQ ngoài trời bị khói bay mù mịt",
+        "description": "Cả nhóm đang tổ chức tiệc nướng than ngoài trời, nhưng gió thổi ngược khiến khói bay mù mịt làm ai cũng cay mắt phải tìm cách tránh khói.",
+        "roles": [
+          {
+            "id": "TG-S18-G01",
+            "name": "Người đứng nướng thịt",
+            "glitch_slot": 1,
+            "action": "Một tay cầm kẹp gắp lật thịt trên vỉ nướng, tay kia quạt mạnh xua khói rồi nheo mắt quay mặt đi vì cay.",
+            "answers": {
+              "TG-S18-Q01": false,
+              "TG-S18-Q02": true,
+              "TG-S18-Q03": true,
+              "TG-S18-Q04": false,
+              "TG-S18-Q05": false,
+              "TG-S18-Q06": true
+            }
+          },
+          {
+            "id": "TG-S18-G02",
+            "name": "Khách bị khói thổi thẳng mặt",
+            "glitch_slot": 2,
+            "action": "Ho nhẹ, lấy hai tay dụi mắt liên tục rồi vội cầm chiếc ghế xích sang góc khác ngồi tránh hướng gió.",
+            "answers": {
+              "TG-S18-Q01": true,
+              "TG-S18-Q02": false,
+              "TG-S18-Q03": true,
+              "TG-S18-Q04": true,
+              "TG-S18-Q05": false,
+              "TG-S18-Q06": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TG-S19",
+      "slug": "lop-yoga-gap-gian-bay",
+      "title": "Lớp tập yoga xuất hiện một con gián bay",
+      "description": "Cả lớp đang tập trung giữ thăng bằng trong phòng yoga yên tĩnh thì một con gián biết bay đột ngột lao vút qua giữa phòng.",
+      "difficulty": "medium",
+      "questions": [
+        {
+          "id": "TG-S19-Q01",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có cầm theo một món đồ gì đó trên tay (như dép, thảm tập, khăn, tấm đệm...) không?"
+        },
+        {
+          "id": "TG-S19-Q02",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có nhảy lên hoặc cúi/nghiêng người né nhanh không?"
+        },
+        {
+          "id": "TG-S19-Q03",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có phải là huấn luyện viên / giáo viên đứng lớp (chứ không phải học viên) không?"
+        },
+        {
+          "id": "TG-S19-Q04",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang giữ thái độ bình tĩnh, tập trung cao độ (không hề hoảng loạn hay sợ hãi) không?"
+        },
+        {
+          "id": "TG-S19-Q05",
+          "category": "clear",
+          "text": "Nguyên nhân khiến cả phòng loạn nhịp trong hiện trường của bạn có phải là do một con côn trùng (con gián) bay vào không?"
+        },
+        {
+          "id": "TG-S19-Q06",
+          "category": "clear",
+          "text": "Mọi người trong phòng của bạn có đang tham gia một lớp học võ tự vệ không?"
+        }
+      ],
+      "roles": [
+        {
+          "id": "TG-S19-R01",
+          "name": "HLV yoga cố giữ bình tĩnh",
+          "priority": 1,
+          "action": "Đứng một chân chắp tay nhắm mắt hít thở, bất ngờ mở mắt giật mình né đầu sang một bên nhưng vẫn cố giữ dáng.",
+          "answers": {
+            "TG-S19-Q01": false,
+            "TG-S19-Q02": true,
+            "TG-S19-Q03": true,
+            "TG-S19-Q04": false,
+            "TG-S19-Q05": true,
+            "TG-S19-Q06": false
+          }
+        },
+        {
+          "id": "TG-S19-R02",
+          "name": "Học viên sợ gián nhảy né",
+          "priority": 1,
+          "action": "Đang cúi người tập bỗng nhảy dựng lên tại chỗ, giơ hai tay quơ loạn xạ trước mặt rồi ôm vai rùng mình.",
+          "answers": {
+            "TG-S19-Q01": false,
+            "TG-S19-Q02": true,
+            "TG-S19-Q03": false,
+            "TG-S19-Q04": false,
+            "TG-S19-Q05": true,
+            "TG-S19-Q06": false
+          }
+        },
+        {
+          "id": "TG-S19-R03",
+          "name": "Học viên cầm dép đi đập",
+          "priority": 1,
+          "action": "Rón rén bước từng bước thật chậm, tay giơ cao chiếc dép lên nhắm kỹ xuống sàn rồi đập cái bộp thật mạnh.",
+          "answers": {
+            "TG-S19-Q01": true,
+            "TG-S19-Q02": false,
+            "TG-S19-Q03": false,
+            "TG-S19-Q04": true,
+            "TG-S19-Q05": true,
+            "TG-S19-Q06": false
+          }
+        },
+        {
+          "id": "TG-S19-R04",
+          "name": "Học viên nhảy lên ghế trốn",
+          "priority": 1,
+          "action": "Co hai chân nhảy lên đứng trên cao, hai tay ôm chặt lấy mình rồi chỉ tay xuống sàn mặt hoảng hốt.",
+          "answers": {
+            "TG-S19-Q01": false,
+            "TG-S19-Q02": true,
+            "TG-S19-Q03": false,
+            "TG-S19-Q04": false,
+            "TG-S19-Q05": true,
+            "TG-S19-Q06": false
+          }
+        },
+        {
+          "id": "TG-S19-R05",
+          "name": "Người lấy thảm làm khiên",
+          "priority": 2,
+          "action": "Vội cuộn tấm thảm yoga giơ chắn trước ngực như cái khiên, bước lùi dần về phía tường mắt dán chặt phía trước.",
+          "answers": {
+            "TG-S19-Q01": true,
+            "TG-S19-Q02": false,
+            "TG-S19-Q03": false,
+            "TG-S19-Q04": false,
+            "TG-S19-Q05": true,
+            "TG-S19-Q06": false
+          }
+        },
+        {
+          "id": "TG-S19-R06",
+          "name": "Người mở cửa đuổi gián",
+          "priority": 2,
+          "action": "Chạy tới mở rộng cánh cửa phòng, tay cầm khăn vẫy mạnh xua đuổi thứ gì đó bay ra ngoài.",
+          "answers": {
+            "TG-S19-Q01": true,
+            "TG-S19-Q02": false,
+            "TG-S19-Q03": false,
+            "TG-S19-Q04": false,
+            "TG-S19-Q05": true,
+            "TG-S19-Q06": false
+          }
+        },
+        {
+          "id": "TG-S19-R07",
+          "name": "Người đeo tai nghe không hay biết",
+          "priority": 3,
+          "action": "Ngồi xếp bằng nhắm mắt hai tay đặt lên gối, hít thở thật sâu cực kỳ bình yên không biết chuyện gì xảy ra.",
+          "answers": {
+            "TG-S19-Q01": false,
+            "TG-S19-Q02": false,
+            "TG-S19-Q03": false,
+            "TG-S19-Q04": true,
+            "TG-S19-Q05": true,
+            "TG-S19-Q06": false
+          }
+        }
+      ],
+      "glitch_scene": {
+        "title": "Lớp học võ tự vệ đang tập né đòn",
+        "description": "Một lớp học võ tự vệ đang tập bài phản xạ nhanh, người tập phải liên tục né đòn, che mặt và phản công theo hiệu lệnh của võ sư.",
+        "roles": [
+          {
+            "id": "TG-S19-G01",
+            "name": "Võ sư cầm tấm đệm tập",
+            "glitch_slot": 1,
+            "action": "Hai tay giữ chắc tấm đệm tập trước ngực cho học viên đấm, rồi vẫy tay ra hiệu đổi hướng né đòn.",
+            "answers": {
+              "TG-S19-Q01": true,
+              "TG-S19-Q02": false,
+              "TG-S19-Q03": true,
+              "TG-S19-Q04": true,
+              "TG-S19-Q05": false,
+              "TG-S19-Q06": true
+            }
+          },
+          {
+            "id": "TG-S19-G02",
+            "name": "Học viên tập phản xạ",
+            "glitch_slot": 2,
+            "action": "Đứng thủ thế nhảy nhót tại chỗ, bất ngờ cúi thấp đầu né đòn rồi vung tay gạt ngang bảo vệ mặt.",
+            "answers": {
+              "TG-S19-Q01": false,
+              "TG-S19-Q02": true,
+              "TG-S19-Q03": false,
+              "TG-S19-Q04": true,
+              "TG-S19-Q05": false,
+              "TG-S19-Q06": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TG-S20",
+      "slug": "cuoc-hop-co-giau-buon-ngu",
+      "title": "Cuộc họp công ty cực chán, cả phòng cố giấu cơn buồn ngủ",
+      "description": "Cuộc họp báo cáo kéo dài 3 tiếng cực kỳ nhàm chán, cả phòng đều buồn ngủ rũ mắt nhưng ai cũng phải cố giả vờ tỉnh táo trước mặt sếp.",
+      "difficulty": "hard",
+      "questions": [
+        {
+          "id": "TG-S20-Q01",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có nhắm mắt lại hoặc lim dim mắt trong vài giây không?"
+        },
+        {
+          "id": "TG-S20-Q02",
+          "category": "action",
+          "text": "Trong động tác vừa diễn, bạn có đang đứng lên hoặc đưa tay ra hiệu cho người khác không?"
+        },
+        {
+          "id": "TG-S20-Q03",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang ngồi yên tại chỗ (chứ không đứng thuyết trình hay điều hành) không?"
+        },
+        {
+          "id": "TG-S20-Q04",
+          "category": "ambiguous",
+          "text": "Nhân vật của bạn có đang cảm thấy thoải mái, tỉnh táo hoặc tràn đầy năng lượng (không hề thấy mệt mỏi hay buồn ngủ) không?"
+        },
+        {
+          "id": "TG-S20-Q05",
+          "category": "clear",
+          "text": "Mọi người ở hiện trường bạn có đang phải cố giấu cơn buồn ngủ và giả vờ lắng nghe một cuộc họp dài dòng không?"
+        },
+        {
+          "id": "TG-S20-Q06",
+          "category": "clear",
+          "text": "Trong hiện trường của bạn, việc mọi người nhắm mắt thả lỏng và hít thở sâu có phải là mục đích chính đáng được khuyến khích không?"
+        }
+      ],
+      "roles": [
+        {
+          "id": "TG-S20-R01",
+          "name": "Nhân viên gật gù giật mình",
+          "priority": 1,
+          "action": "Ngồi chống cằm mắt lim dim, đầu gục mạnh xuống một cái rồi giật mình ngồi thẳng lưng gật đầu lia lịa ra vẻ đồng ý.",
+          "answers": {
+            "TG-S20-Q01": true,
+            "TG-S20-Q02": false,
+            "TG-S20-Q03": true,
+            "TG-S20-Q04": false,
+            "TG-S20-Q05": true,
+            "TG-S20-Q06": false
+          }
+        },
+        {
+          "id": "TG-S20-R02",
+          "name": "Sếp thuyết trình hăng say",
+          "priority": 1,
+          "action": "Đứng chỉ tay liên tục lên màn hình chiếu phía sau, vung tay giải thích đầy nhiệt huyết rồi nhìn quanh chờ phản hồi.",
+          "answers": {
+            "TG-S20-Q01": false,
+            "TG-S20-Q02": true,
+            "TG-S20-Q03": false,
+            "TG-S20-Q04": true,
+            "TG-S20-Q05": true,
+            "TG-S20-Q06": false
+          }
+        },
+        {
+          "id": "TG-S20-R03",
+          "name": "Nhân viên lén nhéo đùi",
+          "priority": 1,
+          "action": "Ngồi thẳng nhìn chăm chú, nhưng một tay lén đặt dưới bàn tự nhéo mạnh vào đùi mình rồi nhăn mặt mở to mắt.",
+          "answers": {
+            "TG-S20-Q01": false,
+            "TG-S20-Q02": false,
+            "TG-S20-Q03": true,
+            "TG-S20-Q04": false,
+            "TG-S20-Q05": true,
+            "TG-S20-Q06": false
+          }
+        },
+        {
+          "id": "TG-S20-R04",
+          "name": "Nhân viên nốc cà phê liên tục",
+          "priority": 1,
+          "action": "Ngồi cầm ly cà phê uống một ngụm lớn, rung nhẹ người cho tỉnh táo rồi đặt ly xuống cầm bút ghi chép.",
+          "answers": {
+            "TG-S20-Q01": false,
+            "TG-S20-Q02": false,
+            "TG-S20-Q03": true,
+            "TG-S20-Q04": false,
+            "TG-S20-Q05": true,
+            "TG-S20-Q06": false
+          }
+        },
+        {
+          "id": "TG-S20-R05",
+          "name": "Thư ký canh đồng hồ",
+          "priority": 2,
+          "action": "Ngồi cầm bút giả vờ ghi biên bản, nhưng mắt cứ liếc sang đồng hồ trên tay rồi thở dài đầy mệt mỏi.",
+          "answers": {
+            "TG-S20-Q01": false,
+            "TG-S20-Q02": false,
+            "TG-S20-Q03": true,
+            "TG-S20-Q04": false,
+            "TG-S20-Q05": true,
+            "TG-S20-Q06": false
+          }
+        },
+        {
+          "id": "TG-S20-R06",
+          "name": "Đồng nghiệp huých tay cứu bồ",
+          "priority": 2,
+          "action": "Ngồi liếc thấy người bên cạnh sắp ngủ gục, vội đưa khuỷu tay huých nhẹ rồi ra hiệu sếp đang nhìn.",
+          "answers": {
+            "TG-S20-Q01": false,
+            "TG-S20-Q02": true,
+            "TG-S20-Q03": true,
+            "TG-S20-Q04": true,
+            "TG-S20-Q05": true,
+            "TG-S20-Q06": false
+          }
+        },
+        {
+          "id": "TG-S20-R07",
+          "name": "Nhân viên lén nhắm mắt suy ngẫm",
+          "priority": 3,
+          "action": "Ngồi khoanh tay dựa ghế lén nhắm mắt nghỉ 2 giây, rồi mở bừng mắt gật đầu chậm rãi như đang suy ngẫm sâu sắc.",
+          "answers": {
+            "TG-S20-Q01": true,
+            "TG-S20-Q02": false,
+            "TG-S20-Q03": true,
+            "TG-S20-Q04": false,
+            "TG-S20-Q05": true,
+            "TG-S20-Q06": false
+          }
+        }
+      ],
+      "glitch_scene": {
+        "title": "Buổi thiền chánh niệm buổi chiều tại công ty",
+        "description": "Công ty tổ chức buổi thiền chánh niệm 15 phút giữa giờ chiều, mọi người ngồi nhắm mắt thả lỏng và hít thở đều theo hướng dẫn.",
+        "roles": [
+          {
+            "id": "TG-S20-G01",
+            "name": "Người dẫn thiền gõ chuông",
+            "glitch_slot": 1,
+            "action": "Đứng thẳng chắp hai tay trước ngực, nhẹ nhàng gõ một tiếng chuông nhỏ rồi đưa tay ra hiệu cả phòng hít thở thật sâu.",
+            "answers": {
+              "TG-S20-Q01": false,
+              "TG-S20-Q02": true,
+              "TG-S20-Q03": false,
+              "TG-S20-Q04": true,
+              "TG-S20-Q05": false,
+              "TG-S20-Q06": true
+            }
+          },
+          {
+            "id": "TG-S20-G02",
+            "name": "Nhân viên ngồi thiền thả lỏng",
+            "glitch_slot": 2,
+            "action": "Ngồi thẳng lưng nhắm nhẹ mắt, hai tay đặt ngửa trên đùi, hít vào một hơi thật sâu rồi mỉm cười thở ra chậm rãi.",
+            "answers": {
+              "TG-S20-Q01": true,
+              "TG-S20-Q02": false,
+              "TG-S20-Q03": true,
+              "TG-S20-Q04": true,
+              "TG-S20-Q05": false,
+              "TG-S20-Q06": true
             }
           }
         ]
