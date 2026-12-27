@@ -1,3 +1,5 @@
+import { existsSync, readdirSync } from "node:fs";
+import path from "node:path";
 import rawGlitcherData from "./GlitcherData.json";
 import type {
   GlitcherGameData,
@@ -58,6 +60,18 @@ function validateAnswers(
   }
 }
 
+function validateOptionalImage(
+  record: Record<string, unknown>,
+  context: string,
+) {
+  if (
+    record.image !== undefined &&
+    (typeof record.image !== "string" || record.image.trim() === "")
+  ) {
+    throw new Error(`${context}.image must be a non-empty string when provided`);
+  }
+}
+
 function validateRole(
   value: unknown,
   context: string,
@@ -69,6 +83,7 @@ function validateRole(
   requireString(value, "id", context);
   requireString(value, "name", context);
   requireString(value, "action", context);
+  validateOptionalImage(value, context);
   validateAnswers(value.answers, context);
 
   if (
@@ -136,6 +151,7 @@ export function validateGlitcherData(
     const slug = requireString(sceneValue, "slug", context);
     requireString(sceneValue, "title", context);
     requireString(sceneValue, "description", context);
+    validateOptionalImage(sceneValue, context);
     addUniqueId(sceneId, context);
     if (slugs.has(slug)) throw new Error(`${context} slug ${slug} is duplicated`);
     slugs.add(slug);
@@ -168,6 +184,7 @@ export function validateGlitcherData(
     }
     requireString(sceneValue.glitch_scene, "title", `${context}.glitch_scene`);
     requireString(sceneValue.glitch_scene, "description", `${context}.glitch_scene`);
+    validateOptionalImage(sceneValue.glitch_scene, `${context}.glitch_scene`);
 
     const glitchRoles = sceneValue.glitch_scene.roles;
     if (!Array.isArray(glitchRoles) || glitchRoles.length < MIN_GLITCH_ROLES) {
@@ -190,6 +207,119 @@ export const GLITCHER_GAME_DATA: GlitcherGameData = parsedGlitcherData;
 export const GLITCHER_SCENES: GlitcherScene[] = GLITCHER_GAME_DATA.scenes;
 
 const SCENE_BY_ID = new Map(GLITCHER_SCENES.map((scene) => [scene.id, scene]));
+const SCENE_NUMBER_BY_ID = new Map(
+  GLITCHER_SCENES.map((scene, index) => [scene.id, index + 1]),
+);
+const IMAGE_EXTENSIONS = [".png", ".webp", ".jpg", ".jpeg"] as const;
+const PUBLIC_ROOT = path.join(process.cwd(), "public");
+
+function resolveFirstExistingPublicImage(
+  folderRelativeToPublic: string,
+  baseNames: readonly string[],
+  prefixes: readonly string[] = [],
+): string | undefined {
+  const folderPath = path.join(PUBLIC_ROOT, folderRelativeToPublic);
+  if (!existsSync(folderPath)) return undefined;
+  const webFolder = `/${folderRelativeToPublic.replace(/\\/g, "/")}`;
+
+  for (const baseName of baseNames) {
+    for (const ext of IMAGE_EXTENSIONS) {
+      if (existsSync(path.join(folderPath, `${baseName}${ext}`))) {
+        return `${webFolder}/${baseName}${ext}`;
+      }
+    }
+  }
+
+  if (prefixes.length > 0) {
+    const entries = readdirSync(folderPath);
+    for (const prefix of prefixes) {
+      const lowerPrefix = prefix.toLowerCase();
+      const matched = entries.find((file) => {
+        const lowerFile = file.toLowerCase();
+        return (
+          (lowerFile.startsWith(`${lowerPrefix}-`) ||
+            lowerFile.startsWith(`${lowerPrefix}_`)) &&
+          IMAGE_EXTENSIONS.some((ext) => lowerFile.endsWith(ext))
+        );
+      });
+      if (matched) return `${webFolder}/${matched}`;
+    }
+  }
+
+  return undefined;
+}
+
+function getSceneFolder(scene: GlitcherScene): string {
+  const num = SCENE_NUMBER_BY_ID.get(scene.id);
+  if (num !== undefined) return `glitcher/scene${num}`;
+  const match = /S0*(\d+)/i.exec(scene.id);
+  return match ? `glitcher/scene${match[1]}` : `glitcher/${scene.slug}`;
+}
+
+/**
+ * Resolves the illustration URL for a scene (or its glitch_scene):
+ * 1. Explicit `image` field in GlitcherData.json if provided.
+ * 2. Auto-discovered file inside `public/glitcher/scene{N}/`
+ *    (e.g. `scene-main.webp`, `scene-glitch.webp`, `scene.png`, `TG-S01.png`, etc.).
+ */
+export function resolveGlitcherSceneImage(
+  scene: GlitcherScene,
+  isGlitch: boolean,
+): string | undefined {
+  const explicit = isGlitch ? scene.glitch_scene.image : scene.image;
+  if (explicit?.trim()) return explicit.trim();
+
+  const folder = getSceneFolder(scene);
+  const candidates = isGlitch
+    ? ["scene-glitch", "glitch-scene", "glitch_scene", "glitch", `${scene.id}-glitch`]
+    : ["scene-main", "scene", "main-scene", "main", scene.id, scene.slug];
+
+  return resolveFirstExistingPublicImage(folder, candidates);
+}
+
+/**
+ * Resolves the illustration URL for a role inside a scene:
+ * 1. Explicit `role.image` field in GlitcherData.json if provided.
+ * 2. Auto-discovered file inside `public/glitcher/scene{N}/`
+ *    (e.g. `r01-co-dau.webp`, `r01.png`, `g01-pt-phong-gym.webp`, `TG-S01-R01.png`).
+ */
+export function resolveGlitcherRoleImage(
+  scene: GlitcherScene,
+  role: GlitcherRole | GlitcherGlitchRole,
+  isGlitch: boolean,
+): string | undefined {
+  if (role.image?.trim()) return role.image.trim();
+
+  const folder = getSceneFolder(scene);
+  const roleList = isGlitch ? scene.glitch_scene.roles : scene.roles;
+  const roleIndex = roleList.findIndex((candidate) => candidate.id === role.id);
+  const oneBased = roleIndex >= 0 ? roleIndex + 1 : 0;
+  const padded = String(oneBased).padStart(2, "0");
+  const prefix = isGlitch ? "g" : "r";
+  const wordPrefix = isGlitch ? "glitch" : "role";
+
+  const candidates = [
+    role.id,
+    role.id.toLowerCase(),
+    ...(oneBased > 0
+      ? [
+          `${prefix}${padded}`,
+          `${prefix.toUpperCase()}${padded}`,
+          `${prefix}${oneBased}`,
+          `${wordPrefix}${padded}`,
+          `${wordPrefix}${oneBased}`,
+          `${wordPrefix}-${oneBased}`,
+        ]
+      : []),
+  ];
+
+  const prefixes =
+    oneBased > 0
+      ? [`${prefix}${padded}`, `${prefix}${oneBased}`, `${wordPrefix}${padded}`, `${wordPrefix}${oneBased}`]
+      : [];
+
+  return resolveFirstExistingPublicImage(folder, candidates, prefixes);
+}
 
 export function getGlitcherScene(sceneId: string): GlitcherScene | undefined {
   return SCENE_BY_ID.get(sceneId);

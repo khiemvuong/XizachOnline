@@ -6,6 +6,8 @@ import {
   GLITCHER_SCENES,
   evaluateGlitcherOutcome,
   getGlitchCountForPlayers,
+  resolveGlitcherRoleImage,
+  resolveGlitcherSceneImage,
   selectGlitcherQuestions,
   validateGlitcherData,
 } from "../server/game/GlitcherData";
@@ -115,6 +117,36 @@ function runUnitTests() {
       },
     ],
   });
+
+  // 2b. Image resolution respects explicit `image` field and safely returns undefined when missing
+  const customSceneWithImage = {
+    ...GLITCHER_SCENES[0],
+    image: "/glitcher/scene1/custom-scene.png",
+    glitch_scene: {
+      ...GLITCHER_SCENES[0].glitch_scene,
+      image: "/glitcher/scene1/custom-glitch.png",
+    },
+    roles: [
+      { ...GLITCHER_SCENES[0].roles[0], image: "/glitcher/scene1/custom-r1.png" },
+      ...GLITCHER_SCENES[0].roles.slice(1),
+    ],
+  };
+  assert.equal(
+    resolveGlitcherSceneImage(customSceneWithImage, false),
+    "/glitcher/scene1/custom-scene.png",
+  );
+  assert.equal(
+    resolveGlitcherSceneImage(customSceneWithImage, true),
+    "/glitcher/scene1/custom-glitch.png",
+  );
+  assert.equal(
+    resolveGlitcherRoleImage(
+      customSceneWithImage,
+      customSceneWithImage.roles[0],
+      false,
+    ),
+    "/glitcher/scene1/custom-r1.png",
+  );
 
   // 3. Question drawing with and without categories
   const uncategorized: GlitcherQuestion[] = GLITCHER_SCENES[0].questions;

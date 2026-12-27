@@ -5,6 +5,8 @@ import {
   GLITCHER_SETTINGS,
   evaluateGlitcherOutcome,
   getGlitchCountForPlayers,
+  resolveGlitcherRoleImage,
+  resolveGlitcherSceneImage,
   selectGlitcherQuestions,
   shuffleGlitcherItems,
 } from "./GlitcherData";
@@ -1283,10 +1285,19 @@ export class GlitcherEngine {
         scene: {
           title: privateScene.title,
           description: privateScene.description,
+          imageUrl: resolveGlitcherSceneImage(
+            room.currentScene,
+            assignment.isGlitch,
+          ),
         },
         role: {
           name: assignment.role.name,
           action: assignment.role.action,
+          imageUrl: resolveGlitcherRoleImage(
+            room.currentScene,
+            assignment.role,
+            assignment.isGlitch,
+          ),
         },
       };
     }

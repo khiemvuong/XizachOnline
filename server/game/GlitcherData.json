@@ -43,6 +43,7 @@
       "slug": "dam-cuoi-ga-ran",
       "title": "Đám cưới nhận nhầm 200 phần gà rán",
       "description": "Chỉ còn 5 phút là làm lễ cưới, nhưng shipper lại giao nhầm 200 hộp gà rán nóng hổi ngay giữa sảnh tiệc sang trọng.",
+      "image": "/glitcher/scene1/scene-main.webp",
       "difficulty": "easy",
       "questions": [
         {
@@ -81,6 +82,7 @@
           "id": "TG-S01-R01",
           "name": "Cô dâu",
           "priority": 1,
+          "image": "/glitcher/scene1/r01-co-dau.webp",
           "action": "Đứng xách rộng tà váy cưới, dùng chân đá nhanh mấy chiếc hộp vô hình giấu xuống dưới rồi quay ra cười tươi vẫy tay chào khách.",
           "answers": {
             "TG-S01-Q01": true,
@@ -95,6 +97,7 @@
           "id": "TG-S01-R02",
           "name": "Chú rể",
           "priority": 1,
+          "image": "/glitcher/scene1/r02-chu-re.webp",
           "action": "Đứng gõ liên tục vào tờ hóa đơn vô hình, lắc đầu quầy quậy rồi chỉ mạnh vào đồng hồ đeo tay ra hiệu sắp trễ giờ làm lễ.",
           "answers": {
             "TG-S01-Q01": false,
@@ -109,6 +112,7 @@
           "id": "TG-S01-R03",
           "name": "Shipper giao gà",
           "priority": 1,
+          "image": "/glitcher/scene1/r03-shipper-giao-ga.webp",
           "action": "Đứng ôm chồng hộp cao ngất trước ngực cho khỏi đổ, thò một tay chìa màn hình điện thoại đòi mã OTP, mặt ngơ ngác nhìn quanh.",
           "answers": {
             "TG-S01-Q01": false,
@@ -123,6 +127,7 @@
           "id": "TG-S01-R04",
           "name": "Đứa trẻ ăn vụng",
           "priority": 1,
+          "image": "/glitcher/scene1/r04-dua-tre-an-vung.webp",
           "action": "Cúi người rón rén rút một miếng đùi gà vô hình, quay lưng gặm vội hai má phồng lên rồi chùi tay dính dầu vào quần.",
           "answers": {
             "TG-S01-Q01": true,
@@ -137,6 +142,7 @@
           "id": "TG-S01-R05",
           "name": "MC đám cưới",
           "priority": 2,
+          "image": "/glitcher/scene1/r05-mc-dam-cuoi.webp",
           "action": "Đứng cầm micro vô hình giơ cao cười thật tươi, vỗ tay khuấy động rồi đưa hai tay hướng mọi người nhìn thẳng lên sân khấu.",
           "answers": {
             "TG-S01-Q01": false,
@@ -151,6 +157,7 @@
           "id": "TG-S01-R06",
           "name": "Bà cô mặc áo dài gom quà",
           "priority": 2,
+          "image": "/glitcher/scene1/r06-ba-co-ao-dai.webp",
           "action": "Liếc trái liếc phải, cúi xuống nhặt vội vài chiếc hộp nhét vào túi xách to bên hông rồi ôm chặt trước bụng cười khoái chí.",
           "answers": {
             "TG-S01-Q01": true,
@@ -165,6 +172,7 @@
           "id": "TG-S01-R07",
           "name": "Nhiếp ảnh gia",
           "priority": 3,
+          "image": "/glitcher/scene1/r07-nhiep-anh-gia.webp",
           "action": "Dùng chân gạt mấy chiếc hộp sang hai bên, quỳ một gối xuống giơ máy ảnh bấm tách tách rồi ra hiệu mọi người đứng sát lại.",
           "answers": {
             "TG-S01-Q01": false,
@@ -179,11 +187,13 @@
       "glitch_scene": {
         "title": "Khai trương phòng gym với lô protein mới",
         "description": "Chỉ còn 5 phút là cắt băng khai trương phòng gym, 200 hộp bột protein mẫu vừa được chất đầy giữa sảnh để chuẩn bị phát cho khách.",
+        "image": "/glitcher/scene1/scene-glitch.webp",
         "roles": [
           {
             "id": "TG-S01-G01",
             "name": "PT phòng gym giấu hộp móp",
             "glitch_slot": 1,
+            "image": "/glitcher/scene1/g01-pt-phong-gym.webp",
             "action": "Đứng lén đẩy một chiếc hộp bị móp ra sau lưng giấu đi, rồi múc một muỗng bột bỏ vào bình lắc mạnh hai nhịp và giơ ngón cái tự tin.",
             "answers": {
               "TG-S01-Q01": true,
@@ -198,6 +208,7 @@
             "id": "TG-S01-G02",
             "name": "Trợ lý khuân hàng phòng gym",
             "glitch_slot": 2,
+            "image": "/glitcher/scene1/g02-tro-ly-phong-gym.webp",
             "action": "Cúi gập người bưng thùng hàng nặng trĩu đặt chồng lên kệ cao, đưa tay lau mồ hôi trán rồi vẫy tay hớn hở mời khách bước vào.",
             "answers": {
               "TG-S01-Q01": false,

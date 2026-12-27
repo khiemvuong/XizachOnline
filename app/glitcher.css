@@ -1437,6 +1437,12 @@
   color: var(--glitcher-mint-400);
   font-size: 0.78rem;
   font-weight: 700;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.glitcher-role-toggle-btn.is-active {
+  border-color: rgba(126, 232, 219, 0.8);
+  box-shadow: 0 0 14px rgba(71, 215, 215, 0.25);
 }
 
 .glitcher-role-toggle-btn svg {
@@ -1451,7 +1457,8 @@
   min-height: 0;
   flex: 1 1 auto;
   grid-template-columns: minmax(0, 4.1fr) minmax(0, 5.9fr);
-  gap: 12px;
+  gap: 16px;
+  padding: 4px 4px 2px;
 }
 
 .glitcher-role-left {
@@ -1459,38 +1466,248 @@
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-.glitcher-role-scene-data {
+/* 2-Layer Stacked Card Wrapper (Cách 1) */
+.glitcher-card-stack {
   position: relative;
   display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.glitcher-stack-back {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  pointer-events: none;
+  transition: transform 280ms ease, opacity 280ms ease;
+}
+
+.glitcher-stack-back.is-scene {
+  border: 1px solid rgba(139, 224, 208, 0.34);
+  background: linear-gradient(
+    145deg,
+    rgba(18, 28, 34, 0.9),
+    rgba(9, 14, 18, 0.94)
+  );
+  transform: rotate(-2deg) translate(-2px, -3px);
+}
+
+.glitcher-stack-back.is-role {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 116, 111, 0.4);
+  background: linear-gradient(
+    145deg,
+    rgba(28, 18, 22, 0.9),
+    rgba(10, 14, 18, 0.94)
+  );
+  transform: rotate(1.8deg) translate(4px, 2px);
+}
+
+.glitcher-stack-back__img {
+  object-fit: cover;
+  opacity: 0.55;
+  filter: saturate(1.1) contrast(1.05);
+}
+
+/* RAW / IMG Mode Badge (Cách 4) */
+.glitcher-mode-badge {
+  position: relative;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(139, 224, 208, 0.42);
+  background: rgba(8, 12, 16, 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--glitcher-mint-400);
+  font-family: var(--font-glitcher-mono), monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.glitcher-mode-badge.is-coral {
+  border-color: rgba(255, 138, 130, 0.48);
+  color: var(--glitcher-ink-100);
+}
+
+.glitcher-mode-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Glitch Laser Scan Layers & Sweep Beam (Cách 4) */
+.glitcher-scan-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.glitcher-scan-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.glitcher-scan-layer.is-active {
+  z-index: 3;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.glitcher-scan-layer.is-inactive {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glitcher-scan-layer.is-underneath {
+  z-index: 2;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.glitcher-scan-layer.is-incoming-down {
+  z-index: 4;
+  opacity: 1;
+  animation: glitcher-clip-down 460ms cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+}
+
+.glitcher-scan-layer.is-incoming-up {
+  z-index: 4;
+  opacity: 1;
+  animation: glitcher-clip-up 460ms cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+}
+
+.glitcher-scan-beam {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(71, 215, 215, 0.85) 0%,
+    #b6fff8 50%,
+    rgba(255, 116, 111, 0.92) 100%
+  );
+  box-shadow:
+    0 0 12px rgba(71, 215, 215, 0.95),
+    0 0 26px rgba(255, 116, 111, 0.72),
+    0 -6px 14px rgba(71, 215, 215, 0.32),
+    0 6px 14px rgba(255, 116, 111, 0.28);
+}
+
+.glitcher-scan-beam.is-down {
+  animation: glitcher-beam-down 460ms cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+}
+
+.glitcher-scan-beam.is-up {
+  animation: glitcher-beam-up 460ms cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+}
+
+@keyframes glitcher-clip-down {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes glitcher-clip-up {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+  100% {
+    clip-path: inset(0% 0 0 0);
+  }
+}
+
+@keyframes glitcher-beam-down {
+  0% {
+    top: 0%;
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes glitcher-beam-up {
+  0% {
+    top: 100%;
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 0%;
+    opacity: 0;
+  }
+}
+
+/* Front Scene Card */
+.glitcher-role-scene-data {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
   min-height: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  padding: clamp(16px, 2.2vw, 26px);
+  gap: 8px;
+  padding: clamp(12px, 1.8vw, 20px);
   border-radius: 14px;
-  border: 1px solid rgba(139, 224, 208, 0.28);
-  background: rgba(9, 14, 18, 0.78);
+  border: 1px solid rgba(139, 224, 208, 0.3);
+  background: rgba(9, 14, 18, 0.88);
   backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 0 28px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   user-select: none;
-  overflow-y: auto;
+  overflow: hidden;
   transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.glitcher-role-scene-data.is-revealed {
+  border-color: rgba(126, 232, 219, 0.55);
+  box-shadow:
+    0 0 26px rgba(71, 215, 215, 0.14),
+    inset 0 0 18px rgba(71, 215, 215, 0.05);
 }
 
 .glitcher-bracket {
   position: absolute;
+  z-index: 15;
   width: 14px;
   height: 14px;
   pointer-events: none;
   border-color: var(--glitcher-mint-400);
   border-style: solid;
   border-width: 0;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .glitcher-bracket.is-tl {
@@ -1525,12 +1742,156 @@
   border-bottom-right-radius: 6px;
 }
 
-.glitcher-role-scene-data__stack {
+.glitcher-role-scene-data__head {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.glitcher-role-scene-data__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--glitcher-coral-500);
+  font-family: var(--font-glitcher-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.glitcher-role-scene-data.is-revealed .glitcher-role-scene-data__eyebrow {
+  color: var(--glitcher-mint-400);
+}
+
+.glitcher-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--glitcher-cyan-500);
+  box-shadow: 0 0 8px var(--glitcher-cyan-500);
+}
+
+.glitcher-scene-heading {
+  position: relative;
+  z-index: 6;
+  margin: 0;
+  flex: 0 0 auto;
+  color: var(--glitcher-ink-100);
+  font-family: var(--font-glitcher-display), sans-serif;
+  font-size: clamp(0.95rem, 1.75vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  filter: blur(11px);
+  opacity: 0.25;
+  transition: filter 320ms ease, opacity 320ms ease;
+}
+
+.glitcher-role-scene-data.is-revealed .glitcher-scene-heading {
+  filter: none;
+  opacity: 1;
+}
+
+.glitcher-scene-scan,
+.glitcher-scene-text-only {
+  filter: blur(12px);
+  opacity: 0.2;
+  transition: filter 320ms ease, opacity 320ms ease;
+}
+
+.glitcher-role-scene-data.is-revealed .glitcher-scene-scan,
+.glitcher-role-scene-data.is-revealed .glitcher-scene-text-only {
+  filter: none;
+  opacity: 1;
+}
+
+.glitcher-scene-art-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 224, 208, 0.26);
+  background: #070b0e;
+}
+
+.glitcher-scene-art-img {
+  object-fit: cover;
+}
+
+.glitcher-scene-raw-layer {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 10px 6px;
+  overflow-y: auto;
+  border-radius: 10px;
+}
+
+.glitcher-scene-raw-bg {
+  z-index: 0;
+  object-fit: cover;
+  filter: blur(9px) brightness(0.38);
+  transform: scale(1.08);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.glitcher-scene-raw-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 16, 0.88) 0%,
+    rgba(8, 12, 16, 0.58) 58%,
+    rgba(8, 12, 16, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.glitcher-scene-raw-desc {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: var(--glitcher-ink-100);
+  font-size: clamp(0.76rem, 1.18vw, 0.94rem);
+  line-height: 1.5;
+}
+
+.glitcher-scene-text-only {
   display: flex;
   flex: 1 1 auto;
+  min-height: 0;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   gap: 10px;
+  overflow-y: auto;
+}
+
+.glitcher-scene-text-only p {
+  margin: 0;
+  color: var(--glitcher-ink-300);
+  font-size: clamp(0.76rem, 1.18vw, 0.94rem);
+  line-height: 1.5;
+}
+
+.glitcher-role-scene-data__divider {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 14px;
+  flex: 0 0 auto;
+  opacity: 0.8;
 }
 
 .glitcher-role-done-btn {
@@ -1540,97 +1901,23 @@
   font-size: 0.88rem;
 }
 
-.glitcher-role-scene-data.is-revealed {
-  border: 1px solid rgba(71, 215, 215, 0.48);
-  box-shadow:
-    0 0 26px rgba(71, 215, 215, 0.14),
-    inset 0 0 18px rgba(71, 215, 215, 0.05);
-}
-
-.glitcher-role-scene-data__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--glitcher-coral-500);
-  font-family: var(--font-glitcher-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.glitcher-role-scene-data.is-revealed .glitcher-role-scene-data__eyebrow {
-  color: var(--glitcher-cyan-500);
-}
-
-.glitcher-role-scene-data__eyebrow svg {
-  width: 13px;
-  height: 13px;
-}
-
-.glitcher-role-scene-data__body {
-  filter: blur(11px);
-  opacity: 0.25;
-  transform: scale(0.98);
-  transition: filter 320ms ease, opacity 320ms ease, transform 320ms ease;
-}
-
-.glitcher-role-scene-data.is-revealed .glitcher-role-scene-data__body {
-  filter: none;
-  opacity: 1;
-  transform: scale(1);
-}
-
-.glitcher-role-scene-data__body small {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--glitcher-coral-500);
-  font-family: var(--font-glitcher-mono), monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.glitcher-role-scene-data__body h1 {
-  margin: 0 0 8px;
-  color: var(--glitcher-ink-100);
-  font-family: var(--font-glitcher-display), sans-serif;
-  font-size: clamp(1rem, 1.8vw, 1.65rem);
-  font-weight: 800;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.glitcher-role-scene-data__body p {
-  margin: 0;
-  color: var(--glitcher-ink-300);
-  font-size: clamp(0.76rem, 1.15vw, 0.94rem);
-  line-height: 1.48;
-}
-
-.glitcher-role-scene-data__divider {
-  width: 100%;
-  height: 14px;
-  opacity: 0.3;
-}
-
-.glitcher-role-scene-data.is-revealed .glitcher-role-scene-data__divider {
-  opacity: 0.85;
-}
-
+/* Front Role Card */
 .glitcher-role-card {
   position: relative;
+  z-index: 2;
   display: flex;
+  width: 100%;
   min-width: 0;
   min-height: 0;
-  align-items: center;
-  justify-content: center;
+  flex: 1 1 auto;
+  flex-direction: column;
   overflow: hidden;
   border-radius: 22px;
-  border: 2px solid rgba(71, 215, 215, 0.32);
+  border: 1.5px solid rgba(71, 215, 215, 0.34);
   background:
     linear-gradient(165deg, rgba(255, 116, 111, 0.07), transparent 44%),
-    rgba(12, 16, 20, 0.96);
-  box-shadow: 0 0 24px rgba(0, 0, 0, 0.55);
+    rgba(10, 14, 18, 0.96);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
   cursor: pointer;
   user-select: none;
   transition: border-color 320ms ease, box-shadow 320ms ease;
@@ -1639,8 +1926,15 @@
 .glitcher-role-card.is-revealed {
   border-color: rgba(255, 116, 111, 0.65);
   box-shadow:
-    0 0 34px rgba(255, 116, 111, 0.28),
-    inset 0 0 24px rgba(255, 116, 111, 0.09);
+    0 0 34px rgba(255, 116, 111, 0.24),
+    inset 0 0 24px rgba(255, 116, 111, 0.08);
+}
+
+.glitcher-role-card__badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 16;
 }
 
 .glitcher-role-card__flowers {
@@ -1648,6 +1942,7 @@
   object-fit: cover;
   opacity: 0.22;
   filter: grayscale(80%);
+  pointer-events: none;
   transition: opacity 320ms ease, filter 320ms ease;
 }
 
@@ -1726,40 +2021,42 @@
   color: var(--glitcher-mint-400);
 }
 
-.glitcher-role-card__cover-divider {
-  width: min(76%, 240px);
-  height: auto;
-  opacity: 0.45;
-}
-
-.glitcher-role-card__content {
+.glitcher-role-card__inner {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: clamp(14px, 2.4vw, 34px);
+  padding: clamp(12px, 2vw, 22px) clamp(14px, 2.2vw, 26px) clamp(10px, 1.6vw, 16px);
+  gap: 6px;
   text-align: center;
-  overflow-y: auto;
   filter: blur(18px);
   opacity: 0.14;
   transition: filter 320ms ease, opacity 320ms ease;
 }
 
-.glitcher-role-card.is-revealed .glitcher-role-card__content {
+.glitcher-role-card.is-revealed .glitcher-role-card__inner {
   filter: none;
   opacity: 1;
+}
+
+.glitcher-role-card__header {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
 }
 
 .glitcher-role-card__kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--glitcher-coral-500);
-  font-size: 0.72rem;
+  color: var(--glitcher-coral-400);
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1770,10 +2067,10 @@
   opacity: 0.6;
 }
 
-.glitcher-role-card__content h2 {
-  margin: 8px 0;
+.glitcher-role-card__header h2 {
+  margin: 4px 0 0;
   font-family: var(--font-glitcher-display), sans-serif;
-  font-size: clamp(1.45rem, 3.6vw, 3.4rem);
+  font-size: clamp(1.35rem, 3.1vw, 2.6rem);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: 0.03em;
@@ -1785,24 +2082,88 @@
     0 0 26px rgba(255, 116, 111, 0.3);
 }
 
+.glitcher-role-scan {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.glitcher-role-art-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.glitcher-role-art-img {
+  object-fit: contain;
+  object-position: center center;
+  padding: 4px 10%;
+}
+
+.glitcher-role-raw-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.glitcher-role-raw-bg {
+  z-index: 0;
+  object-fit: contain;
+  padding: 4px 10%;
+  filter: blur(8px) brightness(0.4);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.glitcher-role-raw-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(
+    circle at center,
+    rgba(8, 12, 16, 0.76) 24%,
+    rgba(8, 12, 16, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.glitcher-role-text-only {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
 .glitcher-role-card__divider {
   width: min(76%, 300px);
   height: auto;
-  margin: 4px 0 12px;
   opacity: 0.85;
 }
 
 .glitcher-role-card__action-box {
+  position: relative;
+  z-index: 2;
   width: min(92%, 440px);
+  max-height: 100%;
+  overflow-y: auto;
   padding: clamp(10px, 1.6vw, 16px) clamp(12px, 2vw, 20px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
-  background: rgba(7, 11, 15, 0.76);
+  background: rgba(7, 11, 15, 0.78);
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
 }
 
-.glitcher-role-card__content p {
+.glitcher-role-card__action-box p {
   margin: 0;
   color: var(--glitcher-ink-100);
   font-size: clamp(0.84rem, 1.45vw, 1.15rem);
@@ -1831,6 +2192,10 @@
     height: 34px;
     padding: 0 10px;
     font-size: 0.72rem;
+  }
+
+  .glitcher-role-layout {
+    gap: 12px;
   }
 
   .glitcher-role-left {
@@ -3055,11 +3420,42 @@
   display: flex;
   min-height: 0;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 18px 18px 14px;
+  gap: 8px;
+  padding: 14px 16px;
   border-right: 1px solid rgba(139, 224, 208, 0.22);
-  overflow-y: auto;
+  overflow: hidden;
+}
+
+.gm-pcard__scene-top {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gm-pcard__scene-top .gm-label {
+  margin-bottom: 0;
+}
+
+.gm-pcard__scene-title {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-glitcher-display), sans-serif;
+  font-size: clamp(0.95rem, 2vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--glitcher-ink-100);
+  text-transform: uppercase;
+}
+
+.gm-pcard__scan {
+  position: relative;
+  z-index: 4;
 }
 
 .gm-pcard__scene-art {
@@ -3081,16 +3477,9 @@
 .gm-pcard__scene-body {
   position: relative;
   z-index: 2;
-}
-
-.gm-pcard__scene-body h2 {
-  margin: 0 0 8px;
-  font-family: var(--font-glitcher-display), sans-serif;
-  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
-  font-weight: 800;
-  line-height: 1.22;
-  color: var(--glitcher-ink-100);
-  text-transform: uppercase;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .gm-pcard__scene-body p {
@@ -3100,22 +3489,56 @@
   line-height: 1.48;
 }
 
-.gm-pcard__divider {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 12px;
-  opacity: 0.65;
-}
-
 .gm-pcard__role {
   position: relative;
   display: flex;
   min-height: 0;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   overflow: hidden;
-  padding: 20px 22px;
+  padding: 14px 16px;
+}
+
+.gm-pcard__role-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 16;
+}
+
+.gm-pcard__role-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.gm-pcard__role-head {
+  flex: 0 0 auto;
+}
+
+.gm-pcard__role-head h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-glitcher-display), sans-serif;
+  font-size: clamp(1.2rem, 2.6vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--glitcher-coral-400);
+  text-transform: uppercase;
+  text-shadow:
+    -2px 0 rgba(71, 215, 215, 0.34),
+    2px 0 rgba(255, 116, 111, 0.4),
+    0 0 24px rgba(255, 116, 111, 0.28);
+}
+
+.gm-pcard__role-scan {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .gm-pcard__flowers {
@@ -3129,10 +3552,12 @@
   position: relative;
   z-index: 2;
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  max-width: 78%;
+  max-width: 82%;
   max-height: 100%;
   overflow-y: auto;
 }
