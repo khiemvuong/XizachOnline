@@ -328,7 +328,7 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
     case "ROLE_REVEAL":
       screen = (
         <RoleReveal
-          key={gameState.phaseId}
+          key={`role-${gameState.phaseId}`}
           gameState={gameState}
           me={me}
           emitAction={emitAction}
@@ -350,7 +350,7 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
     case "VOTING":
       screen = (
         <VotingScreen
-          key={gameState.phaseId}
+          key={`voting-${gameState.phaseId}`}
           gameState={gameState}
           me={me}
           emitAction={emitAction}
@@ -380,6 +380,7 @@ export default function GlitcherBoard({ roomId }: { roomId: string }) {
 
       {showPrivateCard && canPeekPrivateCard && gameState.privateCard ? (
         <PrivateCardModal
+          key={`pcard-${gameState.phaseId}`}
           card={gameState.privateCard}
           onClose={() => setShowPrivateCard(false)}
         />
