@@ -68,6 +68,7 @@ export interface GlitcherRole {
   id: string;
   name: string;
   action: string;
+  image?: string;
   answers?: GlitcherAnswerMap;
 }
 
@@ -78,6 +79,7 @@ export interface GlitcherGlitchRole extends GlitcherRole {
 export interface GlitcherSceneSummary {
   title: string;
   description: string;
+  image?: string;
 }
 
 export interface GlitcherGlitchScene extends GlitcherSceneSummary {
@@ -232,10 +234,15 @@ export interface GlitcherPublicPlayer {
 }
 
 export interface GlitcherPrivateCard {
-  scene: GlitcherSceneSummary;
+  scene: {
+    title: string;
+    description: string;
+    imageUrl?: string;
+  };
   role: {
     name: string;
     action: string;
+    imageUrl?: string;
   };
 }
 

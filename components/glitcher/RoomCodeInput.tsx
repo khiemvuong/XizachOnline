@@ -50,7 +50,7 @@ export default function RoomCodeInput({
           <span
             key={index}
             className={`glitcher-code-cell ${
-              character ? "is-filled" : index === value.length && focused ? "is-current" : ""
+              character ? "is-filled" : index === value.length ? "is-current" : ""
             }`}
           >
             {character || "·"}

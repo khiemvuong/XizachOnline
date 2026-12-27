@@ -99,23 +99,21 @@ export default function GlitcherHomePage() {
         width={1448}
         height={1086}
         sizes="40vw"
-        className="glitcher-stage-rose-corner is-subtle"
+        className="glitcher-stage-rose-corner"
       />
 
-      <section className="glitcher-entry__hero" aria-label="The Glitcher">
-        <div className="glitcher-entry__hero-top">
-          <button
-            type="button"
-            onClick={() => router.push("/")}
-            className="glitcher-entry__back"
-            aria-label="Quay về trang chọn game"
-          >
-            <ArrowLeft aria-hidden="true" />
-            <span>Trang chủ</span>
-          </button>
+      <button
+        type="button"
+        onClick={() => router.push("/")}
+        className="glitcher-entry__back"
+        aria-label="Quay về trang chọn game"
+      >
+        <ArrowLeft aria-hidden="true" />
+        <span>Trang chủ</span>
+      </button>
 
-          <BrandMark tagline="Mọi dữ liệu đều đáng ngờ" />
-        </div>
+      <section className="glitcher-entry__hero" aria-label="The Glitcher">
+        <BrandMark tagline="Mọi dữ liệu đều đáng ngờ" />
 
         <Image
           src={GLITCHER_ASSETS.raster.roseHero}
@@ -133,54 +131,52 @@ export default function GlitcherHomePage() {
         className="glitcher-entry__panel"
         aria-labelledby="glitcher-room-heading"
       >
-        <div className="glitcher-section-heading">
-          <Image
-            src={GLITCHER_ASSETS.vector.divider}
-            alt=""
-            aria-hidden="true"
-            width={640}
-            height={24}
-            unoptimized
+        <div className="glitcher-entry__panel-inner">
+          <div className="glitcher-section-heading">
+            <span className="glitcher-heading-line is-left" aria-hidden="true" />
+            <h1 id="glitcher-room-heading">Nhập mã phòng</h1>
+            <span className="glitcher-heading-line is-right" aria-hidden="true" />
+          </div>
+
+          <RoomCodeInput
+            value={roomCode}
+            onChange={(value) => {
+              setRoomCode(value);
+              setErrorMessage("");
+            }}
+            disabled={isBusy}
+            hasError={Boolean(errorMessage)}
           />
-          <h1 id="glitcher-room-heading">Nhập mã phòng</h1>
-        </div>
 
-        <RoomCodeInput
-          value={roomCode}
-          onChange={(value) => {
-            setRoomCode(value);
-            setErrorMessage("");
-          }}
-          disabled={isBusy}
-          hasError={Boolean(errorMessage)}
-        />
-
-        <p className="glitcher-entry__error" role="alert">
-          {errorMessage}
-        </p>
-
-        <button
-          type="button"
-          onClick={joinRoom}
-          disabled={isBusy || roomCode.length !== 6}
-          className="glitcher-primary-button"
-        >
-          {isBusy ? (
-            <LoaderCircle className="glitcher-spinner" aria-hidden="true" />
+          {errorMessage ? (
+            <p className="glitcher-entry__error" role="alert">
+              {errorMessage}
+            </p>
           ) : null}
-          <span>Vào phòng</span>
-        </button>
 
-        <button
-          type="button"
-          onClick={createRoom}
-          disabled={isBusy}
-          className="glitcher-entry__create"
-        >
-          Tạo phòng mới
-        </button>
+          <button
+            type="button"
+            onClick={joinRoom}
+            disabled={isBusy || roomCode.length !== 6}
+            className="glitcher-cyber-btn glitcher-entry__join"
+          >
+            {isBusy ? (
+              <LoaderCircle className="glitcher-spinner" aria-hidden="true" />
+            ) : null}
+            <span>Vào phòng</span>
+          </button>
 
-        <p className="glitcher-entry__capacity">4–8 người</p>
+          <button
+            type="button"
+            onClick={createRoom}
+            disabled={isBusy}
+            className="glitcher-entry__create"
+          >
+            Tạo phòng mới
+          </button>
+
+          <p className="glitcher-entry__capacity">4–8 người</p>
+        </div>
       </section>
     </main>
   );
