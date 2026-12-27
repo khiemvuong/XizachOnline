@@ -256,9 +256,18 @@ function getSceneFolder(scene: GlitcherScene): string {
   return match ? `glitcher/scene${match[1]}` : `glitcher/${scene.slug}`;
 }
 
+function resolveExplicitImagePath(explicit?: string): string | undefined {
+  const trimmed = explicit?.trim();
+  if (!trimmed) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const relative = trimmed.replace(/^\/+/, "");
+  const fullPath = path.join(PUBLIC_ROOT, relative);
+  return existsSync(fullPath) ? `/${relative.replace(/\\/g, "/")}` : undefined;
+}
+
 /**
  * Resolves the illustration URL for a scene (or its glitch_scene):
- * 1. Explicit `image` field in GlitcherData.json if provided.
+ * 1. Explicit `image` field in GlitcherData.json if it exists on disk (or is an http URL).
  * 2. Auto-discovered file inside `public/glitcher/scene{N}/`
  *    (e.g. `scene-main.webp`, `scene-glitch.webp`, `scene.png`, `TG-S01.png`, etc.).
  */
@@ -266,8 +275,10 @@ export function resolveGlitcherSceneImage(
   scene: GlitcherScene,
   isGlitch: boolean,
 ): string | undefined {
-  const explicit = isGlitch ? scene.glitch_scene.image : scene.image;
-  if (explicit?.trim()) return explicit.trim();
+  const explicit = resolveExplicitImagePath(
+    isGlitch ? scene.glitch_scene.image : scene.image,
+  );
+  if (explicit) return explicit;
 
   const folder = getSceneFolder(scene);
   const candidates = isGlitch
@@ -279,7 +290,7 @@ export function resolveGlitcherSceneImage(
 
 /**
  * Resolves the illustration URL for a role inside a scene:
- * 1. Explicit `role.image` field in GlitcherData.json if provided.
+ * 1. Explicit `role.image` field in GlitcherData.json if it exists on disk (or is an http URL).
  * 2. Auto-discovered file inside `public/glitcher/scene{N}/`
  *    (e.g. `r01-co-dau.webp`, `r01.png`, `g01-pt-phong-gym.webp`, `TG-S01-R01.png`).
  */
@@ -288,7 +299,8 @@ export function resolveGlitcherRoleImage(
   role: GlitcherRole | GlitcherGlitchRole,
   isGlitch: boolean,
 ): string | undefined {
-  if (role.image?.trim()) return role.image.trim();
+  const explicit = resolveExplicitImagePath(role.image);
+  if (explicit) return explicit;
 
   const folder = getSceneFolder(scene);
   const roleList = isGlitch ? scene.glitch_scene.roles : scene.roles;

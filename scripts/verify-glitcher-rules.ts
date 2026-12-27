@@ -118,35 +118,65 @@ function runUnitTests() {
     ],
   });
 
-  // 2b. Image resolution respects explicit `image` field and safely returns undefined when missing
-  const customSceneWithImage = {
-    ...GLITCHER_SCENES[0],
-    image: "/glitcher/scene1/custom-scene.png",
+  // 2b. Image resolution verifies Scene 1 real assets, safely handles missing files,
+  //     and returns undefined without error for scenes without illustrations (Scene 2+)
+  const scene1 = GLITCHER_SCENES[0];
+  assert.equal(
+    resolveGlitcherSceneImage(scene1, false),
+    "/glitcher/scene1/scene-main.webp",
+  );
+  assert.equal(
+    resolveGlitcherSceneImage(scene1, true),
+    "/glitcher/scene1/scene-glitch.webp",
+  );
+  for (const role of scene1.roles) {
+    assert.ok(
+      resolveGlitcherRoleImage(scene1, role, false)?.startsWith("/glitcher/scene1/"),
+      `Scene 1 normal role ${role.id} should resolve an existing image`,
+    );
+  }
+  for (const glitchRole of scene1.glitch_scene.roles) {
+    assert.ok(
+      resolveGlitcherRoleImage(scene1, glitchRole, true)?.startsWith("/glitcher/scene1/"),
+      `Scene 1 glitch role ${glitchRole.id} should resolve an existing image`,
+    );
+  }
+
+  // Non-existent local image path in JSON must NOT leak a broken 404 URL
+  const sceneWithMissingExplicitPath = {
+    ...GLITCHER_SCENES[1],
+    image: "/glitcher/scene99/does-not-exist.webp",
     glitch_scene: {
-      ...GLITCHER_SCENES[0].glitch_scene,
-      image: "/glitcher/scene1/custom-glitch.png",
+      ...GLITCHER_SCENES[1].glitch_scene,
+      image: "/glitcher/scene99/missing-glitch.webp",
     },
     roles: [
-      { ...GLITCHER_SCENES[0].roles[0], image: "/glitcher/scene1/custom-r1.png" },
-      ...GLITCHER_SCENES[0].roles.slice(1),
+      { ...GLITCHER_SCENES[1].roles[0], image: "/glitcher/scene99/missing-r1.webp" },
+      ...GLITCHER_SCENES[1].roles.slice(1),
     ],
   };
-  assert.equal(
-    resolveGlitcherSceneImage(customSceneWithImage, false),
-    "/glitcher/scene1/custom-scene.png",
-  );
-  assert.equal(
-    resolveGlitcherSceneImage(customSceneWithImage, true),
-    "/glitcher/scene1/custom-glitch.png",
-  );
+  assert.equal(resolveGlitcherSceneImage(sceneWithMissingExplicitPath, false), undefined);
+  assert.equal(resolveGlitcherSceneImage(sceneWithMissingExplicitPath, true), undefined);
   assert.equal(
     resolveGlitcherRoleImage(
-      customSceneWithImage,
-      customSceneWithImage.roles[0],
+      sceneWithMissingExplicitPath,
+      sceneWithMissingExplicitPath.roles[0],
       false,
     ),
-    "/glitcher/scene1/custom-r1.png",
+    undefined,
   );
+
+  // All scenes without image folders (Scene 2..N) safely resolve undefined
+  for (const sceneWithoutImages of GLITCHER_SCENES.slice(1)) {
+    assert.equal(resolveGlitcherSceneImage(sceneWithoutImages, false), undefined);
+    assert.equal(resolveGlitcherSceneImage(sceneWithoutImages, true), undefined);
+    for (const role of sceneWithoutImages.roles) {
+      assert.equal(resolveGlitcherRoleImage(sceneWithoutImages, role, false), undefined);
+    }
+    for (const gRole of sceneWithoutImages.glitch_scene.roles) {
+      assert.equal(resolveGlitcherRoleImage(sceneWithoutImages, gRole, true), undefined);
+    }
+  }
 
   // 3. Question drawing with and without categories
   const uncategorized: GlitcherQuestion[] = GLITCHER_SCENES[0].questions;
@@ -451,6 +481,11 @@ async function runIntegrationTests() {
       round2State.privateCard?.scene.title === nextSceneTitle ||
         round2State.privateCard?.scene.title === nextGlitchTitle,
     );
+    // Scene 2 has no illustrations yet — privateCard must omit imageUrl cleanly without error
+    assert.equal(round2State.privateCard?.scene.imageUrl, undefined);
+    assert.equal(round2State.privateCard?.role.imageUrl, undefined);
+    assert.ok(round2State.privateCard?.scene.description);
+    assert.ok(round2State.privateCard?.role.action);
 
     // Host returns to Lobby
     const lobbyPromise = waitForState(host, (st) => st.state === "LOBBY");

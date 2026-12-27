@@ -38,14 +38,17 @@ export default function RoleReveal({
   onExit: () => void;
 }) {
   const card = gameState.privateCard;
-  const hasSceneImage = Boolean(card?.scene.imageUrl);
-  const hasRoleImage = Boolean(card?.role.imageUrl);
 
   const [isRevealed, setIsRevealed] = useState(false);
   const [sceneMode, setSceneMode] = useState<GlitchCardMode>("img");
   const [roleMode, setRoleMode] = useState<GlitchCardMode>("img");
   const [sceneScan, setSceneScan] = useState<GlitchScanDirection>(null);
   const [roleScan, setRoleScan] = useState<GlitchScanDirection>(null);
+  const [sceneImgFailed, setSceneImgFailed] = useState(false);
+  const [roleImgFailed, setRoleImgFailed] = useState(false);
+
+  const hasSceneImage = Boolean(card?.scene.imageUrl) && !sceneImgFailed;
+  const hasRoleImage = Boolean(card?.role.imageUrl) && !roleImgFailed;
 
   const sceneTimerRef = useRef<number | null>(null);
   const roleTimerRef = useRef<number | null>(null);
@@ -229,6 +232,7 @@ export default function RoleReveal({
                           fill
                           sizes="40vw"
                           unoptimized
+                          onError={() => setSceneImgFailed(true)}
                           className="glitcher-scene-art-img"
                         />
                       </div>
@@ -371,7 +375,11 @@ export default function RoleReveal({
                 </span>
               ) : null}
 
-              <div className="glitcher-role-card__inner">
+              <div
+                className={`glitcher-role-card__inner ${
+                  hasRoleImage ? "" : "is-text-only"
+                }`}
+              >
                 <div className="glitcher-role-card__header">
                   <div className="glitcher-role-card__kicker">
                     <span>|||</span>
@@ -394,6 +402,7 @@ export default function RoleReveal({
                           fill
                           sizes="48vw"
                           unoptimized
+                          onError={() => setRoleImgFailed(true)}
                           className="glitcher-role-art-img"
                         />
                       </div>
