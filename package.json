@@ -8,6 +8,7 @@
     "test:connection": "tsx scripts/verify-connection-policy.ts",
     "test:reconnect": "tsx scripts/verify-reconnect-integration.ts",
     "test:glitcher": "tsx scripts/verify-glitcher-rules.ts",
+    "test:admin": "tsx scripts/verify-admin-glitcher.ts",
     "start": "NODE_ENV=production tsx server.ts",
     "start:backend": "NODE_ENV=production tsx server-backend.ts",
     "lint": "eslint"
